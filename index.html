@@ -1,1530 +1,702 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mazhar H</title>
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/logo22.png" type="image/x-icon">
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style-int.css">
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mazhar Hussain · Battery modeling engineer</title>
+<meta name="description" content="Mazhar Hussain, Ph.D. (IIT Patna): battery modeling engineer working on lithium-ion thermal management and state estimation. Publications, projects and career.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#111215);--bg2:light-dark(#eceae4,#17181c);--ink:light-dark(#17191e,#ebe8e1);--mute:light-dark(#62656d,#9a9ca3);--faint:light-dark(#c4c1b8,#3a3c42);--line:light-dark(#d6d3ca,#2a2c31);--ac:light-dark(#2a44a3,#a3b5ff);--hot:light-dark(#a9542b,#e0935f);--cool:light-dark(#2f6b75,#8cc0c8);--amb:light-dark(#94701f,#d7b46d);--cu1:light-dark(#7a3519,#c27440);--cu2:light-dark(#b8693a,#e3a271);--cu3:light-dark(#d79d62,#f3d1a2);--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:124px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,54px)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+section{padding:clamp(80px,11vw,140px) 0}
+.k{font-size:14px;color:var(--mute);margin:0 0 16px}
+.lead{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.45;color:var(--mute);max-width:42ch;margin:18px 0 0;font-weight:300}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.65,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.45,.1,.2,1) var(--d,0s)}.in .draw,.on .draw{stroke-dashoffset:0}
+:focus-visible{outline:1px solid var(--ac);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
+</style>
+<style>
+@property --pc{syntax:'<color>';inherits:true;initial-value:#0e8ea5}
+@property --tc{syntax:'<color>';inherits:true;initial-value:#2a44a3}
+
+.k::before{content:"";display:inline-block;width:18px;height:1px;background:var(--grad);vertical-align:middle;margin-right:10px}
+.aur{position:absolute;inset:-15%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.38;transform:translate(var(--mx,0),var(--my,0));transition:transform 1.2s cubic-bezier(.2,.65,.2,1)}
+.aur i{position:absolute;width:44vmax;height:44vmax;border-radius:50%;animation:float 20s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--cool) 50%,transparent),transparent 65%);left:48%;top:-8%}
+.aur i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--hot) 42%,transparent),transparent 65%);left:62%;top:38%;animation-duration:24s;animation-delay:-7s}
+.aur i:nth-child(3){background:radial-gradient(circle,color-mix(in srgb,var(--ac) 40%,transparent),transparent 65%);left:0;top:45%;animation-duration:28s;animation-delay:-13s}
+@keyframes float{50%{transform:translate(-9vmax,7vmax) scale(1.18)}100%{transform:translate(7vmax,-5vmax) scale(.88)}}
+@keyframes sheen{to{background-position:-200% 0}}
+#cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid var(--ac);pointer-events:none;z-index:40;opacity:0;transition:width .35s,height .35s,margin .35s,background .35s,opacity .4s,border-color .35s}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--hot) 14%,transparent);border-color:var(--hot)}
+@media (pointer:coarse){#cur{display:none}}
+@media (prefers-reduced-motion:reduce){.aur i,.mq div{animation:none!important}}
+.pp .au{margin:10px 0 0;font-size:14px;color:var(--mute)}.pp .au .anrf{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;color:var(--pc);border:1px solid var(--pc)}
+</style>
 </head>
-
-
-
 <body>
 
-  <!--
-    - #MAIN
-  -->
-  <main>
-    <!--
-      - #SIDEBAR
-    -->
-    <aside class="sidebar" data-sidebar>
-      <div class="sidebar-info">
-        <figure >
-          <img src="./assets/images/newlogo2.png" alt="Mazhar H" width="160">
-        </figure>
-        <div class="info-content" align="justify"> 
-          <h1 class="name" title="Mazhar H">Mazhar H</h1>
-          <p class="title">Doctoral Student</p>
-        </div>
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-      </div>
-
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="#" class="contact-link">munnavar016@gmail.com</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Profile</p>
-              <a href="#" class="contact-link"><a 
-                href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" style="color: rgb(255, 94, 0)">
-                Google Scholar  </a>
-              </a>
-            </div>
-          </li>
-
-          <!-- <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Birthyear</p>
-              <time datetime="1997-06-10">1997</time>
-            </div>
-          </li> -->
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Languages</p>
-              <address >English, Hindi, Telugu, Urdu, Espanol </address>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-              <address>Hyderabad, Telangana, India</address>
-            </div>
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://twitter.com/electrifykosmos" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-      </div>
-    </aside>
-
-
-    <!--
-      - #main-content
-    -->
-    <div class="main-content">
-      <!--
-        - #NAVBAR
-      -->
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-      <!--
-        - #ABOUT
-      -->
-      <article class="about  active" data-page="about">
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-        <section class="about-text"  align="justify">
-          <p>
-            Hello, myself Mazhar Hussain, Currently a doctoral student. 
-            Working on the battery thermal management sytems, overlooking the design and development
-            in Sustainable Energy Research Lab.
-          </p>
-          <p>
-            I aim to optimize thermal regulation for advanced energy storage applications. 
-            I love to work and understand the battery modeling techniques and life-cycle degradation.
-            Passionate about clean energy and efficient solutions, 
-            I strive to contribute to the development of sustainable technologies for a greener future.
-            I strongly believe that we can decarbonize and make our cities breathable and sustainable. 
-          </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-          <h3 class="h3 service-title">What i'm doing</h3>
-          <ul class="service-list">
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Battery Modeling</h4>
-                <p class="service-item-text">
-                   MSMD (P2D, ECM, NTGK), PyBAMM (SPM, SPMe), MATLAB-SIMULINK (ROM)
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">CFD Simulations</h4>
-                <p class="service-item-text">
-                   ANSYS, COMSOL, STAR-CCM+, GT-Suite, OPENFOAM (basic)
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Experimentation</h4>
-                <p class="service-item-text">
-                   FEAD-Test, Cell Characterization, Duty-Cycle Test, Cooling systems
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Machine Learning</h4>
-                <p class="service-item-text">
-                   TensorFlow, Scikit-learn, Metaheuristics Algorithms, JULIA, R
-                </p>
-              </div>
-            </li>
-
-          </ul>
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="MKKhan" width="60" data-testimonials-avatar>
-                </figure>
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dr. M.K. Khan</h4>
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Mazhar's ability to logically approach, methodical nature of reasoning, communication skills, and command over 
-                    English through his presentations in these years are notable. 
-                    He has also demonstrated excellent collaborative skills among his peers that made him stand out from the crowd.
-                  </br>
-                  </br>
-                  Dr. M.K. Khan </br>
-                  Associate Professor, </br>
-                  Head, Sustainable Energy Research Laboratory </br>
-                  Indian Institute of Technology Patna         
-                  </p>
-                </div>
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/my-avatar.png" alt="MPathak" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dr. M. Pathak</h4>
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    I have known him for more than three years, and I can assure you that he is a keen and fast learner who is 
-                    proficient and the epitome of excellence. He is exuberant, attentive to his learning subject, 
-                    and rigorous regarding result-oriented co-curricular activities. Only a handful of students 
-                    I know have the caliber, particularly in academics and other activities. I admire Munavar being one of them. 
-                    </br>
-                    </br>
-                    Dr. M. Pathak </br>
-                    Professor, </br>
-                    Head, Sustainable Energy Research Laboratory </br>
-                    Indian Institute of Technology Patna 
-                  </p>
-                </div>
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Manager" width="60" data-testimonials-avatar>
-                </figure>
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dr. V.K. Gaba</h4>
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Mazhar has worked in developing code for mesoscopic analysis using Lattice Boltzmann MEthod.
-                    We were very pleased with the work done. Additionally he has a
-                    lot of experience and is very concerned about the needs.
-                  </br>
-                  </br>
-                    Dr. V.K. Gabar, M.TECH, Ph.D. </br>
-                    Associate Professor, </br>
-                    Refrigeration and Air Conditioning Lab </br>
-                    National Institute of Technology Raipur </br>
-                  </p>
-                </div>
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/my-avatar.png" alt="Munavar Hussain" width="60" data-testimonials-avatar>
-                </figure>
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Munavar H</h4>
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    As someone who has seen Mazhar grow both personally and professionally, 
-                    I can attest to his strong work ethic, collaborative spirit, and passion for sustainable energy solutions. 
-                    I am confident he will make significant contributions to any team or project he is part of, 
-                    and I wholeheartedly recommend him for roles in research, engineering, or energy technology development.
-                  </br>
-                  </br>
-                    Munavar Hussain</br>
-                    MS in Computer Science </br>
-                    Virginia Tech, USA </br>
-                  </p>
-                </div>
-              </div>
-            </li>
-
-          </ul>
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-          <div class="overlay" data-overlay></div>
-          <section class="testimonials-modal">
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-              <time datetime="2024-06-08">08 June, 2024</time>
-              <div data-modal-text>
-                <p>
-                  Mazhar was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-            </div>
-            
-          </section>
-        </div>
-
-
-        <!--
-          - clients
-        -->
-        <section class="clients">
-          <h3 class="h3 clients-title">Associations & Certifications</h3>
-          <ul class="clients-list has-scrollbar">
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/13logo-cuboulder-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/14logo-ibm-removebg-preview-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/9logo-serb-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/6logo-Vecv-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/4logo-m_m-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/11logo-decibels-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images-new/removebg/10logo-igettata-removebg-preview.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-        </section>
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-      <article class="resume" data-page="resume">
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-        <!--
-        - #RESUME: Publications
-      -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Publications</h3>
-          </div>
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Indirect liquid cooled BTMS | International Communications in Heat and Mass Transfer </h4>
-              <span>August 2024</span>
-              <p class="timeline-text">
-                  <a href="https://www.sciencedirect.com/science/article/pii/S0735193324008418" style="color: rgb(38, 255, 0)">
-                     Access Here &#169; ICHMT | Elsevier Ltd.  </a> 
-                     Numerical evaluation of nanofluid-based indirect liquid cooling of a Li-ion battery pack using equivalent circuit model under static and dynamic loading conditions       
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Immersion-based BTMS of LTO batteries | Energy Conversion and Management</h4>
-              <span>April 2024</span>
-              <p class="timeline-text">
-                  <a href="https://www.sciencedirect.com/science/article/pii/S0196890424005855" style="color: rgb(38, 255, 0)">
-                    Access Here &#169; ECM | Elsevier Ltd. </a> 
-                     Thermal management of high-energy lithium titanate oxide batteries using an effective channeled dielectric fluid immersion cooling system         
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">PCM encapsulated BTMS | Journal of Energy Storage</h4>
-              <span>April 2023</span>
-              <p class="timeline-text">
-                  <a href="https://www.sciencedirect.com/science/article/pii/S2352152X23006874" style="color: rgb(38, 255, 0)">
-                    Access Here &#169; JES | Elsevier Ltd. </a> 
-                     Thermal analysis of phase change material encapsulated li-ion battery pack using multi-scale multi-dimensional framework          
-              </p>
-            </li>
-
-
-          </ol>
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Conferences</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">IHMTC-2023 at IIT Patna</h4>
-              <span>14 Dec 2023 - 17 Dec 2023 </span>
-              <p class="timeline-text">
-                Paper titled "Numerical modelling of porous electrode design and thermal management of lithium battery pack</br>
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">IHMTC-2023 at IIT Patna</h4>
-              <span>14 Dec 2023 - 17 Dec 2023 </span>
-              <p class="timeline-text">
-                Paper titled "Numerical analysis of indirect liquid cooling system for the pouch type batteries using a 2RC circuit model formulation"</br>
-              </p>
-            </li>
-
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">ICCHMT-2023 at HSB Germany</h4>
-              <span>04 Sep 2023 - 08 Sep 2023 </span>
-              <p class="timeline-text">
-                Paper titled "A novel immersion vooling systrm for high energy lithium ion batteries"</br>
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">FMFP-2022 at IIT Roorkee</h4>
-              <span>14 Dec 2022 - 16 Dec 2022 </span>
-              <p class="timeline-text">
-                <a href="https://link.springer.com/chapter/10.1007/978-981-99-7827-4_30" style="color: rgb(38, 255, 0)">
-                  Access Here &#169; LME | Springer Nature Ltd. </a> 
-                Paper titled "Numerical Modelling of the PCM embedded battery pack using Equivalent Circuit Model</br>
-                </p>
-            </li>
-            
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">AHTFD-2022 at AMU Aligarh</h4>
-              <span>1 Dec 2022 - 3 Dec 2022 </span>
-              <p class="timeline-text">
-                Paper titled "Numerical Investigation of the PCM encased battery pack under different loading conditions" </br>
-              </p>
-            </li>
-          </ol>
-        </section>
-
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-    
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Research Assistant</h4>
-              <span>Aug 2021 - present </span>
-              <p class="timeline-text">
-                Involved in assisting of following subjects: Engineering Mechanics, Workshop, Fluid Mechanics, Refrigeration and Air conditioning</br>
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title"> Teaching Assistant</h4>
-              <span>Aug 2019 -June 2021 </span>
-              <p class="timeline-text">
-                Involved in assisting of following subjects: Sustinability, Heat and Mass Transfer, Computational Fluid Dynamics</br>
-              </p>
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Graduate Engineer, VE Commercial Vehicles</h4>
-              <span>May 2017 - July 2018 </span>
-              <p class="timeline-text">
-                Part of Engine design and integratikn team. Worked on FEAD and cooling installation system for Mild Hybrid Truck. Managed drive cycle testing on breaking air compressors and fan controllers. Part of EV-FEAD team.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Research Intern, NITN </h4>
-              <span>Mar 2016 - Aug 2016</span>
-              <p class="timeline-text">
-                Worked on the analysis of vertical axis wind turbines with new designs created using Solidworks.
-              </p>
-            </li>
-            
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Quality Intern, Mahindra & Mahindra</h4>
-              <span>April 2015 - July 2015</span>
-              <p class="timeline-text">
-                Performed the quality and fish bone cause and root analysis of spur gears in alfa laval mahindra vehicles.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Comraderie</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Technical Support at VECV</h4>
-              <span>Aug 2017 - April 2018 </span>
-              <p class="timeline-text">
-                Was part of team which worked with SMAAT tech, NVH analysis of vehicle, engine encapsulation etc.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Social Intern, BGSVP</h4>
-              <span>Nov 2015 - Dec 2015  </span>
-              <p class="timeline-text">
-                Successfully volunteered at ZARAP dist in konkan area regarding the installation of domestic biogas plants
-              </p>
-            </li>
-            
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Organiser IHMTC, IITP</h4>
-              <span>Dec 2023 </span>
-              <p class="timeline-text">
-                Part of the organising team which overlooked accomodation for participants of conference.
-              </p>
-            </li>            
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Social Volunteer, Udaan NGO </h4>
-              <span>Year 2015-2016 </span>
-              <p class="timeline-text">
-                Worked as a parttime teacher outside clg hours for underprevilged kids in urban nagpur area.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Certifications</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Micro-Sepecilization </h4>
-              <span>Jun 2017 — June 2021</span>
-              <p class="timeline-text">
-                Obtained the micro-specilization degree in Li-ion battery testing and analysis, Decibels lab
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Machine Learning Certification </h4>
-              <span>Jun 2015 - Apr 2017  </span>
-              <p class="timeline-text">
-                The workshop was conducted for a knowledge transfer regarding machine learning
-                at MNIT Jaipur, with certification.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Achievements & Extra-Curricular</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title"> Prof. S.C. Mishra Award </h4>
-              <span>Dec 2023</span>
-              <p class="timeline-text">
-                Recieved the award from IHMTC association for best paper at IHMTC 2023, IITP
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title"> Gold Medal in Masters </h4>
-              <span>June 2021</span>
-              <p class="timeline-text">
-                Recieved the medal for good academic performance in Masters of Technology at NITRR
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Regional Winner </h4>
-              <span>Feb 2017  </span>
-              <p class="timeline-text">
-                Nation-wide whitepaper competition on connected vehicles conducted by VECV Ltd.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Runnerup in casestudy competetion </h4>
-              <span>Apr 2017  </span>
-              <p class="timeline-text">
-                Nation-wide competetion on future of mobility group presentation conducted by VECV Ltd.               
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Participation in Multiple Tech events </h4>
-              <span>Jun 2015 - Apr 2017  </span>
-              <p class="timeline-text">
-                Participation in the events like Mechatryst, Robotrekker in tech fests at VNIT and NITW       
-              </p>
-            </li>
-          </ol>
-        </section>
-
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Doctorate</h4>
-              <span>Jun 2021 — Present</span>
-              <p class="timeline-text">
-                Doctoral degree in sustainable research laboratory in IITP with 9.57 CGPA.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Masters</h4>
-              <span>Jun 2019 — June 2021</span>
-              <p class="timeline-text">
-                Degree in Thermal Sciences and Engineering in NITRR with 8.91 CGPA.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Bachelors</h4>
-              <span>Jun 2013 — June 2017</span>
-              <p class="timeline-text">
-                Degree in Mechanical Sciences and Engineering in VNIT Nagpur with 7.91 CGPA.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Intermediate </h4>
-              <span>Jun 2011 - Apr 2013  </span>
-              <p class="timeline-text">
-                Board of Intermediate Education, NJC-HYD, with 97.4%.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Secondary Education </h4>
-              <span>Jun 2006 - Apr 2011</span>
-              <p class="timeline-text">
-                Board of Secondary Education, CHS-WNP, with 94.5%.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-
-        <section class="skill">
-          <h3 class="h3 skills-title">My skills</h3>
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">CAD: ProE</h5>
-                <data value="80">70%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">ANSYS</h5>
-                <data value="70">70%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Python</h5>
-                <data value="90">60%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 60%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">MATLAB</h5>
-                <data value="50">60%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">TecPlot, LaTEX</h5>
-                <data value="50">60%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 60%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">MS Tools</h5>
-                <data value="50">60%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 60%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">COMSOL</h5>
-                <data value="50">30%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 30%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">OpenFOAM</h5>
-                <data value="50">20%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 20%;"></div>
-              </div>
-            </li>
-          </ul>
-        </section>
-      </article>
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" id="portfolio" data-page="portfolio">
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-        <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter-btn>research</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter-btn>industry</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter-btn>programming</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter-btn>certifications</button>
-            </li>
-          </ul>
-
-          <div class="filter-select-box">
-            <button class="filter-select" data-select>
-              <div class="select-value" data-selecct-value>Select category</div>
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-            </button>
-
-            <ul class="select-list">
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-              <li class="select-item">
-                <button data-select-item>research</button>
-              </li>
-              <li class="select-item">
-                <button data-select-item>industry</button>
-              </li>
-              <li class="select-item">
-                <button data-select-item>programming</button>
-              </li>
-              <li class="select-item">
-                <button data-select-item>certifications</button>
-              </li>
-            </ul>
-          </div>
-
-
-          <ul class="project-list">
-
-              <li class="project-item  active" data-filter-item data-category="research">
-                <a  href="p11_batterymod.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/1research-battmod12.jpg" alt="arrival" loading="lazy">
-                </figure>
-                <h3 class="project-title">Battery Modeling</h3>
-                <p class="project-category">Modeling and Degradation Analysis</p>
-              </a>
-            </li>
-
-              <li class="project-item  active" data-filter-item data-category="research">
-                <a href="p12_btms.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/1research-btms2.jpg" alt="arrival" loading="lazy">
-                </figure>
-                <h3 class="project-title">Battery Thermal Systems</h3>
-                <p class="project-category">Pack Design & Simulation</p>
-              </a>
-            </li>
-
-                <li class="project-item  active" data-filter-item data-category="research">
-                  <a href="p13_lbm.html">
-                    <figure class="project-img">
-                      <div class="project-item-icon-box">
-                        <ion-icon name="eye-outline"></ion-icon>
-                      </div>
-                      <img src="./assets/images-new/projects/2research-lbm.png" alt="finance" loading="lazy">
-                    </figure>
-                    <h3 class="project-title">Lattice Boltzmann Method </h3>
-                    <p class="project-category">Source Coding with MATLAB</p>
-                  </a>
-                </li>
-              
-                <li class="project-item  active" data-filter-item data-category="research">
-                  <a href="p14_cfdheatsink.html">             
-                    <figure class="project-img">
-                      <div class="project-item-icon-box">
-                        <ion-icon name="eye-outline"></ion-icon>
-                      </div>             
-                      <img src="./assets/images-new/projects/3research-cfd2.PNG" alt="orizon" loading="lazy">
-                    </figure>             
-                    <h3 class="project-title">CFD analysis of Finned Heat sinks</h3>
-                    <p class="project-category">Modelling & Simulation</p>
-                  </a>
-                </li>
-
-                <li class="project-item  active" data-filter-item data-category="research">
-                  <a href="p15_cfdvawt.html">
-                    <figure class="project-img">
-                      <div class="project-item-icon-box">
-                        <ion-icon name="eye-outline"></ion-icon>
-                      </div>
-                      <img src="./assets/images-new/projects/4research-vawt.jpg" alt="fundo" loading="lazy">
-                    </figure>
-                    <h3 class="project-title">CFD analysis of VAWT's</h3>
-                    <p class="project-category">Modelling & Simulation</p>
-                  </a>
-                </li>
-
-
-            <li class="project-item  active" data-filter-item data-category="industry">
-              <a href="p21_fead.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/1industry-fead.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">FEAD system for Hybrid Truck</h3>
-                <p class="project-category">Design & Development</p>
-              </a>
-            </li>
-          
-            <li class="project-item  active" data-filter-item data-category="industry">
-              <a href="p22_aircompressors.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/2industry-aircomp.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Air Compressors</h3>
-                <p class="project-category">Duty Cycle tests & Product Maintainence</p>
-              </a>
-            </li>
-          
-            <li class="project-item  active" data-filter-item data-category="industry">
-              <a href="p23_engineencap.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/3industry-nvh2.PNG" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Noise Cancellation</h3>
-                <p class="project-category">Technical Assistance from Engine team</p>
-              </a>
-            </li>
-          
-            <li class="project-item  active" data-filter-item data-category="industry">
-              <a href="p24_gearfailure.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/4industry-gear.PNG" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Quality Analysis of Gears</h3>
-                <p class="project-category">SWOT Analysis & Solutions</p>
-              </a>
-            </li>
-
-
-            <li class="project-item  active" data-filter-item data-category="programming">
-              <a href="p31_bmsmatlab.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/1programmming-matlab.PNG" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">BMS using MATLAB-SIMULINK</h3>
-                <p class="project-category">Coding-Battery Management System</p>
-              </a>
-            </li>
-          
-            <li class="project-item  active" data-filter-item data-category="programming">
-              <a href="p32_webdevop.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/3programming-vscode.png" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Web development</h3>
-                <p class="project-category">Working on the Github pages</p>
-              </a>
-            </li>
-          
-            <li class="project-item  active" data-filter-item data-category="programming">
-              <a href="p33_scipy.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/2programming-spyder.PNG" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Scientific Computing with Python</h3>
-                <p class="project-category">Coding-NumPy, SciPy</p>
-              </a>
-            </li>
-          
-            <li class="project-item  active" data-filter-item data-category="programming">
-              <a href="p34_metahuristics.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/4programming-meta.PNG" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Metaheuristics with Python & MATLAB</h3>
-                <p class="project-category">Coding with datasets</p>
-              </a>
-            </li>
-
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p41_bmsboulder.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-bms.PNG.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">BMS University of Colorado</h3>
-                <p class="project-category">Algorithms Battery Management Systems (Specialization)</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p42_battASU.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-batt.PNG.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Battery: Arizona State University</h3>
-                <p class="project-category">Advances in Battery Technology (Specialization)</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p43_MLmath.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-mlmath.PNG.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">MLMath: Imperial College London</h3>
-                <p class="project-category">Mathematics for Machine Learning (Specialization)</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p44_questioncos.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-ques.PNG.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Philosophy: Darmouth College</h3>
-                <p class="project-category">Questioning reality (Specialization)</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p45_DSIBM.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-ibm.png.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">IBM: Data Science</h3>
-                <p class="project-category">Professional Certification</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p46_MLIBM.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-ibm-ml.PNG.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">IBM: Machine Learning</h3>
-                <p class="project-category">Professional Certification</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p47_LiionDecibels.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-decibels.PNG.PNG" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">Li-ion: Decibels lab</h3>
-                <p class="project-category">Micro-specialization Certification</p>
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="certifications">
-              <a href="p48_MLFTL.html">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images-new/projects/certifications-ftl.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">CFD: Machine Learning</h3>
-                <p class="project-category">Course Certification</p>
-              </a>
-            </li>
-
-
-
-
-          </ul>
-        </section>
-      </article>
-
-
-      <!--
-        - #BLOG
-      -->
-      
-      <article class="blog" data-page="blog">
-        <header>
-          <h2  class="h2 article-title">Blog</h2>
-        </header>
-        <section class="blog-posts">
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="b1_ICEvsEV.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/Blog1-EV.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-                <div id='blog' class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">MS</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">Dec 07, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">ICE vs EV</h3>
-                  <p class="blog-text">
-                    In this blog, i have discussed the aspects one needs to look into while selecting a College and stream for MS in USA.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b2_naanyen.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/Blog2-ARR.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">CS</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">June 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Naan Yen: AR Rahman</h3>
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b3_newtech.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Tech</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">April 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">New Technology ahead</h3>
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b4_matteroftime.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Personal</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">Aug 15, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Matter of Time</h3>
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b2_computersci.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">CS</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">June 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Naan Yen: AR Rahman</h3>
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b3_newtech.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Tech</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">April 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">New Technology ahead</h3>
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b4_matteroftime.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Personal</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">Aug 15, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Matter of Time</h3>
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b2_computersci.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">CS</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">June 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Naan Yen: AR Rahman</h3>
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b3_newtech.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Tech</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">April 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">New Technology ahead</h3>
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b4_matteroftime.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Personal</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">Aug 15, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Matter of Time</h3>
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b2_computersci.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">CS</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">June 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Naan Yen: AR Rahman</h3>
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b3_newtech.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Tech</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">April 23, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">New Technology ahead</h3>
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="b4_matteroftime.html">
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Personal</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-02-23">Aug 15, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">Matter of Time</h3>
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-          </ul>
-        </section>
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-        <header>
-          <h2 class="h2 article-title">#Meet me</h2>
-        </header>
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15225.629964830334!2d78.3641679!3d17.4401999!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x961e9ca85b325c94!2sNew%20Sucasa%20Grand%20Men&#39;s%20PG!5e0!3m2!1sen!2sin!4v1670392760880!5m2!1sen!2sin"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-          <h3 class="h3 form-title">#Mail me</h3>
-          <form action="#" class="form" data-form>
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-          </form>
-        </section>
-      </article>
-    </div>
-  </main>
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:30}
+#nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s,transform .5s;border-bottom:1px solid transparent}
+#nav.s{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-color:var(--line)}
+#nav.h{transform:translateY(-100%)}
+#nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+#nav .nm{font-family:var(--serif);font-size:21px;text-decoration:none}
+#nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+#nav ul a{display:block;padding:12px;text-decoration:none;color:var(--mute);font-size:14px;white-space:nowrap;position:relative}
+#nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+#nav ul a:hover,#nav ul a.on{color:var(--ink)}#nav ul a.on::after{transform:none}
+@media(max-width:700px){#nav .nm{display:none}#nav ul{margin:0 auto}#nav ul a{padding:12px 8px;font-size:13px}#nav ul a::after{left:8px;right:8px}#nav li:nth-child(5){display:none}}
+</style>
+<div id="bar"></div><div id="cur"></div>
+<nav id="nav"><div class="wrap">
+<a class="nm" href="#top">Mazhar Hussain</a>
+<ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers">Publications</a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#contact">Contact</a></li></ul>
+</div><div class="wrap" id="sub" aria-label="In this section"></div></nav>
+<style>
+#nav #sub{height:0}#nav #sub.v{height:50px}
+#sub{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;height:0;opacity:0;transition:height .45s cubic-bezier(.2,.65,.2,1),opacity .35s}
+#sub.v{height:50px;opacity:1;padding-bottom:8px}
+#sub em{font:italic 15px var(--serif);color:var(--mute);flex:none;margin-right:6px}
+#sub a{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);text-decoration:none;transition:color .3s,background .3s,border-color .3s}
+#sub a:hover{color:var(--ink);border-color:var(--ink)}
+#sub a.on{color:#fff;background:var(--grad);border-color:transparent}
+#totop{position:fixed;right:20px;bottom:20px;z-index:25;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:18px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s}
+#totop.v{opacity:1;transform:none;pointer-events:auto}
+#totop svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#totop circle{fill:none;stroke-width:2}
+</style>
+<a id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" stroke="var(--line)"/><circle id="ring" cx="26" cy="26" r="24" stroke="url(#gr)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>↑</a>
+
+<style>
+#top{position:relative;overflow:hidden;min-height:100svh;display:grid;align-items:center;padding:110px 0 60px}
+#top .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+#top h1{font-size:clamp(58px,9.4vw,126px);line-height:.95;letter-spacing:-.03em;font-weight:300}
+#top h1 span{display:block;overflow:hidden}
+#top h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.3s cubic-bezier(.2,.65,.2,1) forwards}
+#top h1 span:last-child i{font-style:italic;padding-right:.12em;background:linear-gradient(100deg,var(--cu1),var(--cu2),var(--cu3),var(--cu2),var(--cu1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.3s cubic-bezier(.2,.65,.2,1) .15s forwards,sheen 7s linear 1.6s infinite}
+@keyframes up{to{transform:none}}
+.fi{opacity:0;animation:fade 1.2s ease forwards;animation-delay:var(--d)}
+@keyframes fade{to{opacity:1}}
+#top .lead{max-width:32ch;color:var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font:400 30px/1.1 var(--serif)}
+#cell{width:100%;height:auto;max-height:78svh;color:var(--ink);overflow:visible}
+#cell .sp{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dr 1.6s cubic-bezier(.45,.1,.2,1) .2s forwards}
+#cell text{stroke:none;fill:var(--mute);font:13px Inter}
+#cell .ly{font:500 13px Inter;fill:var(--cu2)}
+#cell .lt{font:400 18px var(--serif);fill:var(--ink)}
+#cell .lt.big{font-size:26px}
+#cell .ls{font-size:12.5px}
+#cell .nw{font:italic 400 30px var(--serif);fill:#fff}
+#cell .nw2{font:500 12px Inter;fill:rgba(255,255,255,.85)}
+#cell .cap{font:500 13px Inter;fill:var(--ink)}
+#cell .ticks{stroke:var(--line)}#cell .ticks text{font-size:11px}
+#cell .ol{stroke:var(--line);stroke-width:1}
+#cell .cg .fl{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:fill .9s cubic-bezier(.2,.65,.2,1) var(--d) forwards}
+@keyframes fill{to{transform:none}}
+#cell .lb{opacity:0;animation:fade .9s ease var(--d) forwards}
+#cell .lb path{stroke:var(--line)}
+#cell a{cursor:pointer;text-decoration:none}
+#cell .lb:hover .lt,#cell .cg:hover~.lb .lt{fill:var(--cu1)}
+#cell .cg:hover .ol,#cell .cg:focus .ol{stroke:var(--cu2);stroke-width:2}
+#cell .now .fl{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--cu2) 60%,transparent))}
+#cell .cg.now{animation:glow 3s ease-in-out 3.4s infinite}#cell .lb.now .lt{fill:var(--cu1)}#cell .lb.now .ly{font-size:14px}
+@keyframes glow{50%{opacity:.86}}
+#cell .wave{animation:wv 3.5s linear infinite}
+@keyframes wv{to{transform:translateX(-64px)}}
+@keyframes dr{to{stroke-dashoffset:0}}
+.cue{display:inline-flex;gap:12px;align-items:center;margin-top:34px;font-size:14px;color:var(--mute);text-decoration:none}
+.cue i{width:1px;height:36px;background:var(--line);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{to{top:100%}}
+@media(max-width:860px){#top .wrap{grid-template-columns:minmax(0,1fr)}#cell{max-height:42svh;order:-1}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header id="top"><div class="aur" id="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
+<div>
+<p class="k fi" style="--d:.1s">Battery modeling engineer · Ph.D., IIT Patna</p>
+<h1><span><i>Mazhar</i></span><span><i>Hussain</i></span></h1>
+<p class="lead fi" style="--d:.7s">Keeping lithium-ion batteries cool, from the physics of a single cell to the cooling of a whole pack.</p>
+<div class="meta fi" style="--d:1s"><span><b data-n="3">0</b>journal articles</span><span><b data-n="5">0</b>conference papers</span><span><b data-n="1">0</b>best-paper award</span><span><b data-n="9.57" data-d="2">0</b>doctoral CGPA</span></div>
+<a class="cue fi" style="--d:1.3s" href="#question"><i></i>Scroll to begin</a>
+</div>
+<svg id="cell" viewBox="100 20 560 530" fill="none" stroke="currentColor" role="img" aria-label="A career drawn as a battery charging: B.E. at VNIT Nagpur, VE Commercial Vehicles, M.Tech at NIT Raipur and a Ph.D. at IIT Patna fill the lower cells; the top cell, glowing, is the present work in battery modeling and state estimation">
+<defs><linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cu1)"/><stop offset=".6" style="stop-color:var(--cu2)"/><stop offset="1" style="stop-color:var(--cu3)"/></linearGradient>
+<linearGradient id="grh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--cu1)"/><stop offset=".55" style="stop-color:var(--cu2)"/><stop offset="1" style="stop-color:var(--cu3)"/></linearGradient>
+<clipPath id="topc"><rect x="162" y="72" width="126" height="120" rx="8"/></clipPath></defs>
+<rect x="195" y="38" width="60" height="22" rx="4" stroke-width="1.2" class="sp" style="--l:170"/>
+<rect x="150" y="60" width="150" height="440" rx="20" stroke-width="1.4" class="sp" style="--l:1180"/>
+<a href="#ch1" class="cg" style="--d:0.5s"><rect x="162" y="422" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 18%,transparent)"/><rect x="162" y="422" width="126" height="66" rx="6" class="ol"/></a><a href="#ch2" class="cg" style="--d:0.95s"><rect x="162" y="348" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 30%,transparent)"/><rect x="162" y="348" width="126" height="66" rx="6" class="ol"/></a><a href="#ch3" class="cg" style="--d:1.4s"><rect x="162" y="274" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 42%,transparent)"/><rect x="162" y="274" width="126" height="66" rx="6" class="ol"/></a><a href="#ch4" class="cg" style="--d:1.85s"><rect x="162" y="200" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 54%,transparent)"/><rect x="162" y="200" width="126" height="66" rx="6" class="ol"/></a>
+<a href="#ch5" class="cg now" style="--d:2.4s"><g clip-path="url(#topc)"><rect x="162" y="72" width="126" height="120" style="fill:url(#gr)" class="fl"/><path class="wave" d="M150 92 Q 182 82 214 92 T 278 92 T 342 92 V 200 H150Z" fill="rgba(255,255,255,.14)" stroke="none"/></g><rect x="162" y="72" width="126" height="120" rx="8" class="ol" style="stroke:var(--cu2)"/><text x="225" y="128" text-anchor="middle" class="nw">Now</text><text x="225" y="150" text-anchor="middle" class="nw2">2025 –</text></a>
+<g class="ticks"><path d="M132 500 h16"/><path d="M132 456 h10"/><path d="M132 412 h10"/><path d="M132 368 h10"/><path d="M132 324 h10"/><path d="M132 280 h16"/><path d="M132 236 h10"/><path d="M132 192 h10"/><path d="M132 148 h10"/><path d="M132 104 h10"/><path d="M132 60 h16"/><text x="122" y="504" text-anchor="end">0</text><text x="122" y="64" text-anchor="end">100</text></g>
+<a href="#ch1" class="lb" style="--d:0.8s"><path d="M300 455.0 H330"/><text x="338" y="451.0" class="ly">2013</text><text x="380" y="451.0" class="lt">B.E., VNIT Nagpur</text><text x="338" y="469.0" class="ls">Mechanical engineering</text></a><a href="#ch2" class="lb" style="--d:1.25s"><path d="M300 381.0 H330"/><text x="338" y="377.0" class="ly">2017</text><text x="380" y="377.0" class="lt">VE Commercial Vehicles</text><text x="338" y="395.0" class="ls">Engines, FEAD, cooling</text></a><a href="#ch3" class="lb" style="--d:1.7s"><path d="M300 307.0 H330"/><text x="338" y="303.0" class="ly">2019</text><text x="380" y="303.0" class="lt">M.Tech, NIT Raipur</text><text x="338" y="321.0" class="ls">Thermal sciences · gold medal</text></a><a href="#ch4" class="lb" style="--d:2.15s"><path d="M300 233.0 H330"/><text x="338" y="229.0" class="ly">2021</text><text x="380" y="229.0" class="lt">Ph.D., IIT Patna</text><text x="338" y="247.0" class="ls">Battery thermal management · ANRF project</text></a>
+<a href="#ch5" class="lb now" style="--d:2.7s"><path d="M300 132 H330"/><text x="338" y="112" class="ly">Now</text><text x="338" y="140" class="lt big">Battery modeling engineer</text><text x="338" y="162" class="ls">State estimation (SOC, SOH) · thermal management</text><text x="338" y="180" class="ls">SmartHelio 2025 · Ph.D. defended Dec 2025</text></a>
+<text x="225" y="526" text-anchor="middle" class="cap">State of charge <tspan id="soc">0</tspan>%</text>
+</svg>
+</div></header>
+<style>
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;position:relative;z-index:2;background:var(--bg)}
+.mq div{display:flex;width:max-content;animation:mq 46s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:44px;padding-right:44px;font:italic 300 clamp(22px,2.6vw,34px)/1 var(--serif);white-space:nowrap}
+.mq span:nth-child(3n+2){color:var(--mute)}
+.mq span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mqd"><span>Battery modeling</span><span>Indirect liquid cooling</span><span>Immersion cooling</span><span>Phase-change materials</span><span>Equivalent circuit models</span><span>PyBaMM</span><span>CFD</span><span>Lattice Boltzmann</span><span>State-of-charge estimation</span><span>Machine learning</span><span>Battery modeling</span><span>Indirect liquid cooling</span><span>Immersion cooling</span><span>Phase-change materials</span><span>Equivalent circuit models</span><span>PyBaMM</span><span>CFD</span><span>Lattice Boltzmann</span><span>State-of-charge estimation</span><span>Machine learning</span></div></div>
+
+<style>
+#question{border-top:1px solid var(--line)}
+.man{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,50px);line-height:1.25;max-width:24em;margin:0}
+.man w{color:var(--faint);transition:color .35s}
+.man w.l{color:var(--ink)}
+.man w.a.l{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.08em}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(64px,9vw,110px)}
+.four div{border-top:1px solid var(--line);padding-top:18px;position:relative;transition:transform .5s cubic-bezier(.2,.65,.2,1),opacity 1s,translate 1s}.four div::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.65,.2,1) calc(var(--d) + .3s)}.four div.in::before{transform:none}.four div:hover h3{color:var(--hot)}.four h3{transition:color .4s}
+.four h3{font-size:24px}
+.four p{margin:8px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#glance{padding-top:clamp(64px,8vw,104px)}
+.gh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.gh .lead{margin:0;color:var(--ink);max-width:46ch}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.bento>article{grid-column:span 4;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,28px);background:color-mix(in srgb,var(--bg2) 60%,transparent);position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.65,.2,1),border-color .5s,opacity 1s}
+.bento>article:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 50%,var(--line))}
+.bento h3{font-size:14px;font-family:Inter;color:var(--mute);margin:0 0 14px}
+.bento .b1{grid-column:span 7;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--cool) 16%,transparent),transparent 60%),radial-gradient(80% 120% at 0% 100%,color-mix(in srgb,var(--hot) 12%,transparent),transparent 60%),var(--bg2)}
+.bento .b2{grid-column:span 5}.bento .b6{grid-column:1/-1}
+.b1 .now{font:400 clamp(26px,2.8vw,36px)/1.15 var(--serif);color:var(--ink);margin:0}
+.b1 .now em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.b1 p{color:var(--mute);margin:14px 0 0;max-width:46ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.jump a:first-child,.jump a:hover{background:var(--grad);color:#fff;border-color:transparent}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0;padding-top:0}
+.rows b{font-weight:500}.rows small{color:var(--mute);font-size:13px;grid-column:1}
+.rows i{font:400 26px/1 var(--serif);font-style:normal;grid-column:2;grid-row:1/3;align-self:center}
+.b2 .rows li:first-child i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hon li i{font-size:14px;font-family:Inter;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
+.chips span.x{border-color:var(--ink);color:var(--ink);font-weight:500}
+.tl{overflow-x:auto;padding-bottom:4px}
+.tlin{min-width:900px;position:relative;padding-top:64px}
+.trk{position:relative;height:40px}
+.seg{position:absolute;top:12px;height:16px;border-radius:99px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.65,.2,1) var(--d)}
+.b6.in .seg{transform:none}
+.seg b{position:absolute;left:0;bottom:24px;font:500 13px Inter;white-space:nowrap;color:var(--ink)}
+.seg b small{display:block;font-weight:400;color:var(--mute)}
+.seg.live::after{content:"";position:absolute;right:-3px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:pul 2s infinite}
+@keyframes pul{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.mk{position:absolute;top:34px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);opacity:0;transition:opacity .6s var(--d)}
+.b6.in .mk{opacity:1}
+.mk span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap}
+.mk.r1 span{top:31px}.mk.r2 span{top:46px}
+.yrs{position:relative;height:40px;border-top:1px solid var(--line);margin-top:62px}.yrs span:first-child{transform:none}
+.yrs span{position:absolute;top:8px;font-size:12px;color:var(--mute);transform:translateX(-50%)}
+@media(max-width:960px){.bento>article,.bento .b1,.bento .b2{grid-column:span 6}.bento .b1{grid-column:1/-1}}
+@media(max-width:600px){.gh{grid-template-columns:minmax(0,1fr)}.bento>article,.bento .b2{grid-column:1/-1}}
+</style>
+<section id="glance"><div class="wrap">
+<div class="gh rv"><div><p class="k">At a glance</p><h2>The thirty-second version</h2></div><p class="lead">A mechanical engineer turned battery specialist: three degrees, a year designing truck engines, a doctorate on keeping lithium-ion packs cool with three journal articles and a best-paper award, and then battery-storage analytics at a Y Combinator startup.</p></div>
+<div class="bento">
+<article class="b1 rv"><h3>Most recently</h3><p class="now">Battery Modeling Engineer at <em>SmartHelio</em>, after a Ph.D. at IIT Patna</p><p>Kalman-filter SOC estimation and data-driven SOH and fault models for battery storage (Jun – Nov 2025), on top of doctoral work on liquid, immersion and phase-change cooling of lithium-ion packs. Ph.D. defended December 2025.</p><div class="jump"><a href="#papers">Read the papers</a><a href="#projects">See the projects</a><a href="#contact">Get in touch</a></div></article>
+<article class="b2 rv" style="--d:.08s"><h3>Education</h3><ul class="rows">
+<li><b>Ph.D., IIT Patna</b><small>Sustainable Energy Research Lab · 2021 – 25 · defended Dec 2025</small><i>9.57</i></li>
+<li><b>M.Tech, NIT Raipur</b><small>Thermal Sciences & Engineering · 2019 – 21 · gold medal</small><i>8.91</i></li>
+<li><b>B.E., VNIT Nagpur</b><small>Mechanical Sciences & Engineering · 2013 – 17</small><i>7.91</i></li></ul></article>
+<article class="b3 rv" style="--d:.12s"><h3>Experience</h3><ul class="rows hon">
+<li><b>Battery Modeling Engineer</b><small>SmartHelio (YC 2022) · Delhi</small><i>2025</i></li>
+<li><b>Research Assistant</b><small>IIT Patna</small><i>2021 – 25</i></li>
+<li><b>Teaching Assistant</b><small>Heat transfer, CFD, sustainability</small><i>2019 – 21</i></li>
+<li><b>Graduate Engineer</b><small>VE Commercial Vehicles · engines & FEAD</small><i>2017 – 18</i></li>
+</ul></article>
+<article class="b4 rv" style="--d:.16s"><h3>Honours</h3><ul class="rows hon">
+<li><b>Prof. S.C. Mishra Award</b><small>Best paper, IHMTC 2023</small><i>2023</i></li>
+<li><b>ANRF CRG grant</b><small>₹63.36 lakh BTMS project · core researcher</small><i>2024</i></li>
+<li><b>Gold Medal</b><small>M.Tech, NIT Raipur</small><i>2021</i></li>
+<li><b>Regional Winner</b><small>VECV connected-vehicles whitepaper</small><i>2017</i></li>
+</ul></article>
+<article class="b5 rv" style="--d:.2s"><h3>Expertise</h3><div class="chips"><span class="x">Battery modeling</span><span class="x">CFD</span><span class="x">Experimentation</span><span class="x">Machine learning</span><span>ANSYS</span><span>COMSOL</span><span>STAR-CCM+</span><span>GT-Suite</span><span>PyBaMM</span><span>MATLAB-Simulink</span><span>Python</span><span>Kalman filters</span><span>SQL</span><span>Azure</span><span>TensorFlow</span><span>ProE</span><span>LaTeX</span></div><h3 style="margin-top:20px">Languages</h3><p style="margin:0">English, Hindi, Telugu, Urdu, Español</p></article>
+<article class="b6 rv" style="--d:.1s"><h3>Timeline</h3><div class="tl" id="tl"><div class="tlin"><div class="trk" id="trk"></div><div class="yrs" id="yrs"></div></div></div></article>
+</div></div></section>
+<section id="question"><div class="wrap">
+<p class="k rv">The question</p>
+<p class="man" id="man">A lithium-ion cell is happiest in a narrow band of temperature. Too hot and it ages, too uneven and the pack fails early. My work asks how to *hold* that band, by modelling how heat is born inside each cell and designing the cooling that carries it away, so that clean energy can make our cities *breathable.*</p>
+<div class="four" id="four"></div>
+</div></section>
+
+<style>
+#papers{padding:0;background:var(--bg2)}
+.ph{padding:clamp(80px,11vw,140px) 0 0}
+.run{height:250svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden;--pc:var(--cool);transition:--pc 1.1s}.stage[data-p="1"]{--pc:var(--ac)}.stage[data-p="2"]{--pc:var(--hot)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 65% at 74% 52%,color-mix(in srgb,var(--pc) 22%,transparent),transparent 72%)}
+.ghost{position:absolute;right:-1vw;bottom:-15vw;font:300 clamp(160px,28vw,400px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--pc) 32%,transparent);letter-spacing:-.05em;pointer-events:none;transform:translateY(var(--gy,0));user-select:none}
+.stage .wrap{position:relative;z-index:1}
+.fig .flow,.fig .melt{stroke:var(--pc)}.pp .y b,.pp a.go{color:var(--pc)}.steps i b{background:var(--pc)}.steps i{height:2px}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+.txt,.fig{display:grid}
+.txt>*,.fig>*{grid-area:1/1}
+.pp{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .9s cubic-bezier(.2,.65,.2,1);pointer-events:none}
+.pp.on{opacity:1;transform:none;pointer-events:auto}
+.pp .y{font-size:14px;color:var(--mute)}
+.pp .y b{color:var(--ac);font-weight:500}
+.pp h3{font-size:clamp(24px,2.7vw,34px);line-height:1.22;margin:14px 0 0}
+.pp .j{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mute);margin:14px 0 0}
+.pp p.d{margin:18px 0 0;color:var(--mute);max-width:46ch}
+.pp a.go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--ac);font-size:15px;text-decoration:none;border-bottom:1px solid currentColor}
+.fig svg{width:100%;height:auto;max-height:66svh;color:var(--ink);opacity:0;transition:opacity .8s}
+.fig svg.on{opacity:1}
+.fig text{font:13px Inter;fill:var(--mute);stroke:none}
+.flow{stroke-dasharray:6 8;animation:flw 1.6s linear infinite}
+@keyframes flw{to{stroke-dashoffset:-28}}
+.melt{transform-box:fill-box;transform-origin:center;animation:mlt 4s ease-in-out infinite}
+@keyframes mlt{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.35}}
+.steps{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(24px,5vh,48px);display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.steps i{width:44px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.steps i b{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
+.stage.flat{position:static;height:auto;padding-bottom:40px}.flat .txt>*,.flat .fig>*{grid-area:auto}.flat .pp{opacity:1;transform:none;margin-bottom:40px}.flat .fig svg{opacity:1}.flat .steps{display:none}
+@media(max-width:860px){.stage .wrap{grid-template-columns:minmax(0,1fr);gap:8px;align-content:center}.fig svg{max-height:34svh}.pp h3{font-size:21px}.pp p.d{display:none}.pp .j{font-size:16px;margin-top:8px}}
+</style>
+<section id="papers">
+<div class="wrap ph"><div class="rv" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end"><div><p class="k">Three answers</p><h2>Publications</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Three peer-reviewed articles, each testing a different way to carry heat out of a pack: through a cold plate, through a bath, and into a material that melts. Keep scrolling to move through them.</p></div></div>
+<style>
+.grant{margin:clamp(40px,6vw,64px) 0 clamp(16px,3vw,32px);border-radius:24px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;color:#eef0f7;background:linear-gradient(135deg,light-dark(#1c2633,#161b22),light-dark(#121820,#0f1216));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.grant::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(140,192,200,.16),transparent 65%);animation:float 18s ease-in-out infinite alternate}
+.grant::after{content:"";position:absolute;width:460px;height:460px;left:-140px;bottom:-240px;border-radius:50%;background:radial-gradient(circle,rgba(227,162,113,.22),transparent 65%);animation:float 22s ease-in-out infinite alternate-reverse}
+.grant>*{position:relative;z-index:1}
+.grant .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(238,240,247,.1);border:1px solid rgba(238,240,247,.2)}
+.grant .tag i{width:7px;height:7px;border-radius:50%;background:#e3a271;box-shadow:0 0 0 0 #e3a271;animation:pul 2s infinite}
+.grant h3{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:18px 0 0}
+.grant p{margin:16px 0 0;opacity:.82;max-width:58ch}
+.grant a{color:#f0c79a}
+.gfacts{display:grid;gap:0;align-content:start}
+.gfacts div{padding:14px 0;border-top:1px solid rgba(238,240,247,.18)}
+.gfacts div:first-child{border-top:0;padding-top:0}
+.gfacts small{display:block;font-size:13px;opacity:.65}
+.gfacts b{font:400 22px/1.3 var(--serif)}
+.gfacts .amt{font-size:clamp(34px,4vw,48px);background:linear-gradient(100deg,#c27440,#e3a271,#f3d1a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:4px}
+.role div{border-radius:16px;padding:18px;background:rgba(238,240,247,.06);border:1px solid rgba(238,240,247,.14);transition:background .4s,transform .4s}
+.role div:hover{background:rgba(238,240,247,.12);transform:translateY(-3px)}
+.role b{display:block;font:400 19px/1.2 var(--serif);margin-bottom:6px}
+.role span{font-size:14px;opacity:.75}
+@media(max-width:860px){.grant{grid-template-columns:minmax(0,1fr)}.role{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.role{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap" id="grant"><article class="grant rv">
+<div><span class="tag"><i></i>Funded research · my role: core doctoral researcher</span>
+<h3>Design and Development of Robust and Effective Battery Thermal Management Systems (BTMS) for Electric Vehicles (EVs)</h3>
+<p>Li-ion batteries generate significant heat, so effective cooling is crucial to prevent thermal runaway and keep cells between 20 and 50 °C. The project designs, fabricates and tests an advanced battery thermal management system that overcomes the limits of today's air and indirect liquid cooling, especially at high ambient temperatures and in heavy traffic. All three journal articles below are part of it.</p>
+<p style="font-size:13px;opacity:.6">At IIT Patna with <a href="https://iitp.irins.org/profile/62512" target="_blank" rel="noopener">Dr. M.K. Khan</a> and Dr. M. Pathak · <a href="https://www.indiascienceandtechnology.gov.in/node/188147" target="_blank" rel="noopener">project listing ↗</a></p></div>
+<div class="gfacts">
+<div><small>Sanctioned</small><b class="amt">₹63.36 lakh</b></div>
+<div><small>Sponsor</small><b>CRG, ANRF (formerly SERB), Govt. of India</b></div>
+<div><small>Duration</small><b>May 2024 – May 2027</b></div>
+</div>
+<div class="role">
+<div><b>Core researcher</b><span>The project's doctoral researcher, from the proposal stage onward.</span></div>
+<div><b>Proposal</b><span>Co-wrote the funding proposal.</span></div>
+<div><b>Experimental setup</b><span>Designed and built the test rig for the thermal management system.</span></div>
+<div><b>Procurement</b><span>Ran the purchasing of equipment and materials for the lab.</span></div>
+</div>
+</article></div>
+<div class="run" id="run"><div class="stage" id="stage" data-p="0"><span class="ghost" id="ghost" aria-hidden="true">2024</span><div class="wrap">
+<div class="txt" id="ptxt"></div>
+<div class="fig" id="pfig">
+<svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Indirect liquid cooling: pouch cells sandwiched between cold plates carrying nanofluid">
+<path class="draw" pathLength="1" d="M40 330H440"/>
+<g class="cells"><rect class="draw" pathLength="1" x="70" y="80" width="50" height="230" rx="4"/><rect class="draw" pathLength="1" x="150" y="80" width="50" height="230" rx="4" style="--d:.15s"/><rect class="draw" pathLength="1" x="230" y="80" width="50" height="230" rx="4" style="--d:.3s"/><rect class="draw" pathLength="1" x="310" y="80" width="50" height="230" rx="4" style="--d:.45s"/><rect class="draw" pathLength="1" x="390" y="80" width="40" height="230" rx="4" style="--d:.6s" opacity=".4"/></g>
+<path d="M85 80v-18M105 80v-18M165 80v-18M185 80v-18M245 80v-18M265 80v-18M325 80v-18M345 80v-18"/>
+<path class="flow" stroke="var(--ac)" stroke-width="1.6" d="M30 300H135V100H215V300H295V100H375V300H450"/>
+<text x="30" y="352">Nanofluid in</text><text x="450" y="352" text-anchor="end">out</text><text x="72" y="52">Pouch cell</text><text x="219" y="52">Cold-plate channel</text>
+</svg>
+<svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Immersion cooling: lithium titanate cells submerged in channelled dielectric fluid">
+<path class="draw" pathLength="1" d="M50 60V330H430V60"/>
+<path class="flow" stroke="var(--ac)" stroke-width="1.3" d="M50 110 Q 100 98 145 110 T 240 110 T 335 110 T 430 110"/>
+<g><rect class="draw" pathLength="1" x="90" y="70" width="56" height="240" rx="28"/><rect class="draw" pathLength="1" x="176" y="70" width="56" height="240" rx="28" style="--d:.15s"/><rect class="draw" pathLength="1" x="262" y="70" width="56" height="240" rx="28" style="--d:.3s"/><rect class="draw" pathLength="1" x="348" y="70" width="56" height="240" rx="28" style="--d:.45s"/></g>
+<path stroke="var(--ac)" stroke-width=".8" opacity=".7" class="flow" d="M161 320V140M247 320V140M333 320V140"/>
+<path d="M60 330v14h360v-14" opacity=".5"/>
+<text x="50" y="40">Dielectric fluid</text><text x="430" y="40" text-anchor="end">LTO cell</text><text x="240" y="366" text-anchor="middle">Flow channels between cells</text>
+</svg>
+<svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Phase change material: cylindrical cells set in a PCM block that melts around each cell">
+<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor" stroke-width=".5" opacity=".35"/></pattern></defs>
+<rect class="draw" pathLength="1" x="50" y="50" width="380" height="280" fill="url(#hat)"/>
+<g id="pcm"></g>
+<text x="50" y="36">PCM matrix</text><text x="430" y="36" text-anchor="end">Melt front</text><text x="240" y="358" text-anchor="middle">Cylindrical Li-ion cells, seen from above</text>
+</svg>
+</div>
+</div><div class="steps" id="steps"></div></div></div>
+
+<style>
+.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(24px,5vw,72px)}
+.cf h3{font-size:30px}
+.cf ol{list-style:none;margin:0;padding:0}
+.cf li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.cf li span{font-size:14px;color:var(--mute)}
+.cf li p{margin:0;font-family:var(--serif);font-size:20px;line-height:1.35}
+.cf li small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.cf li a{color:var(--ac)}
+.award{margin-top:28px;padding:20px 24px;border-left:2px solid var(--hot);background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 10%,transparent),transparent);font-family:var(--serif);font-size:21px;line-height:1.4}
+.award small{display:block;font:14px Inter;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.cf{grid-template-columns:minmax(0,1fr)}.cf li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<div class="wrap" id="confs" style="padding-bottom:clamp(80px,11vw,140px)"><div class="cf"><div class="rv"><h3>Presented at</h3><p style="color:var(--mute);margin:10px 0 0">Five conference papers in India and Germany, 2022–23.</p><div class="award">Prof. S.C. Mishra Award for best paper<small>IHMTC association · IHMTC 2023, IIT Patna</small></div></div><ol id="conf"></ol></div></div>
+</section>
+
+<style>
+#projects{position:relative;overflow:hidden;transition:--tc .9s}#projects::before{content:"";position:absolute;width:60vmax;height:60vmax;right:-20vmax;bottom:-25vmax;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 18%,transparent),transparent 65%);pointer-events:none}#projects .wrap{position:relative}
+#projects .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line)}
+.themes button{all:unset;cursor:pointer;padding:22px 20px 22px 0;position:relative;display:grid;gap:6px;align-content:start}
+.themes button::before{content:"";position:absolute;left:0;right:20px;top:-1px;height:2px;background:var(--tc);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.65,.2,1)}
+.themes button[aria-selected=true]::before{transform:none}
+.themes b{font:400 clamp(22px,2.4vw,30px)/1.1 var(--serif);color:var(--mute);transition:color .4s}
+.themes button[aria-selected=true] b{color:var(--tc)}.themes button:hover b{color:var(--ink)}
+.themes small{color:var(--mute);font-size:14px}
+.themes button:focus-visible{outline:1px solid var(--ac)}
+.pane{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);min-height:420px}
+.pane .intro svg{width:150px;height:150px;color:var(--ink)}.pane .intro svg [stroke="var(--ac)"]{stroke:var(--tc);stroke-width:1.6}
+.pane .intro p{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.45;font-weight:300;margin:24px 0 0}
+.pane .intro small{display:block;color:var(--mute);margin-top:14px}
+.pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px)}
+.pl li{opacity:0;transform:translateY(14px);animation:pin .7s cubic-bezier(.2,.65,.2,1) forwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes pin{to{opacity:1;transform:none}}
+.pl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;position:relative}
+.pl a{transition:padding .4s}.pl a:hover{padding-left:10px}.pl a.nl{cursor:default}.pl a:hover b{color:var(--tc)}.pl b{transition:color .3s}
+.pl a::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--tc);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.pl a:hover::after{transform:none}
+.pl b{font:400 20px/1.25 var(--serif)}
+.pl small{color:var(--mute);font-size:14px;grid-column:1}
+.pl em{font-style:normal;font-size:13px;color:var(--mute);grid-column:2;grid-row:1;align-self:start;padding-top:3px}
+.pl em{border:1px solid var(--line);border-radius:99px;padding:1px 9px!important;height:max-content}.pl em.r{color:var(--tc);border-color:var(--tc)}
+@media(max-width:860px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.pane{grid-template-columns:minmax(0,1fr)}.pane .intro svg{width:96px;height:96px}#projects .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects"><div class="wrap">
+<div class="top rv"><div><p class="k">The body of work</p><h2>Projects, by the problem they solve</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Twenty-five projects, courses and industry assignments grouped into four threads. Choose a thread; each entry opens on the original site.</p></div>
+<div class="themes rv" id="themes" role="tablist" aria-label="Project themes"></div>
+<div class="pane" id="pane" role="tabpanel"></div>
+</div></section>
+
+<style>
+#journey{background:var(--bg2);padding-bottom:0}
+.st{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,88px)}
+.pin{position:sticky;top:150px;align-self:start;height:calc(100svh - 200px);display:flex;flex-direction:column}
+.yr{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.5vw,124px);line-height:.9;letter-spacing:-.04em;position:relative;height:1.9em}
+.yr span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em;position:absolute;inset:0 auto auto 0;transition:opacity .7s,transform .8s cubic-bezier(.2,.65,.2,1);opacity:0;transform:translateY(30px)}
+.yr span.on{opacity:1;transform:none}.yr span.past{transform:translateY(-30px)}
+.toc{list-style:none;margin:auto 0 0;padding:0;position:relative}
+.toc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
+.toc i{position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(var(--cu3),var(--cu2),var(--cu1));transform-origin:top;transform:scaleY(var(--p,0))}
+.toc li a{display:block;padding:8px 0 8px 18px;font-size:14px;color:var(--mute);text-decoration:none;transition:color .4s}
+.toc li a{transition:color .4s,padding .4s}.toc li a.on{color:var(--ink);padding-left:26px}
+.ch{padding-bottom:clamp(64px,9vw,120px)}
+.ch .k{color:var(--ac)}
+.ch h3{font-size:clamp(32px,4vw,46px)}
+.ch .nar{font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.55;font-weight:300;margin:22px 0 0;max-width:36em}
+.ms{list-style:none;margin:32px 0 0;padding:0}
+.ms li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.ms li span{font-size:14px;color:var(--mute)}
+.ms li b{font-weight:500;display:block}
+.ms li p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ms li a{color:var(--ac);font-size:14px;margin-right:14px;white-space:nowrap}
+.ms li.m b{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--hot)}.ms li{transition:background .4s,padding .4s}.ms li:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 8%,transparent),transparent);padding-left:12px}
+.bridge{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,28px);color:var(--mute);margin:0;max-width:30ch}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}.pin{top:118px;height:auto;z-index:5;background:var(--bg2);padding:10px 0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}.yr{font-size:30px;height:1.1em;flex:1}.toc{display:none}.ms li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="journey"><div class="wrap">
+<div class="rv" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end"><div><p class="k">How the work came to be</p><h2>The journey</h2></div><p class="bridge">Every answer rests on groundwork: first engines, then heat and fluids, then the cell itself, and finally back to industry with it.</p></div>
+<div class="st">
+<div class="pin"><div class="yr" id="yr"></div><ol class="toc" id="toc"><i id="tocp"></i></ol></div>
+<div id="chs"></div>
+</div></div></section>
+
+<style>
+#voices{background:linear-gradient(135deg,light-dark(#1c2633,#161b22),light-dark(#121820,#0f1216));color:#eef0f7;position:relative;overflow:hidden}#voices .wrap{position:relative;z-index:1}#voices .aur{opacity:.5}
+#voices .k{opacity:.6;color:inherit}
+.vq{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:28px}
+.vq article{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.35fr);gap:clamp(24px,5vw,72px);align-items:end}
+.vq blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(23px,2.9vw,36px);line-height:1.35}
+.vq blockquote::before{content:"“";display:block;font-size:2.6em;line-height:.6;margin-bottom:.2em;color:#e3a271}
+.vq b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
+.vq span{font-size:14px;opacity:.7;display:block;margin-top:6px;line-height:1.5}
+.vc{display:flex;align-items:center;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(238,240,247,.2)}
+.vc button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,240,247,.35);background:none;color:inherit;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.vc button:hover{background:#eef0f7;color:#1c2633}
+.vc .dots{display:flex;gap:8px;margin-left:auto}
+.vc .dots i{width:28px;height:1px;background:currentColor;opacity:.3;transition:opacity .4s}
+.vc .dots i{height:2px}.vc .dots i.on{opacity:1;background:linear-gradient(90deg,#c27440,#f3d1a2)}
+@media(max-width:760px){.vq article{grid-template-columns:minmax(0,1fr);align-content:start}}
+</style>
+<section id="voices"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
+<p class="k rv">In the words of mentors</p>
+<div class="vq" id="vq" tabindex="0" aria-label="Testimonials"></div>
+<div class="vc"><button id="pv" aria-label="Previous testimonial">←</button><button id="nx" aria-label="Next testimonial">→</button><div class="dots" id="dots"></div></div>
+</div></section>
+
+<style>
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.sk{margin-top:28px}
+.sk div{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 0 12px;border-top:1px solid var(--line);position:relative}
+.sk span{color:var(--mute);font-size:14px}
+.sk i{position:absolute;left:0;bottom:-1px;height:2px;background:var(--grad);width:0;transition:width 1.8s cubic-bezier(.2,.65,.2,1) var(--d)}
+.in .sk i{width:var(--w)}
+.lang{display:grid;gap:4px;margin-top:28px}
+.lang b{font:400 clamp(30px,3.4vw,42px)/1.15 var(--serif);font-weight:300}
+.lang b:nth-child(odd){font-style:italic;color:var(--mute)}
+.bl{list-style:none;margin:28px 0 0;padding:0}
+.bl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.bl span{font-size:14px;color:var(--mute)}
+.bl h3{font-size:24px;transition:color .4s}
+.bl a:hover h3{color:var(--hot)}.bl a{transition:padding .4s}.bl a:hover{padding-left:10px}
+.bl i{font-style:normal;color:var(--mute);grid-row:1/3;grid-column:2;align-self:center}
+@media(max-width:860px){.tk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="toolkit" style="border-top:1px solid var(--line)"><div class="wrap tk">
+<div class="rv"><p class="k">Tools of the trade</p><h2>Software</h2><div class="sk" id="sk"></div></div>
+<div><div class="rv"><p class="k">Spoken</p><div class="lang"><b>English</b><b>Hindi</b><b>Telugu</b><b>Urdu</b><b>Español</b></div></div>
+<div class="rv" style="margin-top:64px"><p class="k">Writing</p><h2 style="font-size:36px">From the blog</h2><ul class="bl" id="bl"></ul></div></div>
+</div></section>
+
+<style>
+#contact{background:var(--bg2)}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+#contact h2{font-size:clamp(40px,6vw,74px);font-weight:300}
+#contact h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}#contact{position:relative;overflow:hidden}#contact .wrap{position:relative;z-index:1}
+.cd{margin-top:36px}
+.cd div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.cd span{color:var(--mute);font-size:14px}
+.cd a,.cd p{margin:0;overflow-wrap:anywhere}
+form{display:grid;gap:22px;align-content:start}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,textarea{font:18px/1.5 var(--serif);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;width:100%;border-radius:0;transition:border-color .4s}
+input:focus,textarea:focus{outline:none;border-color:var(--ac)}
+textarea{min-height:130px;resize:vertical}
+.btn{justify-self:start;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 15px Inter;cursor:pointer;transition:background .3s,color .3s}
+.btn{position:relative;overflow:hidden;z-index:0}.btn::before{content:"";position:absolute;inset:0;background:var(--grad);transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.65,.2,1);z-index:-1}.btn:hover::before{transform:none}.btn:hover{color:#fff;border-color:transparent}
+#fs{margin:0;font-size:14px;color:var(--mute)}
+#fs button{background:none;border:0;border-bottom:1px solid currentColor;color:var(--ac);font:inherit;cursor:pointer;padding:0}
+@media(max-width:860px){#contact .wrap{grid-template-columns:minmax(0,1fr)}.cd div{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section id="contact"><div class="aur" aria-hidden="true" style="opacity:.35"><i></i><i></i><i></i></div><div class="wrap">
+<div class="rv"><p class="k">Epilogue</p><h2>The next chapter is <em>open.</em></h2><p class="lead">For research collaborations and roles in battery engineering and energy technology.</p>
+<div class="cd">
+<div><span>Email</span><a href="mailto:munnavar016@gmail.com">munnavar016@gmail.com</a></div>
+<div><span>Scholar</span><a href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a></div>
+<div><span>Twitter / X</span><a href="https://twitter.com/electrifykosmos" target="_blank" rel="noopener">@electrifykosmos</a></div>
+<div><span>Based in</span><p>Hyderabad, Telangana, India</p></div>
+</div></div>
+<form id="f" class="rv" novalidate>
+<label>Your name<input id="fn" name="name" autocomplete="name"></label>
+<label>Your email<input id="fe" name="email" type="email" autocomplete="email"></label>
+<label>Message<textarea id="fm" name="message"></textarea></label>
+<button class="btn" type="submit">Write to Mazhar</button>
+<p id="fs" aria-live="polite">Opens a drafted email to munnavar016@gmail.com in your mail app.</p>
+</form>
+</div></section>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© Mazhar Hussain</span><a href="#top">Back to the beginning</a></div></footer>
+
+<script>
+{
+let subFor='',curCh=0,curT=0,subAct=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const O='OldWebPage/';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* hero spiral */
+const spiral=(r0,r1,turns,ph)=>{let d='';const n=turns*90;for(let i=0;i<=n;i++){const a=i/90*2*Math.PI+ph,r=r0+(r1-r0)*i/n;d+=(i?'L':'M')+(260+r*Math.cos(a)).toFixed(1)+' '+(260+r*Math.sin(a)).toFixed(1)}return d};
+{const soc=$('#soc'),t0=performance.now()+(still?-9e9:500),D=2600;const st=n=>{const k=Math.max(0,Math.min(1,(n-t0)/D));soc.textContent=Math.round(100*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+
+/* manifesto: words light up with scroll */
+const man=$('#man');man.innerHTML=man.textContent.split(' ').map(w=>{const a=w.startsWith('*');w=w.replace(/\*/g,'');return `<w class="${a?'a':''}">${w}</w>`}).join(' ');
+const words=$$('#man w');
+$('#four').innerHTML=[['Battery modeling','MSMD (P2D, ECM, NTGK), PyBaMM (SPM, SPMe), MATLAB-Simulink (ROM)'],['CFD simulation','ANSYS, COMSOL, STAR-CCM+, GT-Suite, OpenFOAM (basic)'],['Experimentation','FEAD test, cell characterisation, duty-cycle tests, cooling systems'],['Machine learning','TensorFlow, Scikit-learn, metaheuristic algorithms, Julia, R']].map((d,i)=>`<div class="rv" style="--d:${i*.12}s"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
+
+/* publications: pinned sequence */
+const pubs=[
+['2024','August','Indirect liquid cooling','Numerical evaluation of nanofluid-based indirect liquid cooling of a Li-ion battery pack using equivalent circuit model under static and dynamic loading conditions','International Communications in Heat and Mass Transfer','Cold plates carrying a nanofluid run between pouch cells; an equivalent circuit model supplies the heat under steady and dynamic loads.','https://www.sciencedirect.com/science/article/pii/S0735193324008418','Piyusha Jha, M. Hussain, M.K. Khan','Vol. 159, 108079'],
+['2024','April','Immersion cooling','Thermal management of high-energy lithium titanate oxide batteries using an effective channeled dielectric fluid immersion cooling system','Energy Conversion and Management','High-energy LTO cells sit directly in a dielectric fluid, with channels that guide the flow past every cell.','https://www.sciencedirect.com/science/article/pii/S0196890424005855','M. Hussain, M.K. Khan, M. Pathak','Vol. 313, 118644'],
+['2023','April','Phase-change material','Thermal analysis of phase change material encapsulated Li-ion battery pack using multi-scale multi-dimensional framework','Journal of Energy Storage','Cells are encased in a phase-change material that absorbs heat as it melts, analysed with the multi-scale multi-dimensional (MSMD) framework.','https://www.sciencedirect.com/science/article/pii/S2352152X23006874','M. Hussain, M.K. Khan, M. Pathak','Vol. 65, 107290']];
+$('#ptxt').innerHTML=pubs.map((p,i)=>`<article class="pp${i?'':' on'}"><p class="y"><b>${p[2]}</b> · ${p[1]} ${p[0]}</p><h3>${p[3]}</h3><p class="j">${p[4]} · ${p[8]}</p><p class="au">${p[7]} · <span class="anrf">ANRF CRG project</span></p><p class="d">${p[5]}</p><a class="go" href="${p[6]}" target="_blank" rel="noopener" tabindex="${i?-1:0}">Read the paper on ScienceDirect →</a></article>`).join('');
+$('#steps').innerHTML=pubs.map((p,i)=>`<i><b></b></i>`).join('')+'<span id="sn">1 of 3</span>';
+const pcm=$('#pcm');for(let y=0;y<3;y++)for(let x=0;x<4;x++){const cx=105+x*90,cy=105+y*85;
+const m=document.createElementNS(NS,'circle');m.setAttribute('cx',cx);m.setAttribute('cy',cy);m.setAttribute('r',36);m.setAttribute('class','melt');m.setAttribute('stroke','var(--ac)');m.setAttribute('stroke-width','.8');m.style.animationDelay=(x+y)*.3+'s';pcm.append(m);
+const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',26);c.setAttribute('fill','var(--bg2)');c.setAttribute('class','draw');c.setAttribute('pathLength','1');c.style.setProperty('--d',(x+y)*.1+'s');pcm.append(c);
+const k=document.createElementNS(NS,'circle');k.setAttribute('cx',cx);k.setAttribute('cy',cy);k.setAttribute('r',8);k.setAttribute('opacity','.5');pcm.append(k)}
+const figs=$$('#pfig svg'),pps=$$('.pp'),stepb=$$('#steps i b'),run=$('#run'),stage=$('#stage');
+figs[0].classList.add('on');
+let pi=-1;
+const setP=i=>{if(i===pi)return;pi=i;stage.dataset.p=i;$('#ghost').textContent=pubs[i][0];pps.forEach((p,j)=>{p.classList.toggle('on',j===i);p.querySelector('a').tabIndex=j===i?0:-1});figs.forEach((f,j)=>f.classList.toggle('on',j===i));$('#sn').textContent=`${i+1} of 3`};
+if(still){stage.classList.add('flat');run.style.height='auto'}
+const pScroll=()=>{const r=run.getBoundingClientRect(),tot=r.height-innerHeight,p=Math.max(0,Math.min(1,-r.top/tot));const f=p*3;setP(Math.min(2,Math.floor(f)));stepb.forEach((b,j)=>b.style.setProperty('--p',Math.max(0,Math.min(1,f-j))));stage.style.setProperty('--gy',(-p*120)+'px')};
+
+const conf=[
+['14–17 Dec 2023','IHMTC 2023 · IIT Patna','Numerical modelling of porous electrode design and thermal management of lithium battery pack'],
+['14–17 Dec 2023','IHMTC 2023 · IIT Patna','Numerical analysis of indirect liquid cooling system for pouch-type batteries using a 2RC circuit model formulation'],
+['4–8 Sep 2023','ICCHMT 2023 · HSB, Germany','A novel immersion cooling system for high-energy lithium-ion batteries'],
+['14–16 Dec 2022','FMFP 2022 · IIT Roorkee','Numerical modelling of the PCM-embedded battery pack using equivalent circuit model','https://link.springer.com/chapter/10.1007/978-981-99-7827-4_30'],
+['1–3 Dec 2022','AHTFD 2022 · AMU Aligarh','Numerical investigation of the PCM-encased battery pack under different loading conditions']];
+$('#conf').innerHTML=conf.map((c,i)=>`<li class="rv" style="--d:${i*.08}s"><span>${c[0]}</span><div><p>${c[2]}</p><small>${c[1]}${c[3]?` · <a href="${c[3]}" target="_blank" rel="noopener">Springer Nature</a>`:''}</small></div></li>`).join('');
+
+/* projects by theme */
+const icon={
+cell:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><rect class="draw" pathLength="1" x="20" y="12" width="44" height="64" rx="5"/><path d="M34 6h16v6"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M26 62c8 0 10-16 16-16s8-18 16-18"/></svg>',
+heat:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><path class="draw" pathLength="1" d="M8 72h68M16 72V30M28 72V22M40 72V16M52 72V22M64 72V30"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M6 12c8 4 16-4 24 0s16-4 24 0 16-4 24 0"/></svg>',
+mach:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><circle class="draw" pathLength="1" cx="28" cy="48" r="18"/><circle class="draw" pathLength="1" cx="62" cy="26" r="12" style="--d:.2s"/><circle cx="28" cy="48" r="4"/><circle cx="62" cy="26" r="3"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M14 36 52 16M42 60 72 36"/></svg>',
+data:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><path class="draw" pathLength="1" d="M10 74V10M10 74h64"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M14 64c10-2 14-30 24-30s12 16 20 14 10-26 16-30"/><circle cx="24" cy="58" r="2"/><circle cx="38" cy="36" r="2"/><circle cx="54" cy="46" r="2"/><circle cx="66" cy="22" r="2"/></svg>'};
+const TC=['var(--ac)','var(--hot)','var(--amb)','var(--cool)'];
+const T=[
+['cell','Cells & packs','From the chemistry of one cell to the cooling and control of a whole pack. The heart of the doctoral research.',[
+['Battery modeling','Modelling & degradation analysis · MSMD, PyBaMM, ROM','Research','p11_batterymod.html'],
+['Battery thermal systems','Pack design & simulation of liquid, immersion and PCM cooling','Research','p12_btms.html'],
+['ANRF CRG: robust BTMS for EVs','Funded project, 2024–27 · experimental setup, proposal, procurement','Research','#grant'],
+['Kalman-filter SOC estimation','Dynamic BESS systems · SmartHelio, 2025','Industry',''],
+['SOH prediction & fault detection','Data-driven degradation models · SmartHelio, 2025','Industry',''],
+['BMS in MATLAB-Simulink','Coding a battery management system','Code','p31_bmsmatlab.html'],
+['Li-ion battery testing & analysis','Decibels Lab · micro-specialization','Course','p47_LiionDecibels.html'],
+['Battery management systems','University of Colorado · specialization','Course','p41_bmsboulder.html'],
+['Advances in battery technology','Arizona State University · specialization','Course','p42_battASU.html']]],
+['heat','Heat & flow','The thermal sciences underneath it all: fluids, heat transfer and the solvers that predict them.',[
+['Lattice Boltzmann method','Source code in MATLAB for mesoscopic analysis · NIT Raipur','Research','p13_lbm.html'],
+['CFD of finned heat sinks','Modelling & simulation','Research','p14_cfdheatsink.html'],
+['CFD of vertical-axis wind turbines','New designs in SolidWorks · NITN internship','Research','p15_cfdvawt.html'],
+['Machine learning for CFD','Course certificate','Course','p48_MLFTL.html']]],
+['mach','Vehicles & machines','Hands-on engineering on trucks and engines, where the questions about heat first appeared.',[
+['FEAD system for a hybrid truck','Design & development · VECV','Industry','p21_fead.html'],
+['Air compressors','Duty-cycle tests & product maintenance · VECV','Industry','p22_aircompressors.html'],
+['Noise cancellation','Engine encapsulation & NVH support · VECV','Industry','p23_engineencap.html'],
+['Quality analysis of gears','SWOT & root-cause analysis · Mahindra & Mahindra','Industry','p24_gearfailure.html']]],
+['data','Data & computation','Numerical methods, optimisation, learning and production reporting, with one detour into philosophy.',[
+['Scientific computing with Python','NumPy and SciPy','Code','p33_scipy.html'],
+['Metaheuristics in Python & MATLAB','Optimisation on datasets','Code','p34_metahuristics.html'],
+['Mathematics for machine learning','Imperial College London · specialization','Course','p43_MLmath.html'],
+['Machine learning','IBM · professional certificate','Course','p46_MLIBM.html'],
+['Data science','IBM · professional certificate','Course','p45_DSIBM.html'],
+['Automated PV–BESS KPI reports','Performance & health reports from SQL/Azure · SmartHelio, 2025','Industry',''],
+['Web development','Building on GitHub Pages','Code','p32_webdevop.html'],
+['Questioning reality','Dartmouth College · philosophy specialization','Course','p44_questioncos.html']]]];
+$('#themes').innerHTML=T.map((t,i)=>`<button role="tab" id="tb${i}" aria-selected="${!i}" tabindex="${i?-1:0}" data-i="${i}"><b>${t[1]}</b><small>${t[3].length} entries</small></button>`).join('');
+const pane=$('#pane');
+const showT=i=>{const t=T[i];curT=i;if(subAct&&subFor==='projects')subAct(i);$('#projects').style.setProperty('--tc',TC[i]);$$('#themes button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pane.setAttribute('aria-labelledby','tb'+i);
+pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} research or industry projects · ${t[3].filter(p=>p[2]==='Code').length} code · ${t[3].filter(p=>p[2]==='Course').length} courses</small></div><ul class="pl">${t[3].map((p,k)=>(p[3]?`<li style="--i:${k}"><a href="${p[3][0]==='#'?p[3]:O+p[3]}"${p[3][0]==='#'?'':' target="_blank" rel="noopener"'}>`:`<li style="--i:${k}"><a class="nl">`)+`<b>${p[0]}</b><small>${p[1]}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`).join('')}</ul>`;
+requestAnimationFrame(()=>requestAnimationFrame(()=>pane.querySelector('.intro').classList.add('in')));try{localStorage.setItem('mh-t',i)}catch(e){}};
+$('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(+b.dataset.i)});
+$('#themes').addEventListener('keydown',e=>{const c=+document.activeElement.dataset.i;if(isNaN(c))return;let n=c;if(e.key==='ArrowRight')n=(c+1)%T.length;else if(e.key==='ArrowLeft')n=(c+T.length-1)%T.length;else return;showT(n);$('#tb'+n).focus()});
+let t0=0;try{t0=+localStorage.getItem('mh-t')||0}catch(e){}showT(t0<T.length?t0:0);
+
+/* journey */
+const L=(t,u)=>`<a href="${O+u}" target="_blank" rel="noopener">${t} →</a>`;
+const chs=[
+['2006–13','Beginnings','Grounded in Hyderabad','It starts at school in Telangana, where strong results in science and mathematics set the direction: engineering, and a curiosity about how machines turn energy into motion.',
+[['2006 – 2011','Secondary education','Board of Secondary Education, CHS-WNP · 94.5%'],['2011 – 2013','Intermediate','Board of Intermediate Education, NJC Hyderabad · 97.4%']]],
+['2013–17','Foundations','A mechanical engineer at VNIT Nagpur','Four years of mechanical engineering, tested early on the shop floor and in the lab: root-cause analysis of gears at Mahindra, then wind-turbine aerodynamics as a research intern. Outside class he taught children in Nagpur and helped install biogas plants in the Konkan, an early brush with energy that serves people directly.',
+[['2013 – 2017','B.E., Mechanical Sciences & Engineering','VNIT Nagpur · 7.91 CGPA'],['Apr – Jul 2015','Quality Intern, Mahindra & Mahindra','Quality and fishbone root-cause analysis of spur gears in Alfa Laval Mahindra vehicles.',L('Gear analysis','p24_gearfailure.html')],['Mar – Aug 2016','Research Intern, NITN','Analysis of vertical-axis wind turbines with new designs in SolidWorks.',L('VAWT CFD','p15_cfdvawt.html')],['2015 – 2016','Social Volunteer, Udaan NGO','Part-time teacher for underprivileged children in urban Nagpur.'],['Nov – Dec 2015','Social Intern, BGSVP','Domestic biogas plant installation in Zarap district, Konkan.'],['2015 – 2017','Tech fests & machine learning','Mechatryst and Robotrekker at VNIT and NITW; certified machine-learning workshop at MNIT Jaipur.']]],
+['2017–18','Industry','Engines and trucks at VE Commercial Vehicles','As a graduate engineer in the engine design and integration team, he worked on the front-end accessory drive and cooling of a mild-hybrid truck, ran drive-cycle tests on braking air compressors and fan controllers, and joined the EV-FEAD team. Electrification was arriving, and with it the question of heat.',
+[['May 2017 – Jul 2018','Graduate Engineer, VECV','Engine design and integration; FEAD and cooling for a mild-hybrid truck; EV-FEAD team.',L('FEAD system','p21_fead.html')+L('Air compressors','p22_aircompressors.html')],['Aug 2017 – Apr 2018','Technical Support, VECV','SMAAT tech, vehicle NVH analysis and engine encapsulation.',L('Noise cancellation','p23_engineencap.html')],['Feb 2017','Regional Winner','Nationwide whitepaper competition on connected vehicles, VECV Ltd.','','m'],['Apr 2017','Runner-up','Nationwide case-study competition on the future of mobility, VECV Ltd.','','m']]],
+['2019–21','Thermal sciences','Heat and fluids at NIT Raipur','Back in academia to master the physics behind the problem. He wrote Lattice Boltzmann code for mesoscopic analysis, taught heat transfer and CFD as a teaching assistant, pursued a micro-specialization in Li-ion battery testing, and graduated with the gold medal.',
+[['2019 – 2021','M.Tech, Thermal Sciences & Engineering','NIT Raipur · 8.91 CGPA'],['Aug 2019 – Jun 2021','Teaching Assistant','Sustainability, Heat and Mass Transfer, Computational Fluid Dynamics.',L('Lattice Boltzmann code','p13_lbm.html')],['2017 – 2021','Micro-specialization, Decibels Lab','Li-ion battery testing and analysis.',L('Certificate','p47_LiionDecibels.html')],['Jun 2021','Gold Medal in Masters','For academic performance in the M.Tech programme.','','m']]],
+['2021–25','The battery','Cooling the cell at IIT Patna','Everything converges on one question: how to keep lithium-ion cells in their safe window. At the Sustainable Energy Research Lab he modelled cells from electrochemistry to pack level and designed liquid, immersion and phase-change cooling. The work produced three journal articles, five conference papers and a best-paper award, and the thesis was submitted in April 2025.',
+[['2021 – 2025','Doctorate','Sustainable Energy Research Laboratory, IIT Patna · 9.57 CGPA'],['Aug 2021 – 2025','Research Assistant','Engineering Mechanics, Workshop, Fluid Mechanics, Refrigeration & Air Conditioning.',L('Battery modeling','p11_batterymod.html')+L('Thermal systems','p12_btms.html')],['2023 – 2024','Three journal articles','International Communications in Heat and Mass Transfer, Energy Conversion and Management, Journal of Energy Storage.','<a href="#papers">Back to the publications →</a>'],['Dec 2023','Organiser, IHMTC 2023','Organising team, overseeing accommodation for participants.'],['Dec 2023','Prof. S.C. Mishra Award','Best paper at IHMTC 2023, IIT Patna.','','m'],['May 2024','ANRF CRG project, ₹63.36 lakh','Battery thermal management for EVs Co-wrote the proposal, built the experimental setup and ran procurement.','<a href="#grant">See the project →</a>','m'],['Apr 2025','Thesis submitted','Doctoral thesis on battery thermal management submitted at IIT Patna.']]],
+['2025','Industry, again','Battery intelligence at SmartHelio','With the thesis submitted, he took the models out of the lab. At SmartHelio, a Y Combinator (2022) company in Delhi, he built the estimation and health algorithms behind solar-plus-storage systems, turning cell physics into numbers operators can act on. In December 2025 he returned to IIT Patna to defend his doctorate.',
+[['Jun – Nov 2025','Battery Modeling Engineer, SmartHelio','Full time · Delhi, India · Y Combinator 2022.'],['2025','Algorithm development','Kalman filter–based algorithms for accurate state-of-charge estimation in dynamic BESS systems.'],['2025','Degradation modelling','Data-driven models for state-of-health prediction and early detection of imbalance and faults.'],['2025','Automated KPI reporting','Scripts that generate automated PV–BESS performance and health reports from SQL and Azure databases.'],['Dec 2025','Ph.D. defended','Doctoral defence at IIT Patna.','','m']]]];
+$('#yr').innerHTML=chs.map((c,i)=>`<span class="${i?'':'on'}">${c[0]}</span>`).join('');
+$('#toc').insertAdjacentHTML('beforeend',chs.map((c,i)=>`<li><a href="#ch${i}" class="${i?'':'on'}">${c[1]}</a></li>`).join(''));
+$('#chs').innerHTML=chs.map((c,i)=>`<article class="ch" id="ch${i}" data-i="${i}"><div class="rv"><p class="k">${c[1]} · ${c[0]}</p><h3>${c[2]}</h3><p class="nar">${c[3]}</p></div><ol class="ms">${c[4].map((m,k)=>`<li class="rv ${m[4]||''}" style="--d:${k*.06}s"><span>${m[0]}</span><div><b>${m[1]}</b><p>${m[2]}</p>${m[3]?`<p>${m[3]}</p>`:''}</div></li>`).join('')}</ol></article>`).join('');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;curCh=i;if(subAct&&subFor==='journey')subAct(i);$$('#yr span').forEach((s,j)=>{s.classList.toggle('on',i===j);s.classList.toggle('past',j<i)});$$('#toc a').forEach((s,j)=>s.classList.toggle('on',i===j))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('.ch').forEach(c=>cio.observe(c));
+const chw=$('#chs'),tocp=$('#tocp');
+
+/* testimonials */
+const tm=[
+['Dr. M.K. Khan','Associate Professor; Head, Sustainable Energy Research Laboratory, IIT Patna',"Mazhar's ability to logically approach, methodical nature of reasoning, communication skills, and command over English through his presentations in these years are notable. He has also demonstrated excellent collaborative skills among his peers that made him stand out from the crowd."],
+['Dr. M. Pathak','Professor; Head, Sustainable Energy Research Laboratory, IIT Patna',"I have known him for more than three years, and I can assure you that he is a keen and fast learner who is proficient and the epitome of excellence. He is exuberant, attentive to his learning subject, and rigorous regarding result-oriented co-curricular activities. Only a handful of students I know have the calibre, particularly in academics and other activities. I admire Mazhar being one of them."],
+['Dr. V.K. Gaba','M.Tech, Ph.D. · Associate Professor, Refrigeration and Air Conditioning Lab, NIT Raipur',"Mazhar has worked in developing code for mesoscopic analysis using the Lattice Boltzmann Method. We were very pleased with the work done. Additionally, he has a lot of experience and is very concerned about the needs."],
+['Munavar Hussain','MS in Computer Science, Virginia Tech, USA',"As someone who has seen Mazhar grow both personally and professionally, I can attest to his strong work ethic, collaborative spirit, and passion for sustainable energy solutions. I am confident he will make significant contributions to any team or project he is part of, and I wholeheartedly recommend him for roles in research, engineering, or energy technology development."]];
+const vq=$('#vq');vq.innerHTML=tm.map(t=>`<article><blockquote>${t[2]}</blockquote><div><b>${t[0]}</b><span>${t[1]}</span></div></article>`).join('');
+$('#dots').innerHTML=tm.map(()=>'<i></i>').join('');
+let vi=0;const dots=$$('#dots i');const show=()=>dots.forEach((d,j)=>d.classList.toggle('on',j===vi));
+const go=d=>{vi=(vi+d+tm.length)%tm.length;vq.scrollTo({left:vi*vq.clientWidth,behavior:still?'auto':'smooth'});show()};
+$('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
+vq.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+vq.addEventListener('scroll',()=>{vi=Math.round(vq.scrollLeft/vq.clientWidth);show()},{passive:true});show();
+
+/* toolkit and blog */
+$('#sk').innerHTML=[['CAD: ProE',70],['ANSYS',70],['Python',60],['MATLAB',60],['TecPlot, LaTeX',60],['MS tools',60],['COMSOL',30],['OpenFOAM',20]].map((s,i)=>`<div><b style="font-weight:500">${s[0]}</b><span>${s[1]}%</span><i style="--w:${s[1]}%;--d:${i*.08}s"></i></div>`).join('');
+$('#bl').innerHTML=[['MS','Dec 07, 2022','ICE vs EV','b1_ICEvsEV.html'],['Personal','Aug 15, 2022','Matter of Time','b4_matteroftime.html'],['CS','Jun 23, 2022','Naan Yen: AR Rahman','b2_naanyen.html'],['Tech','Apr 23, 2022','New Technology Ahead','b3_newtech.html']].map(b=>`<li><a href="${O+b[3]}" target="_blank" rel="noopener"><span>${b[1]} · ${b[0]}</span><h3>${b[2]}</h3><i>→</i></a></li>`).join('');
+
+/* contact */
+$('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),em=$('#fe').value.trim(),m=$('#fm').value.trim();
+if(!n||!m||!/.+@.+\..+/.test(em)){$('#fs').textContent='Please add your name, a valid email and a message.';return}
+const body=`${m}\n\n— ${n} (${em})`;location.href=`mailto:munnavar016@gmail.com?subject=${encodeURIComponent('Hello from '+n)}&body=${encodeURIComponent(body)}`;
+$('#fs').innerHTML='If no mail app opened, <button type="button" id="cp">copy your message</button> and send it to munnavar016@gmail.com.';
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('#cp').textContent='copied'}catch(x){$('#cp').textContent='copy failed'}}});
+
+/* scroll engine */
+const nav=$('#nav'),bar=$('#bar'),rot=$('#cell'),links=$$('#nav ul a'),secs=links.map(a=>$(a.getAttribute('href')));
+let tick=false;
+const frame=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+bar.style.transform=`scaleX(${h>0?y/h:0})`;nav.classList.toggle('s',y>30);
+if(!still)rot.style.transform=`translateY(${Math.min(y,innerHeight)*.12}px)`;
+const mr=man.getBoundingClientRect(),mp=still?1:Math.max(0,Math.min(1,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35)));const lit=Math.round(mp*words.length);words.forEach((w,i)=>w.classList.toggle('l',i<lit));
+if(!still)pScroll();
+const cr=chw.getBoundingClientRect();tocp.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.5-cr.top)/cr.height)));
+let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:still?'auto':'smooth'})});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+/* snapshot timeline */
+{const Y0=2013,Y1=2027,X=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%',W=(a,b)=>((b-a)/(Y1-Y0)*100).toFixed(2)+'%';
+const now=new Date(),yn=now.getFullYear()+now.getMonth()/12;
+const seg=[[2013.45,2017.45,'B.E.','VNIT Nagpur','var(--cool)'],[2017.35,2018.55,'Industry','VECV','var(--amb)'],[2019.45,2021.45,'M.Tech','NIT Raipur','var(--ac)'],[2021.45,2025.3,'Ph.D.','IIT Patna','var(--hot)'],[2025.42,2025.9,'Industry','SmartHelio','var(--amb)']];
+const mk=[[2021.45,'Gold medal',0],[2023.25,'JES paper',0],[2023.95,'Best paper',1],[2024.25,'ECM paper',0],[2024.6,'ICHMT paper',2],[2025.28,'Thesis submitted',1],[2025.95,'Ph.D. defended',0]];
+$('#trk').innerHTML=seg.map((g,i)=>`<div class="seg${g[5]?' live':''}" style="left:${X(g[0])};width:${W(g[0],g[1])};--c:${g[4]};--d:${.2+i*.35}s"><b>${g[2]}<small>${g[3]}</small></b></div>`).join('')+mk.map((m,i)=>`<i class="mk r${m[2]}" style="left:${X(m[0])};--d:${1.4+i*.15}s"><span>${m[1]}</span></i>`).join('');
+let yh='';for(let y=Y0;y<Y1;y+=1)yh+=`<span style="left:${X(y)}">${y}</span>`;$('#yrs').innerHTML=yh}
+
+/* sub navigation */
+const sub=$('#sub');
+const SUB={papers:['Publications',[['Funded project','#grant'],['Journal articles','#run'],['Conferences & award','#confs']]],projects:['Projects',T.map((t,i)=>[t[1],'#themes',i])],journey:['Journey',chs.map((c,i)=>[c[1],'#ch'+i])]};
+const subOn=id=>{if(id===subFor)return;subFor=id;const c=SUB[id];sub.classList.toggle('v',!!c);if(c)sub.innerHTML=`<em>${c[0]}</em>`+c[1].map((x,i)=>`<a href="${x[1]}" data-i="${i}"${x[2]!=null?` data-t="${x[2]}"`:''}>${x[0]}</a>`).join('')};
+subAct=i=>{$$('#sub a').forEach((a,j)=>a.classList.toggle('on',j===i));const a=$$('#sub a')[i];if(a&&sub.classList.contains('v')){const l=a.offsetLeft-sub.offsetLeft-40;if(Math.abs(sub.scrollLeft-l)>a.offsetWidth)sub.scrollTo({left:l,behavior:'smooth'})}};
+sub.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a)showT(+a.dataset.t)});
+const SECS=['top','glance','question','papers','projects','journey','voices','toolkit','contact'].map(i=>document.getElementById(i));
+const subFrame=()=>{let id='top';SECS.forEach(s=>{if(s&&s.getBoundingClientRect().top<innerHeight*.3)id=s.id});subOn(id);
+if(id==='papers')subAct($('#confs').getBoundingClientRect().top<innerHeight*.5?2:$('#run').getBoundingClientRect().top<innerHeight*.5?1:0);
+else if(id==='projects')subAct(curT);else if(id==='journey')subAct(curCh);
+const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;$('#totop').classList.toggle('v',y>innerHeight);$('#ring').style.strokeDashoffset=1-(h>0?y/h:0)};
+addEventListener('scroll',()=>requestAnimationFrame(subFrame),{passive:true});subFrame();
+
+/* dynamics */
+const count=el=>{const t=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1800),v=t*(1-(1-k)**4);el.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+setTimeout(()=>$$('[data-n]').forEach(still?(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d||0)):count),still?0:1000);
+const aur=$('#aur');
+if(!still)$('#top').addEventListener('pointermove',e=>{aur.style.setProperty('--mx',((e.clientX/innerWidth)-.5)*-60+'px');aur.style.setProperty('--my',((e.clientY/innerHeight)-.5)*-60+'px')});
+const cur=$('#cur');let cx=-99,cy=-99,tx=-99,ty=-99;
+if(matchMedia('(pointer:fine)').matches&&!still){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;cur.classList.toggle('big',!!e.target.closest('a,button'))});
+const cl=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)};cl();document.addEventListener('pointerleave',()=>cur.style.opacity=0)}
+const mqa=$('#mqd').getAnimations?$('#mqd').getAnimations()[0]:null;let lastY=scrollY,vel=0;
+if(mqa&&!still){const mv=()=>{const d=scrollY-lastY;lastY=scrollY;vel+=(Math.abs(d)-vel)*.1;mqa.playbackRate=1+Math.min(vel,60)/6;requestAnimationFrame(mv)};mv()}
+}
+</script>
 </body>
-
 </html>
