@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mazhar Hussain · Battery modeling engineer</title>
 <meta name="description" content="Mazhar Hussain, Ph.D. (IIT Patna): battery modeling engineer working on lithium-ion thermal management and state estimation. Publications, projects and career.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f3ef;--bg2:#eceae4;--ink:#17191e;--mute:#62656d;--faint:#c4c1b8;--line:#d6d3ca;--ac:#2a44a3;--hot:#a9542b;--cool:#2f6b75;--amb:#94701f;--cu1:#7a3519;--cu2:#b8693a;--cu3:#d79d62;--pn1:#1c2633;--pn2:#121820;--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216}
+:root{color-scheme:light;--bg:#f4f3ef;--bg2:#eceae4;--ink:#17191e;--mute:#62656d;--faint:#c4c1b8;--line:#d6d3ca;--ac:#2a44a3;--hot:#a9542b;--cool:#2f6b75;--amb:#94701f;--cu1:#7a3519;--cu2:#b8693a;--cu3:#d79d62;--pn1:#efe9df;--pn2:#e2d9cb;--pnInk:#1b1d22;--pnSoft:rgba(27,29,34,.06);--pnLine:rgba(27,29,34,.16);--pnAcc:#9a4a22;--pnLink:#8a3d1c;--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216;--pnInk:#eef0f7;--pnSoft:rgba(238,240,247,.08);--pnLine:var(--pnLine);--pnAcc:#e3a271;--pnLink:#f0c79a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216;--pnInk:#eef0f7;--pnSoft:rgba(238,240,247,.08);--pnLine:var(--pnLine);--pnAcc:#e3a271;--pnLink:#f0c79a}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:124px}
@@ -50,6 +50,15 @@ section{padding:clamp(80px,11vw,140px) 0}
 #nav.s{background:var(--bg)}@supports (background:color-mix(in srgb,red 50%,blue)){#nav.s{background:color-mix(in srgb,var(--bg) 90%,transparent)}}
 .pp .au{margin:10px 0 0;font-size:14px;color:var(--mute)}.pp .au .anrf{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;color:var(--pc);border:1px solid var(--pc)}
 @media(max-width:700px){.ph>.rv,#journey .wrap>.rv{grid-template-columns:minmax(0,1fr)!important}}
+#tmode{flex:none;width:40px;height:40px;margin-left:6px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+#tmode:hover{border-color:var(--cu2);background:color-mix(in srgb,var(--cu2) 10%,transparent)}
+#tmode svg{width:19px;height:19px;grid-area:1/1;transition:transform .6s cubic-bezier(.2,.65,.2,1),opacity .4s}
+#tmode .moon{transform:translateY(130%) rotate(-40deg);opacity:0}
+.dk #tmode .sun{transform:translateY(-130%) rotate(90deg);opacity:0}.dk #tmode .moon{transform:none;opacity:1}
+html.tswitch,html.tswitch *{transition:background-color .5s ease,color .5s ease,border-color .5s ease,fill .5s ease,stroke .5s ease!important}
+@media(max-width:700px){#tmode{width:32px;height:32px;margin-left:2px}#nav .wrap{gap:6px;padding-inline:12px}#nav ul{margin:0;flex:1;justify-content:space-between}#nav ul a{padding:12px 3px;font-size:12px}#nav ul a::after{left:5px;right:5px}#nav .lg{display:none}#nav .sh{display:inline!important}}
+#nav .sh{display:none}
+html{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -70,7 +79,8 @@ section{padding:clamp(80px,11vw,140px) 0}
 <div id="bar"></div><div id="cur"></div>
 <nav id="nav"><div class="wrap">
 <a class="nm" href="#top">Mazhar Hussain</a>
-<ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers">Publications</a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers"><span class="lg">Publications</span><span class="sh">Papers</span></a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#contact">Contact</a></li></ul>
+<button id="tmode" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
 </div><div class="wrap" id="sub" aria-label="In this section"></div></nav>
 <style>
 #nav #sub{height:0}#nav #sub.v{height:50px}
@@ -291,24 +301,24 @@ section{padding:clamp(80px,11vw,140px) 0}
 <section id="papers">
 <div class="wrap ph"><div class="rv" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end"><div><p class="k">Four answers</p><h2>Publications</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Three peer-reviewed articles, each testing a different way to carry heat out of a pack (through a cold plate, through a bath, and into a material that melts), and an experimental study now under review.</p></div></div>
 <style>
-.grant{margin:clamp(40px,6vw,64px) 0 clamp(16px,3vw,32px);border-radius:24px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;color:#eef0f7;background:linear-gradient(135deg,var(--pn1),var(--pn2));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.grant{margin:clamp(40px,6vw,64px) 0 clamp(16px,3vw,32px);border-radius:24px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;color:var(--pnInk);background:linear-gradient(135deg,var(--pn1),var(--pn2));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
 .grant::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(140,192,200,.16),transparent 65%);animation:float 18s ease-in-out infinite alternate}
 .grant::after{content:"";position:absolute;width:460px;height:460px;left:-140px;bottom:-240px;border-radius:50%;background:radial-gradient(circle,rgba(227,162,113,.22),transparent 65%);animation:float 22s ease-in-out infinite alternate-reverse}
 .grant>*{position:relative;z-index:1}
-.grant .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(238,240,247,.1);border:1px solid rgba(238,240,247,.2)}
-.grant .tag i{width:7px;height:7px;border-radius:50%;background:#e3a271;box-shadow:0 0 0 0 #e3a271;animation:pul 2s infinite}
+.grant .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:6px 12px;border-radius:99px;background:var(--pnSoft);border:1px solid var(--pnLine)}
+.grant .tag i{width:7px;height:7px;border-radius:50%;background:var(--pnAcc);box-shadow:0 0 0 0 var(--pnAcc);animation:pul 2s infinite}
 .grant h3{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:18px 0 0}
 .grant p{margin:16px 0 0;opacity:.82;max-width:58ch}
-.grant a{color:#f0c79a}
+.grant a{color:var(--pnLink)}
 .gfacts{display:grid;gap:0;align-content:start}
-.gfacts div{padding:14px 0;border-top:1px solid rgba(238,240,247,.18)}
+.gfacts div{padding:14px 0;border-top:1px solid var(--pnLine)}
 .gfacts div:first-child{border-top:0;padding-top:0}
 .gfacts small{display:block;font-size:13px;opacity:.65}
 .gfacts b{font:400 22px/1.3 var(--serif)}
-.gfacts .amt{font-size:clamp(34px,4vw,48px);background:linear-gradient(100deg,#c27440,#e3a271,#f3d1a2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1)}
+.gfacts .amt{font-size:clamp(34px,4vw,48px);background:linear-gradient(100deg,var(--cu1),var(--cu2),var(--cu3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1)}
 .role{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:4px}
-.role div{border-radius:16px;padding:18px;background:rgba(238,240,247,.06);border:1px solid rgba(238,240,247,.14);transition:background .4s,transform .4s}
-.role div:hover{background:rgba(238,240,247,.12);transform:translateY(-3px)}
+.role div{border-radius:16px;padding:18px;background:var(--pnSoft);border:1px solid var(--pnLine);transition:background .4s,transform .4s}
+.role div:hover{background:var(--pnSoft);transform:translateY(-3px)}
 .role b{display:block;font:400 19px/1.2 var(--serif);margin-bottom:6px}
 .role span{font-size:14px;opacity:.75}
 @media(max-width:860px){.grant{grid-template-columns:minmax(0,1fr)}.role{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -320,9 +330,17 @@ section{padding:clamp(80px,11vw,140px) 0}
 .gs .pic{width:112px;height:112px;position:relative;display:grid;place-items:center;flex:none}
 .gs .pic .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--cu1),var(--cu3),transparent 40%,var(--cu2) 60%,var(--cu1));animation:spin 9s linear infinite}
 .gs .pic .ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
-.gs .pic img,.gs .pic .mono{position:relative;width:96px;height:96px;border-radius:50%;object-fit:cover;animation:bob 5s ease-in-out infinite;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.gs .pic .mono{display:none}.gs .pic:not(:has(img)) .mono{display:grid;place-items:center;background:var(--bg2);font:400 30px var(--serif);color:var(--cu1)}
-.gs:hover .pic img{transform:scale(1.04)}.gs .pic img{transition:transform .5s}
+.gs .pic .por{position:relative;width:96px;height:96px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .5s}
+.por .pcan{transform-origin:100px 150px;animation:sway 6s ease-in-out infinite alternate}
+.por .phead{transform-origin:100px 140px;animation:tilt 7s ease-in-out infinite}
+.por .pbody{animation:breathe 4.5s ease-in-out infinite}
+.por .peye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+.por .plf ellipse{animation:leaf 7s linear infinite}.por .plf ellipse:nth-child(2){animation-delay:-2.4s}.por .plf ellipse:nth-child(3){animation-delay:-4.6s}
+.por .pcl{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-18px)}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+@keyframes breathe{50%{transform:translateY(-1.2px)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+@keyframes leaf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(34px,46px) rotate(220deg);opacity:0}}
+.gs .pic .mono{display:none}.gs:hover .pic .por{transform:scale(1.05)}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{translate:0 -3px}}
 .gs .who b{display:block;font:400 26px/1.15 var(--serif)}
 .gs .who span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
@@ -344,7 +362,41 @@ section{padding:clamp(80px,11vw,140px) 0}
 @media(max-width:960px){.gs{grid-template-columns:auto minmax(0,1fr)}.gs .met,.gs .cw{grid-column:1/-1}}
 </style>
 <a class="gs rv" href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" aria-label="Google Scholar profile: 133 citations, h-index 3, i10-index 3">
-<div class="pic"><i class="ring" aria-hidden="true"></i><img src="img/scholar.jpg" alt="Mazhar Hussain" width="104" height="104" loading="lazy" onerror="this.remove()"><b class="mono" aria-hidden="true">MH</b></div>
+<div class="pic"><i class="ring" aria-hidden="true"></i><svg class="por" viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait of Mazhar Hussain">
+<defs><clipPath id="pc"><circle cx="100" cy="100" r="100"/></clipPath>
+<linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ec"/><stop offset=".7" stop-color="#eaf2df"/><stop offset="1" stop-color="#f6ecd2"/></linearGradient>
+<radialGradient id="psun" cx=".78" cy=".18" r=".45"><stop offset="0" stop-color="#fff8e0" stop-opacity=".95"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></radialGradient>
+<linearGradient id="pskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c7a2"/><stop offset="1" stop-color="#e4a985"/></linearGradient>
+<linearGradient id="pcoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3c60"/><stop offset="1" stop-color="#1a2440"/></linearGradient></defs>
+<g clip-path="url(#pc)">
+<rect width="200" height="200" fill="url(#psky)"/><rect width="200" height="200" fill="url(#psun)"/><g class="pcl" fill="#fffaf0" opacity=".85"><ellipse cx="104" cy="26" rx="22" ry="8"/><ellipse cx="94" cy="21" rx="11" ry="8"/><ellipse cx="114" cy="19" rx="13" ry="9"/></g>
+<g class="pcan">
+<circle cx="22" cy="70" r="40" fill="#4f7d45"/><circle cx="58" cy="40" r="36" fill="#6a9a52"/><circle cx="150" cy="36" r="40" fill="#5c8c4b"/><circle cx="188" cy="82" r="38" fill="#47733f"/>
+<circle cx="40" cy="30" r="20" fill="#8fbb63"/><circle cx="160" cy="22" r="20" fill="#9cc56c"/><circle cx="12" cy="104" r="30" fill="#3f6a3a"/><circle cx="196" cy="120" r="28" fill="#3b6537"/>
+<circle cx="66" cy="28" r="9" fill="#b9d98a" opacity=".8"/><circle cx="170" cy="16" r="8" fill="#c4e094" opacity=".8"/><circle cx="28" cy="58" r="7" fill="#a8cf7a" opacity=".7"/>
+</g>
+<g class="plf"><ellipse cx="40" cy="120" rx="4" ry="2.2" fill="#a3cb6f"/><ellipse cx="160" cy="130" rx="3.5" ry="2" fill="#b7d77f"/><ellipse cx="128" cy="40" rx="3" ry="1.8" fill="#d8e9a6"/></g>
+<g class="pbody">
+<path d="M22 200 C26 162 60 146 100 144 C140 146 174 162 178 200 Z" fill="url(#pcoat)"/>
+<path d="M52 170 C62 160 76 154 88 152" stroke="#3b4c76" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M88 124 h24 v22 c-6 6 -18 6 -24 0z" fill="#dfa27e"/>
+<path d="M76 150 C80 136 90 140 100 142 C110 140 120 136 124 150 C116 160 84 160 76 150Z" fill="#24314f"/>
+<path d="M100 146 V200" stroke="#cfd3db" stroke-width="2.2"/><rect x="97.5" y="146" width="5" height="7" rx="1.5" fill="#dfe2e8"/>
+<g class="phead">
+<ellipse cx="67" cy="98" rx="6" ry="9" fill="#e9b08b"/><ellipse cx="133" cy="98" rx="6" ry="9" fill="#e9b08b"/>
+<path d="M68 92 C68 64 84 52 100 52 C116 52 132 64 132 92 C132 116 118 132 100 132 C82 132 68 116 68 92Z" fill="url(#pskin)"/>
+<path d="M70 96 C72 118 86 130 100 131 C88 126 76 114 74 96Z" fill="#d9926f" opacity=".35"/><ellipse cx="82" cy="111" rx="6.5" ry="3.2" fill="#f19a9a" opacity=".38"/><ellipse cx="118" cy="111" rx="6.5" ry="3.2" fill="#f19a9a" opacity=".38"/>
+<path class="phair" d="M65 98 C58 70 70 50 90 44 C100 40 114 40 124 46 C138 54 142 74 136 98 C134 84 130 76 124 72 C126 80 120 84 114 76 C110 82 102 82 98 74 C94 82 84 84 80 76 C76 82 72 86 70 92 C68 92 66 95 65 98Z" fill="#1f1c29"/><path d="M70 70 C76 58 84 52 92 50" stroke="#423f66" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/><path d="M110 46 C120 48 128 54 132 64" stroke="#423f66" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/>
+
+<path d="M80.5 86.5 q6.5 -2.6 12.5 0 M107 86.5 q6.5 -2.6 12.5 0" stroke="#2a2230" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g class="peye"><ellipse cx="87.2" cy="97.4" rx="2.5" ry="3.2" fill="#2b2230"/><ellipse cx="112.8" cy="97.4" rx="2.5" ry="3.2" fill="#2b2230"/><circle cx="88.1" cy="96.2" r=".9" fill="#fff"/><circle cx="113.7" cy="96.2" r=".9" fill="#fff"/><path d="M83.6 94.2 q3.6 -1.8 7.2 0 M109.2 94.2 q3.6 -1.8 7.2 0" stroke="#2b2230" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
+<g fill="rgba(255,255,255,.16)" stroke="#2c2a36" stroke-width="1.4"><rect x="77" y="89.5" width="20.5" height="15" rx="7"/><rect x="102.5" y="89.5" width="20.5" height="15" rx="7"/></g>
+<path d="M97.5 95.5 q2.5 -2 5 0 M77 94 L69 92 M123 94 L131 92" stroke="#2c2a36" stroke-width="1.4" fill="none"/>
+<path d="M100 101 q-3 8 1 9" stroke="#c78462" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M94 118 q6 3.6 12 0" stroke="#a24e44" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+</g></g></g>
+<circle cx="100" cy="100" r="99" fill="none" stroke="rgba(0,0,0,.06)"/>
+</svg></div>
 <div class="who"><b>Mazhar Hussain</b><span>Ph.D., Sustainable Energy Research Laboratory, IIT Patna · verified email at iitp.ac.in</span><div class="tags"><i>Energy</i><i>Batteries</i><i>Battery Modeling</i><i>Thermal Management of EVs</i></div></div>
 <div class="met"><div><b>133</b><small>citations</small></div><div><b>3</b><small>h-index</small></div><div><b>3</b><small>i10-index</small></div></div>
 <div class="cw"><div class="gch"><div><em>4</em><span style="--h:6.5%;--d:.1s"></span></div><div><em>18</em><span style="--h:29.5%;--d:.25s"></span></div><div><em>48</em><span style="--h:78.7%;--d:.4s"></span></div><div><em>61</em><span style="--h:100%;--d:.55s"></span></div></div><div class="gyr"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
@@ -517,20 +569,20 @@ section{padding:clamp(80px,11vw,140px) 0}
 </div></div></section>
 
 <style>
-#voices{background:linear-gradient(135deg,var(--pn1),var(--pn2));color:#eef0f7;position:relative;overflow:hidden}#voices .wrap{position:relative;z-index:1}#voices .aur{opacity:.5}
+#voices{background:linear-gradient(135deg,var(--pn1),var(--pn2));color:var(--pnInk);position:relative;overflow:hidden}#voices .wrap{position:relative;z-index:1}#voices .aur{opacity:.5}
 #voices .k{opacity:.6;color:inherit}
 .vq{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:28px}
 .vq article{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.35fr);gap:clamp(24px,5vw,72px);align-items:end}
 .vq blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(23px,2.9vw,36px);line-height:1.35}
-.vq blockquote::before{content:"“";display:block;font-size:2.6em;line-height:.6;margin-bottom:.2em;color:#e3a271}
+.vq blockquote::before{content:"“";display:block;font-size:2.6em;line-height:.6;margin-bottom:.2em;color:var(--pnAcc)}
 .vq b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
 .vq span{font-size:14px;opacity:.7;display:block;margin-top:6px;line-height:1.5}
-.vc{display:flex;align-items:center;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(238,240,247,.2)}
-.vc button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,240,247,.35);background:none;color:inherit;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
-.vc button:hover{background:#eef0f7;color:#1c2633}
+.vc{display:flex;align-items:center;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--pnLine)}
+.vc button{width:48px;height:48px;border-radius:50%;border:1px solid var(--pnLine);background:none;color:inherit;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.vc button:hover{background:var(--pnInk);color:var(--pn1)}
 .vc .dots{display:flex;gap:8px;margin-left:auto}
 .vc .dots i{width:28px;height:1px;background:currentColor;opacity:.3;transition:opacity .4s}
-.vc .dots i{height:2px}.vc .dots i.on{opacity:1;background:linear-gradient(90deg,#c27440,#f3d1a2)}
+.vc .dots i{height:2px}.vc .dots i.on{opacity:1;background:linear-gradient(90deg,var(--cu1),var(--cu3))}
 @media(max-width:760px){.vq article{grid-template-columns:minmax(0,1fr);align-content:start}}
 </style>
 <section id="voices"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
@@ -763,6 +815,13 @@ if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.fo
 document.querySelectorAll('#top,.mq,.prow,#voices,#contact,#grant,#projects,.gs').forEach(el=>po.observe(el))}
 else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')}),2500)}
+
+/* theme switch */
+{const de=document.documentElement,b=$('#tmode'),mq=matchMedia('(prefers-color-scheme: dark)');
+const cur=()=>de.getAttribute('data-theme')||(mq.matches?'dark':'light');
+const paint=()=>{const d=cur()==='dark';de.classList.toggle('dk',d);b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Light mode':'Dark mode'};
+b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';de.classList.add('tswitch');de.setAttribute('data-theme',n);try{localStorage.setItem('mh-theme',n)}catch(e){}paint();setTimeout(()=>de.classList.remove('tswitch'),600)});
+(mq.addEventListener?mq.addEventListener('change',paint):mq.addListener(paint));paint()}
 
 /* dynamics */
 const count=el=>{const t=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1800),v=t*(1-(1-k)**4);el.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
