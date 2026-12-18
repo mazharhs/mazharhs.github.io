@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mazhar Hussain · Battery modeling engineer</title>
 <meta name="description" content="Mazhar Hussain, Ph.D. (IIT Patna): battery modeling engineer working on lithium-ion thermal management and state estimation. Publications, projects and career.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,8 +43,14 @@ section{padding:clamp(80px,11vw,140px) 0}
 .aur i:nth-child(3){background:radial-gradient(circle,color-mix(in srgb,var(--ac) 40%,transparent),transparent 65%);left:0;top:45%;animation-duration:28s;animation-delay:-13s}
 @keyframes float{50%{transform:translate(-9vmax,7vmax) scale(1.18)}100%{transform:translate(7vmax,-5vmax) scale(.88)}}
 @keyframes sheen{to{background-position:-200% 0}}
-#cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid var(--ac);pointer-events:none;z-index:40;opacity:0;transition:width .35s,height .35s,margin .35s,background .35s,opacity .4s,border-color .35s}
-#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--hot) 14%,transparent);border-color:var(--hot)}
+#cur{position:fixed;left:0;top:0;width:36px;height:18px;margin:14px 0 0 10px;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s}
+#cur svg{width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.2,.65,.2,1)}
+#cur .cb{fill:color-mix(in srgb,var(--bg) 70%,transparent);stroke:var(--cu1);stroke-width:1.4}#cur .ct{fill:var(--cu1)}
+#cur .cf{fill:var(--cu2);transform-box:fill-box;transform-origin:left center;transform:scaleX(var(--soc,.12));transition:transform .4s,fill .3s}
+#cur .cz{fill:#fff;opacity:0;transition:opacity .25s}
+#cur.big svg{transform:scale(1.35) rotate(-8deg)}#cur.big .cf{transform:scaleX(1);fill:var(--cu1)}#cur.big .cz{opacity:1}
+.spk{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--cu2);pointer-events:none;z-index:39;animation:spk .55s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--sx),var(--sy)) scale(.2);opacity:0}}
 @media (pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.aur i,.mq div{animation:none!important}}
 .aur{will-change:transform}.aur i{will-change:transform}
@@ -76,7 +85,7 @@ html{overflow-x:clip}
 #nav ul a:hover,#nav ul a.on{color:var(--ink)}#nav ul a.on::after{transform:none}
 @media(max-width:700px){#nav .nm{display:none}#nav ul{margin:0 auto}#nav ul a{padding:12px 8px;font-size:13px}#nav ul a::after{left:8px;right:8px}#nav li:nth-child(5){display:none}}
 </style>
-<div id="bar"></div><div id="cur"></div>
+<div id="bar"></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 36 18"><rect class="cb" x="1" y="1" width="29" height="16" rx="3.5"/><rect class="ct" x="31" y="5.5" width="3.5" height="7" rx="1.2"/><rect class="cf" x="3.5" y="3.5" width="24" height="11" rx="2"/><path class="cz" d="M17.5 3 L12.8 9.6 H16.4 L14.6 15 L20.4 8 H16.8 Z"/></svg></div>
 <nav id="nav"><div class="wrap">
 <a class="nm" href="#top">Mazhar Hussain</a>
 <ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers"><span class="lg">Publications</span><span class="sh">Papers</span></a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -99,6 +108,7 @@ html{overflow-x:clip}
 
 <style>
 #top{position:relative;overflow:hidden;min-height:100svh;display:grid;align-items:center;padding:110px 0 60px}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #top .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
 #top h1{font-size:clamp(58px,9.4vw,126px);line-height:.95;letter-spacing:-.03em;font-weight:300}
 #top h1 span{display:block;overflow:hidden}
@@ -142,7 +152,7 @@ html{overflow-x:clip}
 @keyframes drop{to{top:100%}}
 @media(max-width:860px){#top .wrap{grid-template-columns:minmax(0,1fr)}#cell{max-height:42svh;order:-1}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header id="top"><div class="aur" id="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
+<header id="top"><div class="aur" id="aur" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
 <div>
 <p class="k fi" style="--d:.1s">Battery modeling engineer · Ph.D., IIT Patna</p>
 <h1><span><i>Mazhar</i></span><span><i>Hussain</i></span></h1>
@@ -150,17 +160,17 @@ html{overflow-x:clip}
 <div class="meta fi" style="--d:1s"><span><b><i data-n="5">0</i><small>yrs</small></b>in batteries · Ph.D. & SmartHelio</span><span><b><i data-n="6">0</i><small>yrs</small></b>CFD & simulation · M.Tech & Ph.D.</span><span><b><i data-n="3">0</i><small>yrs</small></b>industry · VECV, internships, SmartHelio</span><span><b><i data-n="3">0</i><sup class="star">★</sup></b>journal articles <em class="stn">★ +1 under review</em></span><span><b>₹<i data-n="63.36" data-d="2">0</i><small>L</small></b>ANRF CRG project · core researcher</span><span><b class="aw">Best paper</b>Prof. S.C. Mishra Award · IHMTC 2023</span></div>
 <a class="cue fi" style="--d:1.3s" href="#question"><i></i>Scroll to begin</a>
 </div>
-<svg id="cell" viewBox="100 20 560 530" fill="none" stroke="currentColor" role="img" aria-label="A career drawn as a battery charging: B.Tech at VNIT Nagpur, VE Commercial Vehicles, M.Tech at NIT Raipur and a Ph.D. at IIT Patna fill the lower cells; the top cell, glowing, is the present work in battery modeling and state estimation">
+<svg id="cell" viewBox="100 20 560 530" fill="none" stroke="currentColor" role="img" aria-label="A career drawn as a battery charging: B.Tech in Mechanical Engineering at VNIT Nagpur, VE Commercial Vehicles, M.Tech in Thermal Sciences at NIT Raipur and a Ph.D. at IIT Patna fill the lower cells; the top cell, glowing, is the present work in battery modeling and state estimation">
 <defs><linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cu1)"/><stop offset=".6" style="stop-color:var(--cu2)"/><stop offset="1" style="stop-color:var(--cu3)"/></linearGradient>
 <linearGradient id="grh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--cu1)"/><stop offset=".55" style="stop-color:var(--cu2)"/><stop offset="1" style="stop-color:var(--cu3)"/></linearGradient>
 <clipPath id="topc"><rect x="162" y="72" width="126" height="120" rx="8"/></clipPath></defs>
 <rect x="195" y="38" width="60" height="22" rx="4" stroke-width="1.2" class="sp" style="--l:170"/>
 <rect x="150" y="60" width="150" height="440" rx="20" stroke-width="1.4" class="sp" style="--l:1180"/>
-<a href="#ch0" class="cg" style="--d:0.5s"><rect x="162" y="422" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.18"/><rect x="162" y="422" width="126" height="66" rx="6" class="ol"/></a><a href="#ch1" class="cg" style="--d:0.95s"><rect x="162" y="348" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.30"/><rect x="162" y="348" width="126" height="66" rx="6" class="ol"/></a><a href="#ch2" class="cg" style="--d:1.4s"><rect x="162" y="274" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.42"/><rect x="162" y="274" width="126" height="66" rx="6" class="ol"/></a><a href="#ch3" class="cg" style="--d:1.85s"><rect x="162" y="200" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.54"/><rect x="162" y="200" width="126" height="66" rx="6" class="ol"/></a>
-<a href="#ch4" class="cg now" style="--d:2.4s"><g clip-path="url(#topc)"><rect x="162" y="72" width="126" height="120" style="fill:url(#gr)" class="fl"/><path class="wave" d="M150 92 Q 182 82 214 92 T 278 92 T 342 92 V 200 H150Z" fill="rgba(255,255,255,.14)" stroke="none"/></g><rect x="162" y="72" width="126" height="120" rx="8" class="ol" style="stroke:var(--cu2)"/><text x="225" y="128" text-anchor="middle" class="nw">Now</text><text x="225" y="150" text-anchor="middle" class="nw2">2025 –</text></a>
+<a href="#ch1" class="cg" style="--d:0.5s"><rect x="162" y="422" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.18"/><rect x="162" y="422" width="126" height="66" rx="6" class="ol"/></a><a href="#ch2" class="cg" style="--d:0.95s"><rect x="162" y="348" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.30"/><rect x="162" y="348" width="126" height="66" rx="6" class="ol"/></a><a href="#ch3" class="cg" style="--d:1.4s"><rect x="162" y="274" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.42"/><rect x="162" y="274" width="126" height="66" rx="6" class="ol"/></a><a href="#ch4" class="cg" style="--d:1.85s"><rect x="162" y="200" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.54"/><rect x="162" y="200" width="126" height="66" rx="6" class="ol"/></a>
+<a href="#ch5" class="cg now" style="--d:2.4s"><g clip-path="url(#topc)"><rect x="162" y="72" width="126" height="120" style="fill:url(#gr)" class="fl"/><path class="wave" d="M150 92 Q 182 82 214 92 T 278 92 T 342 92 V 200 H150Z" fill="rgba(255,255,255,.14)" stroke="none"/></g><rect x="162" y="72" width="126" height="120" rx="8" class="ol" style="stroke:var(--cu2)"/><text x="225" y="128" text-anchor="middle" class="nw">Now</text><text x="225" y="150" text-anchor="middle" class="nw2">2025 –</text></a>
 <g class="ticks"><path d="M132 500 h16"/><path d="M132 456 h10"/><path d="M132 412 h10"/><path d="M132 368 h10"/><path d="M132 324 h10"/><path d="M132 280 h16"/><path d="M132 236 h10"/><path d="M132 192 h10"/><path d="M132 148 h10"/><path d="M132 104 h10"/><path d="M132 60 h16"/><text x="122" y="504" text-anchor="end">0</text><text x="122" y="64" text-anchor="end">100</text></g>
-<a href="#ch0" class="lb" style="--d:0.8s"><path d="M300 455.0 H330"/><text x="338" y="451.0" class="ly">2013</text><text x="380" y="451.0" class="lt">B.Tech, VNIT Nagpur</text><text x="338" y="469.0" class="ls">Thermo-fluids · first CFD</text></a><a href="#ch1" class="lb" style="--d:1.25s"><path d="M300 381.0 H330"/><text x="338" y="377.0" class="ly">2017</text><text x="380" y="377.0" class="lt">VE Commercial Vehicles</text><text x="338" y="395.0" class="ls">Engines, FEAD, cooling</text></a><a href="#ch2" class="lb" style="--d:1.7s"><path d="M300 307.0 H330"/><text x="338" y="303.0" class="ly">2019</text><text x="380" y="303.0" class="lt">M.Tech, NIT Raipur</text><text x="338" y="321.0" class="ls">Heat transfer · LBM solver</text></a><a href="#ch3" class="lb" style="--d:2.15s"><path d="M300 233.0 H330"/><text x="338" y="229.0" class="ly">2021</text><text x="380" y="229.0" class="lt">Ph.D., IIT Patna</text><text x="338" y="247.0" class="ls">Battery thermal management · ANRF project</text></a>
-<a href="#ch4" class="lb now" style="--d:2.7s"><path d="M300 132 H330"/><text x="338" y="112" class="ly">Now</text><text x="338" y="140" class="lt big">Battery modeling engineer</text><text x="338" y="162" class="ls">State estimation (SOC, SOH) · thermal management</text><text x="338" y="180" class="ls">SmartHelio 2025 · Ph.D. defended Dec 2025</text></a>
+<a href="#ch1" class="lb" style="--d:0.8s"><path d="M300 455.0 H330"/><text x="338" y="451.0" class="ly">2013</text><text x="380" y="451.0" class="lt">B.Tech, VNIT Nagpur</text><text x="338" y="469.0" class="ls">Mechanical Engineering</text></a><a href="#ch2" class="lb" style="--d:1.25s"><path d="M300 381.0 H330"/><text x="338" y="377.0" class="ly">2017</text><text x="380" y="377.0" class="lt">VE Commercial Vehicles</text><text x="338" y="395.0" class="ls">Engines, FEAD, cooling</text></a><a href="#ch3" class="lb" style="--d:1.7s"><path d="M300 307.0 H330"/><text x="338" y="303.0" class="ly">2019</text><text x="380" y="303.0" class="lt">M.Tech, NIT Raipur</text><text x="338" y="321.0" class="ls">Thermal Sciences</text></a><a href="#ch4" class="lb" style="--d:2.15s"><path d="M300 233.0 H330"/><text x="338" y="229.0" class="ly">2021</text><text x="380" y="229.0" class="lt">Ph.D., IIT Patna</text><text x="338" y="247.0" class="ls">Battery thermal management · ANRF project</text></a>
+<a href="#ch5" class="lb now" style="--d:2.7s"><path d="M300 132 H330"/><text x="338" y="112" class="ly">Now</text><text x="338" y="140" class="lt big">Battery modeling engineer</text><text x="338" y="162" class="ls">State estimation (SOC, SOH) · thermal management</text><text x="338" y="180" class="ls">SmartHelio 2025 · Ph.D. defended Dec 2025</text></a>
 <text x="225" y="526" text-anchor="middle" class="cap">State of charge <tspan id="soc">0</tspan>%</text>
 </svg>
 </div></header>
@@ -242,8 +252,8 @@ html{overflow-x:clip}
 <article class="b1 rv"><h3>Most recently</h3><p class="now">Battery Modeling Engineer at <em>SmartHelio</em>, after a Ph.D. at IIT Patna</p><p>Kalman-filter SOC estimation and data-driven SOH and fault models for battery storage (Jun – Nov 2025), on top of doctoral work on liquid, immersion and phase-change cooling of lithium-ion packs. Ph.D. defended December 2025.</p><div class="jump"><a href="#papers">Read the papers</a><a href="#projects">See the projects</a><a href="#contact">Get in touch</a></div></article>
 <article class="b2 rv" style="--d:.08s"><h3>Education</h3><ul class="rows">
 <li><b>Ph.D., IIT Patna</b><small>Battery thermal management · defended Dec 2025</small><i>2021–25</i></li>
-<li><b>M.Tech, NIT Raipur</b><small>Thermal sciences · LBM, CFD</small><i>2019–21</i></li>
-<li><b>B.Tech, VNIT Nagpur</b><small>Thermo-fluids, design, first CFD</small><i>2013–17</i></li></ul></article>
+<li><b>M.Tech, NIT Raipur</b><small>Thermal Sciences & Engineering · LBM, CFD</small><i>2019–21</i></li>
+<li><b>B.Tech, VNIT Nagpur</b><small>Mechanical Engineering</small><i>2013–17</i></li></ul></article>
 <article class="b3 rv" style="--d:.12s"><h3>Experience</h3><ul class="rows hon">
 <li><b>Battery Modeling Engineer</b><small>SmartHelio (YC 2022) · Delhi</small><i>2025</i></li>
 <li><b>Research Assistant</b><small>IIT Patna</small><i>2021 – 25</i></li>
@@ -539,7 +549,7 @@ html{overflow-x:clip}
 #journey{background:var(--bg2);padding-bottom:0}
 .st{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,88px)}
 .pin{position:sticky;top:150px;align-self:start;height:calc(100svh - 200px);display:flex;flex-direction:column}
-.yr{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.5vw,124px);line-height:.9;letter-spacing:-.04em;position:relative;height:1.9em}
+.yr{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.2vw,86px);white-space:nowrap;line-height:.9;letter-spacing:-.04em;position:relative;height:1.9em}
 .yr span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);padding-right:.1em;position:absolute;inset:0 auto auto 0;transition:opacity .7s,transform .8s cubic-bezier(.2,.65,.2,1);opacity:0;transform:translateY(30px)}
 .yr span.on{opacity:1;transform:none}.yr span.past{transform:translateY(-30px)}
 .toc{list-style:none;margin:auto 0 0;padding:0;position:relative}
@@ -562,7 +572,7 @@ html{overflow-x:clip}
 @media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}.pin{top:118px;height:auto;z-index:5;background:var(--bg2);padding:10px 0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}.yr{font-size:30px;height:1.1em;flex:1}.toc{display:none}.ms li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 <section id="journey"><div class="wrap">
-<div class="rv" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end"><div><p class="k">How the work came to be</p><h2>The journey</h2></div><p class="bridge">Every answer rests on groundwork: first engines, then heat and fluids, then the cell itself, and finally back to industry with it.</p></div>
+<div class="rv" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end"><div><p class="k">How the work came to be</p><h2>The journey</h2></div><p class="bridge">Every answer rests on groundwork: Hyderabad first, then engines, then heat and fluids, then the cell itself, and finally back to industry with it.</p></div>
 <div class="st">
 <div class="pin"><div class="yr" id="yr"></div><ol class="toc" id="toc"><i id="tocp"></i></ol></div>
 <div id="chs"></div>
@@ -702,7 +712,7 @@ const T=[
 ['heat','Heat & flow','The thermal sciences underneath it all: fluids, heat transfer and the solvers that predict them.',[
 ['Lattice Boltzmann method','Source code in MATLAB for mesoscopic analysis · NIT Raipur','Research',''],
 ['CFD of finned heat sinks','Modelling & simulation','Research',''],
-['CFD of vertical-axis wind turbines','New designs in SolidWorks · NITN internship','Research',''],
+['CFD of vertical-axis wind turbines','New designs in SolidWorks · VNIT Nagpur internship','Research',''],
 ['Machine learning for CFD','Course certificate','Course','']]],
 ['mach','Vehicles & machines','Hands-on engineering on trucks and engines, where the questions about heat first appeared.',[
 ['FEAD system for a hybrid truck','Design & development · VECV','Industry',''],
@@ -730,12 +740,14 @@ let t0=0;try{t0=+localStorage.getItem('mh-t')||0}catch(e){}showT(t0<T.length?t0:
 /* journey */
 const L=()=>'';
 const chs=[
-['2013–17','Foundations','Thermo-fluids and first CFD at VNIT Nagpur','Thermodynamics, fluid mechanics and heat transfer, put to work early. Spur-gear failures were traced with fishbone root-cause analysis at Mahindra & Mahindra; as a research intern at NITN, new vertical-axis wind-turbine rotors were modelled in SolidWorks and evaluated with CFD.',
-[['2013 – 2017','B.Tech, VNIT Nagpur','Thermo-fluids and design.'],['Apr – Jul 2015','Gear failure analysis · Mahindra & Mahindra','Fishbone root-cause and SWOT analysis of spur gears in Alfa Laval Mahindra vehicles.'],['Mar – Aug 2016','VAWT aerodynamics · NITN','New rotor geometries in SolidWorks; CFD evaluation of vertical-axis wind turbines.'],['2015 – 2017','Machine learning','Workshop and certification, MNIT Jaipur.']]],
+['2006–13','Beginnings','Grounded in Hyderabad','School and intermediate in Hyderabad, where mathematics and physics first became a habit of asking how machines move and store energy.',
+[['2006 – 2011','Secondary education','CHS-WNP, Hyderabad.'],['2011 – 2013','Intermediate','NJC, Hyderabad.']]],
+['2013–17','Foundations','Mechanical Engineering and first CFD at VNIT Nagpur','Thermodynamics, fluid mechanics and heat transfer, put to work early. Spur-gear failures were traced with fishbone root-cause analysis at Mahindra & Mahindra; as a research intern at VNIT Nagpur, new vertical-axis wind-turbine rotors were modelled in SolidWorks and evaluated with CFD.',
+[['2013 – 2017','B.Tech, VNIT Nagpur','Mechanical Engineering.'],['Apr – Jul 2015','Gear failure analysis · Mahindra & Mahindra','Fishbone root-cause and SWOT analysis of spur gears in Alfa Laval Mahindra vehicles.'],['Mar – Aug 2016','VAWT aerodynamics · VNIT Nagpur','New rotor geometries in SolidWorks; CFD evaluation of vertical-axis wind turbines.'],['2015 – 2017','Machine learning','Workshop and certification, MNIT Jaipur.']]],
 ['2017–18','Industry','Engine thermal integration at VE Commercial Vehicles','Vehicle-level thermal and mechanical integration: front-end accessory drive (FEAD) layout and cooling installation for a mild-hybrid truck, drive-cycle testing of braking air compressors and fan controllers, NVH analysis and engine encapsulation, and FEAD redesign for electric drivetrains, where heat in electrified powertrains became the question.',
 [['May 2017 – Jul 2018','FEAD & cooling installation','Mild-hybrid truck; accessory-drive layout and cooling-system installation; EV-FEAD team.'],['2017 – 2018','Drive-cycle testing','Braking air compressors and fan controllers under duty cycles.'],['Aug 2017 – Apr 2018','NVH & encapsulation','Vehicle NVH analysis, engine encapsulation and SMAAT tech support.'],['Feb 2017','Regional Winner','Nationwide connected-vehicles whitepaper competition, VECV Ltd.','','m']]],
-['2019–21','Thermal sciences','Mesoscale heat transfer at NIT Raipur','From systems to physics: a Lattice Boltzmann solver written in MATLAB for mesoscopic flow and heat-transfer analysis, teaching heat and mass transfer and CFD, and the first hands-on Li-ion cell testing and analysis.',
-[['2019 – 2021','M.Tech, NIT Raipur','Thermal sciences and engineering.'],['2019 – 2021','Lattice Boltzmann solver','MATLAB code for mesoscopic flow and heat transfer.'],['Aug 2019 – Jun 2021','Teaching assistant','Heat and mass transfer, computational fluid dynamics, sustainability.'],['2017 – 2021','Li-ion cell testing','Battery testing and analysis micro-specialization, Decibels Lab.']]],
+['2019–21','Thermal Sciences','Mesoscale heat transfer at NIT Raipur','From systems to physics: a Lattice Boltzmann solver written in MATLAB for mesoscopic flow and heat-transfer analysis, teaching heat and mass transfer and CFD, and the first hands-on Li-ion cell testing and analysis.',
+[['2019 – 2021','M.Tech, NIT Raipur','Thermal Sciences & Engineering.'],['2019 – 2021','Lattice Boltzmann solver','MATLAB code for mesoscopic flow and heat transfer.'],['Aug 2019 – Jun 2021','Teaching assistant','Heat and mass transfer, computational fluid dynamics, sustainability.'],['2017 – 2021','Li-ion cell testing','Battery testing and analysis micro-specialization, Decibels Lab.']]],
 ['2021–25','The battery','Electro-thermal battery modelling at IIT Patna','Cell physics coupled to pack cooling. Heat generation is resolved with the MSMD framework (P2D, ECM and NTGK sub-models), PyBaMM (SPM, SPMe) and reduced-order Simulink models; cooling concepts are then sized and compared: nanofluid cold plates under static and dynamic loads, channelled dielectric immersion of high-energy LTO cells, and PCM-encapsulated prismatic packs. The ANRF-funded rig, with a battery cycler, thermal chamber and thermocouple-instrumented modules, takes the work from simulation to measurement.',
 [['2021 – 2025','Electrochemical-thermal models','MSMD (P2D, ECM, NTGK), PyBaMM (SPM, SPMe), reduced-order models in MATLAB-Simulink.'],['2022 – 2023','Electrode & circuit models','Porous-electrode design and 2RC equivalent-circuit formulations (IHMTC 2023).'],['2023 – 2024','Three journal articles','Indirect liquid, immersion and PCM cooling.','<a href="#run">See the papers →</a>'],['Dec 2023','Prof. S.C. Mishra Award','Best paper, IHMTC 2023.','','m'],['May 2024','ANRF CRG test rig','Battery cycler, thermal chamber, thermocouple-instrumented modules; proposal, procurement and build.','<a href="#grant">See the project →</a>','m'],['Apr 2025','Thesis submitted','Ph.D., IIT Patna.']]],
 ['2025','Industry, again','State estimation at SmartHelio','From thermal design to battery intelligence for solar-plus-storage: Kalman-filter state-of-charge estimators for dynamic BESS duty, data-driven state-of-health models with early detection of cell imbalance and faults, and automated PV–BESS performance and health reporting from SQL and Azure data.',
@@ -789,7 +801,7 @@ $$('.rv').forEach(el=>io.observe(el));
 /* snapshot timeline */
 {const Y0=2013,Y1=2027,X=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%',W=(a,b)=>((b-a)/(Y1-Y0)*100).toFixed(2)+'%';
 const now=new Date(),yn=now.getFullYear()+now.getMonth()/12;
-const seg=[[2013.45,2017.45,'B.Tech','VNIT Nagpur','var(--cool)'],[2017.35,2018.55,'Industry','VECV','var(--amb)'],[2019.45,2021.45,'M.Tech','NIT Raipur','var(--ac)'],[2021.45,2025.3,'Ph.D.','IIT Patna','var(--hot)'],[2025.42,2025.9,'Industry','SmartHelio','var(--amb)']];
+const seg=[[2013.45,2017.45,'B.Tech · Mechanical','VNIT Nagpur','var(--cool)'],[2017.35,2018.55,'Industry','VECV','var(--amb)'],[2019.45,2021.45,'M.Tech · Thermal Sciences','NIT Raipur','var(--ac)'],[2021.45,2025.3,'Ph.D.','IIT Patna','var(--hot)'],[2025.42,2025.9,'Industry','SmartHelio','var(--amb)']];
 const mk=[[2021.45,'Gold medal',0],[2023.25,'JES paper',0],[2023.95,'Best paper',1],[2024.25,'ECM paper',0],[2024.6,'ICHMT paper',2],[2025.28,'Thesis submitted',1],[2025.95,'Ph.D. defended',0]];
 const gaps=[[2018.55,2019.45,'A pause to recharge','lo'],[2025.9,yn,'Charging the next chapter →','hi']];
 $('#trk').innerHTML=gaps.map(g=>`<div class="gap ${g[3]}" style="left:${X(g[0])};width:${W(g[0],g[1])}"><em>${g[2]}</em></div>`).join('')+seg.map((g,i)=>`<div class="seg${g[5]?' live':''}" style="left:${X(g[0])};width:${W(g[0],g[1])};--c:${g[4]};--d:${.2+i*.35}s"><b>${g[2]}<small>${g[3]}</small></b></div>`).join('')+mk.map((m,i)=>`<i class="mk r${m[2]}" style="left:${X(m[0])};--d:${1.4+i*.15}s"><span>${m[1]}</span></i>`).join('');
@@ -805,7 +817,7 @@ const SECS=['top','glance','question','papers','projects','journey','voices','to
 const subFrame=()=>{let id='top';SECS.forEach(s=>{if(s&&s.getBoundingClientRect().top<innerHeight*.3)id=s.id});subOn(id);
 if(id==='papers')subAct($('#confs').getBoundingClientRect().top<innerHeight*.5?3:$('#run').getBoundingClientRect().top<innerHeight*.5?2:$('#grant').getBoundingClientRect().top<innerHeight*.5?1:0);
 else if(id==='projects')subAct(curT);else if(id==='journey')subAct(curCh);
-const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;$('#totop').classList.toggle('v',y>innerHeight);$('#ring').style.strokeDashoffset=151*(1-(h>0?y/h:0))};
+const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;$('#totop').classList.toggle('v',y>innerHeight);document.getElementById('cur').style.setProperty('--soc',Math.max(.12,h>0?y/h:0).toFixed(3));$('#ring').style.strokeDashoffset=151*(1-(h>0?y/h:0))};
 addEventListener('scroll',()=>requestAnimationFrame(subFrame),{passive:true});subFrame();
 
 /* robustness + performance */
@@ -823,14 +835,40 @@ const paint=()=>{const d=cur()==='dark';de.classList.toggle('dk',d);b.setAttribu
 b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';de.classList.add('tswitch');de.setAttribute('data-theme',n);try{localStorage.setItem('mh-theme',n)}catch(e){}paint();setTimeout(()=>de.classList.remove('tswitch'),600)});
 (mq.addEventListener?mq.addEventListener('change',paint):mq.addListener(paint));paint()}
 
+/* hero: ion network that reacts to the pointer */
+{const cv=$('#net'),de=document.documentElement;if(cv&&cv.getContext){const g=cv.getContext('2d');let W=0,H=0,dpr=1,P=[],mx=-1e4,my=-1e4,vis=true,raf=0,tick=0,C={};
+const narrow=innerWidth<700,lite=de.classList.contains('lite'),N=narrow?30:lite?38:70,LINK=narrow?95:120,MR=170;
+const cols=()=>{const cs=getComputedStyle(de);C={a:cs.getPropertyValue('--cu2').trim()||'#b8693a',b:cs.getPropertyValue('--cool').trim()||'#2f6b75',l:cs.getPropertyValue('--mute').trim()||'#62656d'}};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+if(!P.length)for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:1.3+Math.random()*1.6,k:Math.random()<.22})};
+const step=()=>{tick++;if(tick%40===1)cols();g.clearRect(0,0,W,H);
+for(const p of P){const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<MR*MR&&d2>1){const d=Math.sqrt(d2),f=(1-d/MR)*.9;p.vx+=dx/d*f*.12;p.vy+=dy/d*f*.12}
+p.vx*=.985;p.vy*=.985;p.vx+=(Math.random()-.5)*.012;p.vy+=(Math.random()-.5)*.012;p.x+=p.vx;p.y+=p.vy;
+if(p.x<-10)p.x=W+10;else if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;else if(p.y>H+10)p.y=-10}
+g.lineWidth=.8;g.strokeStyle=C.l;
+for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<LINK*LINK){g.globalAlpha=(1-Math.sqrt(d2)/LINK)*.32;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}}
+g.strokeStyle=C.a;g.lineWidth=1;
+for(const p of P){const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<(MR*1.25)**2){g.globalAlpha=(1-Math.sqrt(d2)/(MR*1.25))*.6;g.beginPath();g.moveTo(mx,my);g.lineTo(p.x,p.y);g.stroke()}}
+for(const p of P){g.globalAlpha=p.k?.9:.55;g.fillStyle=p.k?C.a:C.b;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill();if(p.k){g.globalAlpha=.35;g.strokeStyle=C.a;g.beginPath();g.arc(p.x,p.y,p.r+3,0,6.283);g.stroke()}}
+g.globalAlpha=1;if(vis&&!document.hidden)raf=requestAnimationFrame(step);else raf=0};
+const go=()=>{if(!raf&&vis&&!still)raf=requestAnimationFrame(step)};
+cols();size();if(still){step()}else go();
+addEventListener('resize',()=>{size();if(still)step()});
+$('#top').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+$('#top').addEventListener('pointerleave',()=>{mx=my=-1e4});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()}).observe($('#top'));
+document.addEventListener('visibilitychange',go);
+$('#tmode')&&$('#tmode').addEventListener('click',()=>setTimeout(()=>{cols();if(still)step()},30))}}
+
 /* dynamics */
 const count=el=>{const t=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1800),v=t*(1-(1-k)**4);el.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 setTimeout(()=>$$('#top [data-n]').forEach(still?(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d||0)):count),still?0:1000);
 const aur=$('#aur');
 if(!still)$('#top').addEventListener('pointermove',e=>{aur.style.setProperty('--mx',((e.clientX/innerWidth)-.5)*-60+'px');aur.style.setProperty('--my',((e.clientY/innerHeight)-.5)*-60+'px')});
-const cur=$('#cur');let cx=-99,cy=-99,tx=-99,ty=-99;
+const cur=$('#cur');let cx=-99,cy=-99,tx=-99,ty=-99;const cursorOn=matchMedia('(pointer:fine)').matches&&!still&&!document.documentElement.classList.contains('lite');
 if(matchMedia('(pointer:fine)').matches&&!still&&!document.documentElement.classList.contains('lite')){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;cur.classList.toggle('big',!!e.target.closest('a,button'))});
-let run=false;const cl=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(cl);else run=false};addEventListener('pointermove',()=>{if(!run){run=true;requestAnimationFrame(cl)}});document.addEventListener('pointerleave',()=>cur.style.opacity=0)}
+let run=false;const cl=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(cl);else run=false};addEventListener('pointermove',()=>{if(!run){run=true;requestAnimationFrame(cl)}});document.addEventListener('pointerleave',()=>cur.style.opacity=0);
+addEventListener('pointerdown',e=>{for(let i=0;i<7;i++){const k=document.createElement('i'),a=Math.random()*6.283,r=18+Math.random()*22;k.className='spk';k.style.cssText=`transform:translate(${e.clientX}px,${e.clientY}px);--sx:${e.clientX+Math.cos(a)*r}px;--sy:${e.clientY+Math.sin(a)*r}px;background:${i%2?'var(--cu3)':'var(--cu2)'}`;document.body.appendChild(k);setTimeout(()=>k.remove(),600)}})}
 const mqa=$('#mqd').getAnimations?$('#mqd').getAnimations()[0]:null;let lastY=scrollY,vel=0;
 if(mqa&&!still){let t=0;addEventListener('scroll',()=>{const d=Math.abs(scrollY-lastY);lastY=scrollY;mqa.playbackRate=1+Math.min(d,80)/10;clearTimeout(t);t=setTimeout(()=>{mqa.playbackRate=1},160)},{passive:true})}
 }
