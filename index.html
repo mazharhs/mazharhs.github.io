@@ -49,6 +49,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .lite .aur i,.lite .grant::before,.lite .grant::after{animation:none!important}.lite #cur{display:none}.lite #nav.s,.lite #sub,.lite #totop{backdrop-filter:none;-webkit-backdrop-filter:none}
 #nav.s{background:var(--bg)}@supports (background:color-mix(in srgb,red 50%,blue)){#nav.s{background:color-mix(in srgb,var(--bg) 90%,transparent)}}
 .pp .au{margin:10px 0 0;font-size:14px;color:var(--mute)}.pp .au .anrf{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;color:var(--pc);border:1px solid var(--pc)}
+@media(max-width:700px){.ph>.rv,#journey .wrap>.rv{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -97,8 +98,8 @@ section{padding:clamp(80px,11vw,140px) 0}
 .fi{animation:fadeIn 1.2s ease var(--d) backwards}
 @keyframes fade{to{opacity:1}}
 #top .lead{max-width:32ch;color:var(--ink)}
-.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.meta b{display:block;color:var(--ink);font:400 34px/1.1 var(--serif)}.meta b i{font-style:normal}.meta b small{font:500 14px Inter;color:var(--cu2);margin-left:4px}.meta span{line-height:1.4}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font:400 34px/1.1 var(--serif)}.meta b i{font-style:normal}.meta .star{font-size:18px;color:var(--cu2);vertical-align:super;margin-left:2px}.meta .stn{display:block;font-style:normal;font-size:12.5px;color:var(--cu2)}.meta b.aw{font-size:28px;line-height:1.3}.meta b small{font:500 14px Inter;color:var(--cu2);margin-left:4px}.meta span{line-height:1.4}
 #cell{width:100%;height:auto;max-height:78svh;color:var(--ink);overflow:visible}
 #cell .sp{animation:fadeIn 1s ease .1s backwards}
 #cell text{stroke:none;fill:var(--mute);font:13px Inter}
@@ -136,7 +137,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 <p class="k fi" style="--d:.1s">Battery modeling engineer · Ph.D., IIT Patna</p>
 <h1><span><i>Mazhar</i></span><span><i>Hussain</i></span></h1>
 <p class="lead fi" style="--d:.7s">Keeping lithium-ion batteries cool, from the physics of a single cell to the cooling of a whole pack.</p>
-<div class="meta fi" style="--d:1s"><span><b><i data-n="5">0</i><small>yrs</small></b>in batteries · Ph.D. & SmartHelio</span><span><b><i data-n="6">0</i><small>yrs</small></b>CFD & simulation · M.Tech & Ph.D.</span><span><b><i data-n="3">0</i><small>yrs</small></b>industry · VECV, internships, SmartHelio</span><span><b><i data-n="3">0</i></b>journal articles, 1 in review</span></div>
+<div class="meta fi" style="--d:1s"><span><b><i data-n="5">0</i><small>yrs</small></b>in batteries · Ph.D. & SmartHelio</span><span><b><i data-n="6">0</i><small>yrs</small></b>CFD & simulation · M.Tech & Ph.D.</span><span><b><i data-n="3">0</i><small>yrs</small></b>industry · VECV, internships, SmartHelio</span><span><b><i data-n="3">0</i><sup class="star">★</sup></b>journal articles <em class="stn">★ +1 under review</em></span><span><b>₹<i data-n="63.36" data-d="2">0</i><small>L</small></b>ANRF CRG project · core researcher</span><span><b class="aw">Best paper</b>Prof. S.C. Mishra Award · IHMTC 2023</span></div>
 <a class="cue fi" style="--d:1.3s" href="#question"><i></i>Scroll to begin</a>
 </div>
 <svg id="cell" viewBox="100 20 560 530" fill="none" stroke="currentColor" role="img" aria-label="A career drawn as a battery charging: B.Tech at VNIT Nagpur, VE Commercial Vehicles, M.Tech at NIT Raipur and a Ph.D. at IIT Patna fill the lower cells; the top cell, glowing, is the present work in battery modeling and state estimation">
@@ -245,7 +246,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 <li><b>Gold Medal</b><small>M.Tech, NIT Raipur</small><i>2021</i></li>
 <li><b>Regional Winner</b><small>VECV connected-vehicles whitepaper</small><i>2017</i></li>
 </ul></article>
-<article class="b5 rv" style="--d:.2s"><h3>Expertise</h3><div class="chips"><span class="x">Battery modeling</span><span class="x">CFD</span><span class="x">Experimentation</span><span class="x">Machine learning</span><span>ANSYS</span><span>COMSOL</span><span>STAR-CCM+</span><span>GT-Suite</span><span>PyBaMM</span><span>MATLAB-Simulink</span><span>Python</span><span>Kalman filters</span><span>SQL</span><span>Azure</span><span>TensorFlow</span><span>ProE</span><span>LaTeX</span></div><h3 style="margin-top:20px">Languages</h3><p style="margin:0">English, Hindi, Telugu, Urdu, Español</p></article>
+<article class="b5 rv" style="--d:.2s"><h3>Expertise</h3><div class="chips"><span class="x">Battery modeling</span><span class="x">CFD</span><span class="x">Experimentation</span><span class="x">Machine learning</span><span>ANSYS</span><span>COMSOL</span><span>STAR-CCM+</span><span>GT-Suite</span><span>PyBaMM</span><span>MATLAB-Simulink</span><span>Python</span><span>Kalman filters</span><span>SQL</span><span>Azure</span><span>TensorFlow</span><span>ProE</span><span>LaTeX</span></div><h3 style="margin-top:20px">Languages</h3><p style="margin:0">English, Hindi, Telugu, Urdu</p></article>
 <article class="b6 rv" style="--d:.1s"><h3>Timeline</h3><div class="tl" id="tl"><div class="tlin"><div class="trk" id="trk"></div><div class="yrs" id="yrs"></div></div></div></article>
 </div></div></section>
 <section id="question"><div class="wrap">
@@ -256,7 +257,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 
 <style>
 #papers{padding:0;background:var(--bg2)}
-.ph{padding:clamp(80px,11vw,140px) 0 0}
+.ph{padding-top:clamp(80px,11vw,140px)}
 .run{height:250svh;position:relative}
 .stage{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden;--pc:var(--cool);transition:--pc 1.1s}.stage[data-p="1"]{--pc:var(--ac)}.stage[data-p="2"]{--pc:var(--hot)}
 .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 65% at 74% 52%,color-mix(in srgb,var(--pc) 22%,transparent),transparent 72%)}
@@ -313,6 +314,38 @@ section{padding:clamp(80px,11vw,140px) 0}
 @media(max-width:860px){.grant{grid-template-columns:minmax(0,1fr)}.role{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.role{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="wrap"><style>
+.gs{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:clamp(32px,5vw,48px);padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--bg);position:relative;overflow:hidden}
+.gs::after{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(184,105,58,.14),transparent 65%);pointer-events:none}
+.gs .pic{width:96px;height:96px;border-radius:50%;background:var(--bg2);border:2px solid var(--cu2);display:grid;place-items:center;overflow:hidden;font:400 30px var(--serif);color:var(--cu1)}
+.gs .pic img{width:100%;height:100%;object-fit:cover}
+.gs .who b{display:block;font:400 26px/1.15 var(--serif)}
+.gs .who span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.gs .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gs .tags i{font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+.gs .met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
+.gs .met div{border-left:2px solid var(--cu2);padding-left:10px}
+.gs .met b{display:block;font:400 34px/1 var(--serif)}
+.gs .met small{font-size:12.5px;color:var(--mute)}
+.gs .gch{display:flex;align-items:flex-end;gap:8px;height:96px;border-bottom:1px solid var(--line);padding-top:16px}
+.gs .gch div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11.5px;color:var(--mute)}
+.gs .gch span{display:block;width:100%;max-width:30px;border-radius:5px 5px 0 0;background:var(--grad);height:var(--h);transform-origin:bottom;animation:grow 1.1s cubic-bezier(.2,.65,.2,1) backwards;animation-delay:var(--d)}
+.js .gs:not(.in) .ch span{animation-play-state:paused}
+@keyframes grow{from{transform:scaleY(0)}}
+.gs .gch em{font-style:normal;color:var(--ink);font-weight:500}
+.gs .gyr{display:flex;gap:8px;font-size:11.5px;color:var(--mute);margin-top:4px}.gs .gyr span{flex:1;text-align:center}
+.gs .foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.gs .lk{color:var(--cu2);font-weight:500}.gs:hover .lk{text-decoration:underline}.gs{transition:border-color .4s}.gs:hover{border-color:var(--cu2)}
+@media(max-width:960px){.gs{grid-template-columns:auto minmax(0,1fr)}.gs .met,.gs .cw{grid-column:1/-1}}
+</style>
+<a class="gs rv" href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" aria-label="Google Scholar profile: 133 citations, h-index 3, i10-index 3">
+<div class="pic"><img src="img/avatar.png" alt="Mazhar Hussain" width="96" height="96" loading="lazy" onerror="this.remove();this.parentNode.textContent='MH'"></div>
+<div class="who"><b>Mazhar Hussain</b><span>Ph.D., Sustainable Energy Research Laboratory, IIT Patna · verified email at iitp.ac.in</span><div class="tags"><i>Energy</i><i>Batteries</i><i>Battery Modeling</i><i>Thermal Management of EVs</i></div></div>
+<div class="met"><div><b>133</b><small>citations</small></div><div><b>3</b><small>h-index</small></div><div><b>3</b><small>i10-index</small></div></div>
+<div class="cw"><div class="gch"><div><em>4</em><span style="--h:6.5%;--d:.1s"></span></div><div><em>18</em><span style="--h:29.5%;--d:.25s"></span></div><div><em>48</em><span style="--h:78.7%;--d:.4s"></span></div><div><em>61</em><span style="--h:100%;--d:.55s"></span></div></div><div class="gyr"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+<div class="foot"><span>Google Scholar · citations per year · figures as of December 2026</span><span class="lk">Open full profile ↗</span></div>
+</a>
+</div>
 <div class="wrap" id="grant"><article class="grant rv">
 <div><span class="tag"><i></i>Funded research · my role: core doctoral researcher</span>
 <h3>Design and Development of Robust and Effective Battery Thermal Management Systems (BTMS) for Electric Vehicles (EVs)</h3>
@@ -521,7 +554,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 </style>
 <section id="toolkit" style="border-top:1px solid var(--line)"><div class="wrap tk">
 <div class="rv"><p class="k">Tools of the trade</p><h2>Software</h2><div class="sk" id="sk"></div></div>
-<div><div class="rv"><p class="k">Spoken</p><div class="lang"><b>English</b><b>Hindi</b><b>Telugu</b><b>Urdu</b><b>Español</b></div></div>
+<div><div class="rv"><p class="k">Spoken</p><div class="lang"><b>English</b><b>Hindi</b><b>Telugu</b><b>Urdu</b></div></div>
 </div>
 </div></section>
 
@@ -707,13 +740,13 @@ let yh='';for(let y=Y0;y<Y1;y+=1)yh+=`<span style="left:${X(y)}">${y}</span>`;$(
 
 /* sub navigation */
 const sub=$('#sub');
-const SUB={papers:['Publications',[['Funded project','#grant'],['Papers','#run'],['Conferences & award','#confs']]],projects:['Projects',T.map((t,i)=>[t[1],'#themes',i])],journey:['Journey',chs.map((c,i)=>[c[1],'#ch'+i])]};
+const SUB={papers:['Publications',[['Scholar','#papers'],['Funded project','#grant'],['Papers','#run'],['Conferences & award','#confs']]],projects:['Projects',T.map((t,i)=>[t[1],'#themes',i])],journey:['Journey',chs.map((c,i)=>[c[1],'#ch'+i])]};
 const subOn=id=>{if(id===subFor)return;subFor=id;const c=SUB[id];sub.classList.toggle('v',!!c);if(c)sub.innerHTML=`<em>${c[0]}</em>`+c[1].map((x,i)=>`<a href="${x[1]}" data-i="${i}"${x[2]!=null?` data-t="${x[2]}"`:''}>${x[0]}</a>`).join('')};
 subAct=i=>{$$('#sub a').forEach((a,j)=>a.classList.toggle('on',j===i));const a=$$('#sub a')[i];if(a&&sub.classList.contains('v')){const l=a.offsetLeft-sub.offsetLeft-40;if(Math.abs(sub.scrollLeft-l)>a.offsetWidth)sub.scrollTo({left:l,behavior:'smooth'})}};
 sub.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a)showT(+a.dataset.t)});
 const SECS=['top','glance','question','papers','projects','journey','voices','toolkit','contact'].map(i=>document.getElementById(i));
 const subFrame=()=>{let id='top';SECS.forEach(s=>{if(s&&s.getBoundingClientRect().top<innerHeight*.3)id=s.id});subOn(id);
-if(id==='papers')subAct($('#confs').getBoundingClientRect().top<innerHeight*.5?2:$('#run').getBoundingClientRect().top<innerHeight*.5?1:0);
+if(id==='papers')subAct($('#confs').getBoundingClientRect().top<innerHeight*.5?3:$('#run').getBoundingClientRect().top<innerHeight*.5?2:$('#grant').getBoundingClientRect().top<innerHeight*.5?1:0);
 else if(id==='projects')subAct(curT);else if(id==='journey')subAct(curCh);
 const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;$('#totop').classList.toggle('v',y>innerHeight);$('#ring').style.strokeDashoffset=151*(1-(h>0?y/h:0))};
 addEventListener('scroll',()=>requestAnimationFrame(subFrame),{passive:true});subFrame();
@@ -728,7 +761,7 @@ setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el
 
 /* dynamics */
 const count=el=>{const t=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1800),v=t*(1-(1-k)**4);el.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-setTimeout(()=>$$('[data-n]').forEach(still?(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d||0)):count),still?0:1000);
+setTimeout(()=>$$('#top [data-n]').forEach(still?(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d||0)):count),still?0:1000);
 const aur=$('#aur');
 if(!still)$('#top').addEventListener('pointermove',e=>{aur.style.setProperty('--mx',((e.clientX/innerWidth)-.5)*-60+'px');aur.style.setProperty('--my',((e.clientY/innerHeight)-.5)*-60+'px')});
 const cur=$('#cur');let cx=-99,cy=-99,tx=-99,ty=-99;
