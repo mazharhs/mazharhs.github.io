@@ -390,7 +390,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 @media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="wrap">
-<div class="top rv"><div><p class="k">The body of work</p><h2>Projects, by the problem they solve</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Twenty-five projects, courses and industry assignments grouped into four threads. Choose a thread; each entry opens on the original site.</p></div>
+<div class="top rv"><div><p class="k">The body of work</p><h2>Projects, by the problem they solve</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Twenty-five projects, courses and industry assignments grouped into four threads. Choose a thread to see its entries.</p></div>
 <div class="themes rv" id="themes" role="tablist" aria-label="Project themes"></div>
 <div class="pane" id="pane" role="tabpanel"></div>
 </div></section>
@@ -472,7 +472,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 <section id="toolkit" style="border-top:1px solid var(--line)"><div class="wrap tk">
 <div class="rv"><p class="k">Tools of the trade</p><h2>Software</h2><div class="sk" id="sk"></div></div>
 <div><div class="rv"><p class="k">Spoken</p><div class="lang"><b>English</b><b>Hindi</b><b>Telugu</b><b>Urdu</b><b>Español</b></div></div>
-<div class="rv" style="margin-top:64px"><p class="k">Writing</p><h2 style="font-size:36px">From the blog</h2><ul class="bl" id="bl"></ul></div></div>
+</div>
 </div></section>
 
 <style>
@@ -518,7 +518,7 @@ textarea{min-height:130px;resize:vertical}
 {
 let subFor='',curCh=0,curT=0,subAct=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const O='OldWebPage/';
+
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 
@@ -566,56 +566,56 @@ data:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1
 const TC=['var(--ac)','var(--hot)','var(--amb)','var(--cool)'];
 const T=[
 ['cell','Cells & packs','From the chemistry of one cell to the cooling and control of a whole pack. The heart of the doctoral research.',[
-['Battery modeling','Modelling & degradation analysis · MSMD, PyBaMM, ROM','Research','p11_batterymod.html'],
-['Battery thermal systems','Pack design & simulation of liquid, immersion and PCM cooling','Research','p12_btms.html'],
+['Battery modeling','Modelling & degradation analysis · MSMD, PyBaMM, ROM','Research',''],
+['Battery thermal systems','Pack design & simulation of liquid, immersion and PCM cooling','Research',''],
 ['ANRF CRG: robust BTMS for EVs','Funded project, 2024–27 · experimental setup, proposal, procurement','Research','#grant'],
 ['Kalman-filter SOC estimation','Dynamic BESS systems · SmartHelio, 2025','Industry',''],
 ['SOH prediction & fault detection','Data-driven degradation models · SmartHelio, 2025','Industry',''],
-['BMS in MATLAB-Simulink','Coding a battery management system','Code','p31_bmsmatlab.html'],
-['Li-ion battery testing & analysis','Decibels Lab · micro-specialization','Course','p47_LiionDecibels.html'],
-['Battery management systems','University of Colorado · specialization','Course','p41_bmsboulder.html'],
-['Advances in battery technology','Arizona State University · specialization','Course','p42_battASU.html']]],
+['BMS in MATLAB-Simulink','Coding a battery management system','Code',''],
+['Li-ion battery testing & analysis','Decibels Lab · micro-specialization','Course',''],
+['Battery management systems','University of Colorado · specialization','Course',''],
+['Advances in battery technology','Arizona State University · specialization','Course','']]],
 ['heat','Heat & flow','The thermal sciences underneath it all: fluids, heat transfer and the solvers that predict them.',[
-['Lattice Boltzmann method','Source code in MATLAB for mesoscopic analysis · NIT Raipur','Research','p13_lbm.html'],
-['CFD of finned heat sinks','Modelling & simulation','Research','p14_cfdheatsink.html'],
-['CFD of vertical-axis wind turbines','New designs in SolidWorks · NITN internship','Research','p15_cfdvawt.html'],
-['Machine learning for CFD','Course certificate','Course','p48_MLFTL.html']]],
+['Lattice Boltzmann method','Source code in MATLAB for mesoscopic analysis · NIT Raipur','Research',''],
+['CFD of finned heat sinks','Modelling & simulation','Research',''],
+['CFD of vertical-axis wind turbines','New designs in SolidWorks · NITN internship','Research',''],
+['Machine learning for CFD','Course certificate','Course','']]],
 ['mach','Vehicles & machines','Hands-on engineering on trucks and engines, where the questions about heat first appeared.',[
-['FEAD system for a hybrid truck','Design & development · VECV','Industry','p21_fead.html'],
-['Air compressors','Duty-cycle tests & product maintenance · VECV','Industry','p22_aircompressors.html'],
-['Noise cancellation','Engine encapsulation & NVH support · VECV','Industry','p23_engineencap.html'],
-['Quality analysis of gears','SWOT & root-cause analysis · Mahindra & Mahindra','Industry','p24_gearfailure.html']]],
+['FEAD system for a hybrid truck','Design & development · VECV','Industry',''],
+['Air compressors','Duty-cycle tests & product maintenance · VECV','Industry',''],
+['Noise cancellation','Engine encapsulation & NVH support · VECV','Industry',''],
+['Quality analysis of gears','SWOT & root-cause analysis · Mahindra & Mahindra','Industry','']]],
 ['data','Data & computation','Numerical methods, optimisation, learning and production reporting, with one detour into philosophy.',[
-['Scientific computing with Python','NumPy and SciPy','Code','p33_scipy.html'],
-['Metaheuristics in Python & MATLAB','Optimisation on datasets','Code','p34_metahuristics.html'],
-['Mathematics for machine learning','Imperial College London · specialization','Course','p43_MLmath.html'],
-['Machine learning','IBM · professional certificate','Course','p46_MLIBM.html'],
-['Data science','IBM · professional certificate','Course','p45_DSIBM.html'],
+['Scientific computing with Python','NumPy and SciPy','Code',''],
+['Metaheuristics in Python & MATLAB','Optimisation on datasets','Code',''],
+['Mathematics for machine learning','Imperial College London · specialization','Course',''],
+['Machine learning','IBM · professional certificate','Course',''],
+['Data science','IBM · professional certificate','Course',''],
 ['Automated PV–BESS KPI reports','Performance & health reports from SQL/Azure · SmartHelio, 2025','Industry',''],
-['Web development','Building on GitHub Pages','Code','p32_webdevop.html'],
-['Questioning reality','Dartmouth College · philosophy specialization','Course','p44_questioncos.html']]]];
+['Web development','Building on GitHub Pages','Code',''],
+['Questioning reality','Dartmouth College · philosophy specialization','Course','']]]];
 $('#themes').innerHTML=T.map((t,i)=>`<button role="tab" id="tb${i}" aria-selected="${!i}" tabindex="${i?-1:0}" data-i="${i}"><b>${t[1]}</b><small>${t[3].length} entries</small></button>`).join('');
 const pane=$('#pane');
 const showT=i=>{const t=T[i];curT=i;if(subAct&&subFor==='projects')subAct(i);$('#projects').style.setProperty('--tc',TC[i]);$$('#themes button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pane.setAttribute('aria-labelledby','tb'+i);
-pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} research or industry projects · ${t[3].filter(p=>p[2]==='Code').length} code · ${t[3].filter(p=>p[2]==='Course').length} courses</small></div><ul class="pl">${t[3].map((p,k)=>(p[3]?`<li style="--i:${k}"><a href="${p[3][0]==='#'?p[3]:O+p[3]}"${p[3][0]==='#'?'':' target="_blank" rel="noopener"'}>`:`<li style="--i:${k}"><a class="nl">`)+`<b>${p[0]}</b><small>${p[1]}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`).join('')}</ul>`;
+pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} research or industry projects · ${t[3].filter(p=>p[2]==='Code').length} code · ${t[3].filter(p=>p[2]==='Course').length} courses</small></div><ul class="pl">${t[3].map((p,k)=>(p[3]&&p[3][0]==='#'?`<li style="--i:${k}"><a href="${p[3]}">`:`<li style="--i:${k}"><a class="nl">`)+`<b>${p[0]}</b><small>${p[1]}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`).join('')}</ul>`;
 requestAnimationFrame(()=>requestAnimationFrame(()=>pane.querySelector('.intro').classList.add('in')));try{localStorage.setItem('mh-t',i)}catch(e){}};
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(+b.dataset.i)});
 $('#themes').addEventListener('keydown',e=>{const c=+document.activeElement.dataset.i;if(isNaN(c))return;let n=c;if(e.key==='ArrowRight')n=(c+1)%T.length;else if(e.key==='ArrowLeft')n=(c+T.length-1)%T.length;else return;showT(n);$('#tb'+n).focus()});
 let t0=0;try{t0=+localStorage.getItem('mh-t')||0}catch(e){}showT(t0<T.length?t0:0);
 
 /* journey */
-const L=(t,u)=>`<a href="${O+u}" target="_blank" rel="noopener">${t} →</a>`;
+const L=()=>'';
 const chs=[
 ['2006–13','Beginnings','Grounded in Hyderabad','It starts at school in Telangana, where strong results in science and mathematics set the direction: engineering, and a curiosity about how machines turn energy into motion.',
 [['2006 – 2011','Secondary education','Board of Secondary Education, CHS-WNP · 94.5%'],['2011 – 2013','Intermediate','Board of Intermediate Education, NJC Hyderabad · 97.4%']]],
 ['2013–17','Foundations','A mechanical engineer at VNIT Nagpur','Four years of mechanical engineering, tested early on the shop floor and in the lab: root-cause analysis of gears at Mahindra, then wind-turbine aerodynamics as a research intern. Outside class he taught children in Nagpur and helped install biogas plants in the Konkan, an early brush with energy that serves people directly.',
-[['2013 – 2017','B.E., Mechanical Sciences & Engineering','VNIT Nagpur · 7.91 CGPA'],['Apr – Jul 2015','Quality Intern, Mahindra & Mahindra','Quality and fishbone root-cause analysis of spur gears in Alfa Laval Mahindra vehicles.',L('Gear analysis','p24_gearfailure.html')],['Mar – Aug 2016','Research Intern, NITN','Analysis of vertical-axis wind turbines with new designs in SolidWorks.',L('VAWT CFD','p15_cfdvawt.html')],['2015 – 2016','Social Volunteer, Udaan NGO','Part-time teacher for underprivileged children in urban Nagpur.'],['Nov – Dec 2015','Social Intern, BGSVP','Domestic biogas plant installation in Zarap district, Konkan.'],['2015 – 2017','Tech fests & machine learning','Mechatryst and Robotrekker at VNIT and NITW; certified machine-learning workshop at MNIT Jaipur.']]],
+[['2013 – 2017','B.E., Mechanical Sciences & Engineering','VNIT Nagpur · 7.91 CGPA'],['Apr – Jul 2015','Quality Intern, Mahindra & Mahindra','Quality and fishbone root-cause analysis of spur gears in Alfa Laval Mahindra vehicles.',L('Gear analysis','')],['Mar – Aug 2016','Research Intern, NITN','Analysis of vertical-axis wind turbines with new designs in SolidWorks.',L('VAWT CFD','')],['2015 – 2016','Social Volunteer, Udaan NGO','Part-time teacher for underprivileged children in urban Nagpur.'],['Nov – Dec 2015','Social Intern, BGSVP','Domestic biogas plant installation in Zarap district, Konkan.'],['2015 – 2017','Tech fests & machine learning','Mechatryst and Robotrekker at VNIT and NITW; certified machine-learning workshop at MNIT Jaipur.']]],
 ['2017–18','Industry','Engines and trucks at VE Commercial Vehicles','As a graduate engineer in the engine design and integration team, he worked on the front-end accessory drive and cooling of a mild-hybrid truck, ran drive-cycle tests on braking air compressors and fan controllers, and joined the EV-FEAD team. Electrification was arriving, and with it the question of heat.',
-[['May 2017 – Jul 2018','Graduate Engineer, VECV','Engine design and integration; FEAD and cooling for a mild-hybrid truck; EV-FEAD team.',L('FEAD system','p21_fead.html')+L('Air compressors','p22_aircompressors.html')],['Aug 2017 – Apr 2018','Technical Support, VECV','SMAAT tech, vehicle NVH analysis and engine encapsulation.',L('Noise cancellation','p23_engineencap.html')],['Feb 2017','Regional Winner','Nationwide whitepaper competition on connected vehicles, VECV Ltd.','','m'],['Apr 2017','Runner-up','Nationwide case-study competition on the future of mobility, VECV Ltd.','','m']]],
+[['May 2017 – Jul 2018','Graduate Engineer, VECV','Engine design and integration; FEAD and cooling for a mild-hybrid truck; EV-FEAD team.',L('FEAD system','')+L('Air compressors','')],['Aug 2017 – Apr 2018','Technical Support, VECV','SMAAT tech, vehicle NVH analysis and engine encapsulation.',L('Noise cancellation','')],['Feb 2017','Regional Winner','Nationwide whitepaper competition on connected vehicles, VECV Ltd.','','m'],['Apr 2017','Runner-up','Nationwide case-study competition on the future of mobility, VECV Ltd.','','m']]],
 ['2019–21','Thermal sciences','Heat and fluids at NIT Raipur','Back in academia to master the physics behind the problem. He wrote Lattice Boltzmann code for mesoscopic analysis, taught heat transfer and CFD as a teaching assistant, pursued a micro-specialization in Li-ion battery testing, and graduated with the gold medal.',
-[['2019 – 2021','M.Tech, Thermal Sciences & Engineering','NIT Raipur · 8.91 CGPA'],['Aug 2019 – Jun 2021','Teaching Assistant','Sustainability, Heat and Mass Transfer, Computational Fluid Dynamics.',L('Lattice Boltzmann code','p13_lbm.html')],['2017 – 2021','Micro-specialization, Decibels Lab','Li-ion battery testing and analysis.',L('Certificate','p47_LiionDecibels.html')],['Jun 2021','Gold Medal in Masters','For academic performance in the M.Tech programme.','','m']]],
+[['2019 – 2021','M.Tech, Thermal Sciences & Engineering','NIT Raipur · 8.91 CGPA'],['Aug 2019 – Jun 2021','Teaching Assistant','Sustainability, Heat and Mass Transfer, Computational Fluid Dynamics.',L('Lattice Boltzmann code','')],['2017 – 2021','Micro-specialization, Decibels Lab','Li-ion battery testing and analysis.',L('Certificate','')],['Jun 2021','Gold Medal in Masters','For academic performance in the M.Tech programme.','','m']]],
 ['2021–25','The battery','Cooling the cell at IIT Patna','Everything converges on one question: how to keep lithium-ion cells in their safe window. At the Sustainable Energy Research Lab he modelled cells from electrochemistry to pack level and designed liquid, immersion and phase-change cooling. The work produced three journal articles, five conference papers and a best-paper award, and the thesis was submitted in April 2025.',
-[['2021 – 2025','Doctorate','Sustainable Energy Research Laboratory, IIT Patna · 9.57 CGPA'],['Aug 2021 – 2025','Research Assistant','Engineering Mechanics, Workshop, Fluid Mechanics, Refrigeration & Air Conditioning.',L('Battery modeling','p11_batterymod.html')+L('Thermal systems','p12_btms.html')],['2023 – 2024','Three journal articles','International Communications in Heat and Mass Transfer, Energy Conversion and Management, Journal of Energy Storage.','<a href="#papers">Back to the publications →</a>'],['Dec 2023','Organiser, IHMTC 2023','Organising team, overseeing accommodation for participants.'],['Dec 2023','Prof. S.C. Mishra Award','Best paper at IHMTC 2023, IIT Patna.','','m'],['May 2024','ANRF CRG project, ₹63.36 lakh','Battery thermal management for EVs Co-wrote the proposal, built the experimental setup and ran procurement.','<a href="#grant">See the project →</a>','m'],['Apr 2025','Thesis submitted','Doctoral thesis on battery thermal management submitted at IIT Patna.']]],
+[['2021 – 2025','Doctorate','Sustainable Energy Research Laboratory, IIT Patna · 9.57 CGPA'],['Aug 2021 – 2025','Research Assistant','Engineering Mechanics, Workshop, Fluid Mechanics, Refrigeration & Air Conditioning.',L('Battery modeling','')+L('Thermal systems','')],['2023 – 2024','Three journal articles','International Communications in Heat and Mass Transfer, Energy Conversion and Management, Journal of Energy Storage.','<a href="#papers">Back to the publications →</a>'],['Dec 2023','Organiser, IHMTC 2023','Organising team, overseeing accommodation for participants.'],['Dec 2023','Prof. S.C. Mishra Award','Best paper at IHMTC 2023, IIT Patna.','','m'],['May 2024','ANRF CRG project, ₹63.36 lakh','Battery thermal management for EVs Co-wrote the proposal, built the experimental setup and ran procurement.','<a href="#grant">See the project →</a>','m'],['Apr 2025','Thesis submitted','Doctoral thesis on battery thermal management submitted at IIT Patna.']]],
 ['2025','Industry, again','Battery intelligence at SmartHelio','With the thesis submitted, he took the models out of the lab. At SmartHelio, a Y Combinator (2022) company in Delhi, he built the estimation and health algorithms behind solar-plus-storage systems, turning cell physics into numbers operators can act on. In December 2025 he returned to IIT Patna to defend his doctorate.',
 [['Jun – Nov 2025','Battery Modeling Engineer, SmartHelio','Full time · Delhi, India · Y Combinator 2022.'],['2025','Algorithm development','Kalman filter–based algorithms for accurate state-of-charge estimation in dynamic BESS systems.'],['2025','Degradation modelling','Data-driven models for state-of-health prediction and early detection of imbalance and faults.'],['2025','Automated KPI reporting','Scripts that generate automated PV–BESS performance and health reports from SQL and Azure databases.'],['Dec 2025','Ph.D. defended','Doctoral defence at IIT Patna.','','m']]]];
 $('#yr').innerHTML=chs.map((c,i)=>`<span class="${i?'':'on'}">${c[0]}</span>`).join('');
@@ -641,7 +641,6 @@ vq.addEventListener('scroll',()=>{vi=Math.round(vq.scrollLeft/vq.clientWidth);sh
 
 /* toolkit and blog */
 $('#sk').innerHTML=[['CAD: ProE',70],['ANSYS',70],['Python',60],['MATLAB',60],['TecPlot, LaTeX',60],['MS tools',60],['COMSOL',30],['OpenFOAM',20]].map((s,i)=>`<div><b style="font-weight:500">${s[0]}</b><span>${s[1]}%</span><i style="--w:${s[1]}%;--d:${i*.08}s"></i></div>`).join('');
-$('#bl').innerHTML=[['MS','Dec 07, 2022','ICE vs EV','b1_ICEvsEV.html'],['Personal','Aug 15, 2022','Matter of Time','b4_matteroftime.html'],['CS','Jun 23, 2022','Naan Yen: AR Rahman','b2_naanyen.html'],['Tech','Apr 23, 2022','New Technology Ahead','b3_newtech.html']].map(b=>`<li><a href="${O+b[3]}" target="_blank" rel="noopener"><span>${b[1]} · ${b[0]}</span><h3>${b[2]}</h3><i>→</i></a></li>`).join('');
 
 /* contact */
 $('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),em=$('#fe').value.trim(),m=$('#fm').value.trim();
