@@ -230,7 +230,7 @@ html{overflow-x:clip}
 .b6.in .seg{transform:none}
 .gap{position:absolute;top:12px;height:16px;border-radius:99px;border:1px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(184,105,58,.16) 5px 7px)}
 .gap em{position:absolute;white-space:nowrap;font:italic 400 15px var(--serif);color:var(--cu2)}
-.gap.lo em{top:24px;left:50%;transform:translateX(-50%)}
+.gap.lo em{top:69px;left:50%;transform:translateX(-50%)}
 .gap.hi em{bottom:66px;right:0}
 .b6.in .gap{animation:fadeIn 1.2s ease 1.6s backwards}
 .seg b{position:absolute;left:0;bottom:24px;font:500 13px Inter;white-space:nowrap;color:var(--ink)}
@@ -271,7 +271,7 @@ html{overflow-x:clip}
 </div></div></section>
 <section id="question"><div class="wrap">
 <p class="k rv">The Question</p>
-<p class="man" id="man">A lithium-ion cell is happiest in a narrow band of temperature. Too hot and it ages, too uneven and the pack fails early. My work asks how to *hold* that band, by modeling how heat is born inside each cell and designing the cooling that carries it away, so that clean energy can make our cities *breathable.*</p>
+<p class="man" id="man">Great walls are built one brick at a time, and the move to clean energy is no different. My brick is the lithium-ion cell, happiest in a narrow band of temperature: too hot and it ages, too uneven and the pack fails early. I work to *hold* that band, modeling how heat is born inside each cell, designing the cooling that carries it away, and building algorithms that *predict* its charge, health and faults before they surface, so that clean energy can make our cities *breathable.*</p>
 <div class="four" id="four"></div>
 </div></section>
 
@@ -742,7 +742,7 @@ const L=()=>'';
 const chs=[
 ['2006–13','Beginnings','Grounded in Hyderabad','School and intermediate in Hyderabad, where mathematics and physics first became a habit of asking how machines move and store energy.',
 [['2006 – 2011','Secondary Education','CHS-WNP, Hyderabad.'],['2011 – 2013','Intermediate','NJC, Hyderabad.']]],
-['2013–17','Foundations','Mechanical Engineering and First CFD at VNIT Nagpur','Thermodynamics, fluid mechanics and heat transfer, put to work early. Spur-gear failures were traced with fishbone root-cause analysis at Mahindra & Mahindra; as a research intern at VNIT Nagpur, new vertical-axis wind-turbine rotors were modelled in SolidWorks and evaluated with CFD.',
+['2013–17','Foundations','Mechanical Engineering at VNIT Nagpur','Thermodynamics, fluid mechanics and heat transfer, put to work early. Spur-gear failures were traced with fishbone root-cause analysis at Mahindra & Mahindra; as a research intern at VNIT Nagpur, new vertical-axis wind-turbine rotors were modelled in SolidWorks and evaluated with CFD.',
 [['2013 – 2017','B.Tech, VNIT Nagpur','Mechanical Engineering.'],['Apr – Jul 2015','Gear Failure Analysis · Mahindra & Mahindra','Fishbone root-cause and SWOT analysis of spur gears in Alfa Laval Mahindra vehicles.'],['Mar – Aug 2016','VAWT Aerodynamics · VNIT Nagpur','New rotor geometries in SolidWorks; CFD evaluation of vertical-axis wind turbines.'],['2015 – 2017','Machine Learning','Workshop and certification, MNIT Jaipur.']]],
 ['2017–18','Industry','Engine Thermal Integration at VE Commercial Vehicles','Vehicle-level thermal and mechanical integration: front-end accessory drive (FEAD) layout and cooling installation for a mild-hybrid truck, drive-cycle testing of braking air compressors and fan controllers, NVH analysis and engine encapsulation, and FEAD redesign for electric drivetrains, where heat in electrified powertrains became the question.',
 [['May 2017 – Jul 2018','FEAD & Cooling Installation','Mild-hybrid truck; accessory-drive layout and cooling-system installation; EV-FEAD team.'],['2017 – 2018','Drive-Cycle Testing','Braking air compressors and fan controllers under duty cycles.'],['Aug 2017 – Apr 2018','NVH & Encapsulation','Vehicle NVH analysis, engine encapsulation and SMAAT tech support.'],['Feb 2017','Regional Winner','Nationwide connected-vehicles whitepaper competition, VECV Ltd.','','m']]],
@@ -801,9 +801,9 @@ $$('.rv').forEach(el=>io.observe(el));
 /* snapshot timeline */
 {const Y0=2013,Y1=2027,X=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%',W=(a,b)=>((b-a)/(Y1-Y0)*100).toFixed(2)+'%';
 const now=new Date(),yn=now.getFullYear()+now.getMonth()/12;
-const seg=[[2013.45,2017.45,'B.Tech · Mechanical','VNIT Nagpur','var(--cool)'],[2017.35,2018.55,'Industry','VECV','var(--amb)'],[2019.45,2021.45,'M.Tech · Thermal Sciences','NIT Raipur','var(--ac)'],[2021.45,2025.3,'Ph.D.','IIT Patna','var(--hot)'],[2025.42,2025.9,'Industry','SmartHelio','var(--amb)']];
-const mk=[[2021.45,'Gold Medal',0],[2023.25,'JES Paper',0],[2023.95,'Best Paper',1],[2024.25,'ECM Paper',0],[2024.6,'ICHMT Paper',2],[2025.28,'Thesis Submitted',1],[2025.95,'Ph.D. Defended',0]];
-const gaps=[[2018.55,2019.45,'A Pause to Recharge','lo'],[2025.9,yn,'Charging the Next Chapter →','hi']];
+const seg=[[2013.45,2017.45,'B.Tech · Mechanical','VNIT Nagpur','var(--cool)'],[2017.35,2018.55,'Industry','VECV','var(--amb)'],[2019.45,2021.45,'M.Tech · Thermal','NIT Raipur','var(--ac)'],[2021.45,2025.3,'Ph.D.','IIT Patna','var(--hot)'],[2025.42,2025.9,'Industry','SmartHelio','var(--amb)']];
+const mk=[[2015.4,'M&M Gears',0],[2016.4,'VAWT CFD',1],[2017.1,'Whitepaper Win',2],[2017.6,'Hybrid Truck Designer',0],[2018.2,'NVH & Encapsulation',1],[2021.45,'Gold Medal',0],[2023.25,'JES Paper',0],[2023.95,'Best Paper',1],[2024.25,'ECM Paper',0],[2024.6,'ICHMT Paper',2],[2025.28,'Thesis Submitted',1],[2025.95,'Ph.D. Defended',0]];
+const gaps=[[2018.55,2019.45,'A Pause to Reflect','lo'],[2025.9,yn,'Charging the Next Chapter →','hi']];
 $('#trk').innerHTML=gaps.map(g=>`<div class="gap ${g[3]}" style="left:${X(g[0])};width:${W(g[0],g[1])}"><em>${g[2]}</em></div>`).join('')+seg.map((g,i)=>`<div class="seg${g[5]?' live':''}" style="left:${X(g[0])};width:${W(g[0],g[1])};--c:${g[4]};--d:${.2+i*.35}s"><b>${g[2]}<small>${g[3]}</small></b></div>`).join('')+mk.map((m,i)=>`<i class="mk r${m[2]}" style="left:${X(m[0])};--d:${1.4+i*.15}s"><span>${m[1]}</span></i>`).join('');
 let yh='';for(let y=Y0;y<Y1;y+=1)yh+=`<span style="left:${X(y)}">${y}</span>`;$('#yrs').innerHTML=yh}
 
