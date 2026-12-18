@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className+=' js'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mazhar Hussain · Battery modeling engineer</title>
 <meta name="description" content="Mazhar Hussain, Ph.D. (IIT Patna): battery modeling engineer working on lithium-ion thermal management and state estimation. Publications, projects and career.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#111215);--bg2:light-dark(#eceae4,#17181c);--ink:light-dark(#17191e,#ebe8e1);--mute:light-dark(#62656d,#9a9ca3);--faint:light-dark(#c4c1b8,#3a3c42);--line:light-dark(#d6d3ca,#2a2c31);--ac:light-dark(#2a44a3,#a3b5ff);--hot:light-dark(#a9542b,#e0935f);--cool:light-dark(#2f6b75,#8cc0c8);--amb:light-dark(#94701f,#d7b46d);--cu1:light-dark(#7a3519,#c27440);--cu2:light-dark(#b8693a,#e3a271);--cu3:light-dark(#d79d62,#f3d1a2);--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f4f3ef;--bg2:#eceae4;--ink:#17191e;--mute:#62656d;--faint:#c4c1b8;--line:#d6d3ca;--ac:#2a44a3;--hot:#a9542b;--cool:#2f6b75;--amb:#94701f;--cu1:#7a3519;--cu2:#b8693a;--cu3:#d79d62;--pn1:#1c2633;--pn2:#121820;--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:124px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -20,17 +23,17 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 section{padding:clamp(80px,11vw,140px) 0}
 .k{font-size:14px;color:var(--mute);margin:0 0 16px}
 .lead{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.45;color:var(--mute);max-width:42ch;margin:18px 0 0;font-weight:300}
-.rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.65,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
-.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.45,.1,.2,1) var(--d,0s)}.in .draw,.on .draw{stroke-dashoffset:0}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.65,.2,1);transition-delay:var(--d,0s)}.js .rv.in{opacity:1;transform:none}
+.js .draw{opacity:0;transition:opacity .9s ease var(--d,0s)}.js .in .draw,.js .on .draw{opacity:1}
 :focus-visible{outline:1px solid var(--ac);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{opacity:1}}
 </style>
 <style>
 @property --pc{syntax:'<color>';inherits:true;initial-value:#0e8ea5}
 @property --tc{syntax:'<color>';inherits:true;initial-value:#2a44a3}
 
 .k::before{content:"";display:inline-block;width:18px;height:1px;background:var(--grad);vertical-align:middle;margin-right:10px}
-.aur{position:absolute;inset:-15%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.38;transform:translate(var(--mx,0),var(--my,0));transition:transform 1.2s cubic-bezier(.2,.65,.2,1)}
+.aur{position:absolute;inset:-15%;pointer-events:none;z-index:0;opacity:.38;transform:translate(var(--mx,0),var(--my,0));transition:transform 1.2s cubic-bezier(.2,.65,.2,1)}
 .aur i{position:absolute;width:44vmax;height:44vmax;border-radius:50%;animation:float 20s ease-in-out infinite alternate}
 .aur i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--cool) 50%,transparent),transparent 65%);left:48%;top:-8%}
 .aur i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--hot) 42%,transparent),transparent 65%);left:62%;top:38%;animation-duration:24s;animation-delay:-7s}
@@ -41,6 +44,10 @@ section{padding:clamp(80px,11vw,140px) 0}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--hot) 14%,transparent);border-color:var(--hot)}
 @media (pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.aur i,.mq div{animation:none!important}}
+.aur{will-change:transform}.aur i{will-change:transform}
+.off,.off *{animation-play-state:paused!important}
+.lite .aur i,.lite .grant::before,.lite .grant::after{animation:none!important}.lite #cur{display:none}.lite #nav.s,.lite #sub,.lite #totop{backdrop-filter:none;-webkit-backdrop-filter:none}
+#nav.s{background:var(--bg)}@supports (background:color-mix(in srgb,red 50%,blue)){#nav.s{background:color-mix(in srgb,var(--bg) 90%,transparent)}}
 .pp .au{margin:10px 0 0;font-size:14px;color:var(--mute)}.pp .au .anrf{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;color:var(--pc);border:1px solid var(--pc)}
 </style>
 </head>
@@ -77,23 +84,23 @@ section{padding:clamp(80px,11vw,140px) 0}
 #totop svg{position:absolute;inset:0;transform:rotate(-90deg)}
 #totop circle{fill:none;stroke-width:2}
 </style>
-<a id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" stroke="var(--line)"/><circle id="ring" cx="26" cy="26" r="24" stroke="url(#gr)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>↑</a>
+<a id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" stroke="var(--line)"/><circle id="ring" cx="26" cy="26" r="24" stroke="url(#gr)" stroke-dasharray="151 151" stroke-dashoffset="151"/></svg>↑</a>
 
 <style>
 #top{position:relative;overflow:hidden;min-height:100svh;display:grid;align-items:center;padding:110px 0 60px}
 #top .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
 #top h1{font-size:clamp(58px,9.4vw,126px);line-height:.95;letter-spacing:-.03em;font-weight:300}
 #top h1 span{display:block;overflow:hidden}
-#top h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.3s cubic-bezier(.2,.65,.2,1) forwards}
-#top h1 span:last-child i{font-style:italic;padding-right:.12em;background:linear-gradient(100deg,var(--cu1),var(--cu2),var(--cu3),var(--cu2),var(--cu1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.3s cubic-bezier(.2,.65,.2,1) .15s forwards,sheen 7s linear 1.6s infinite}
-@keyframes up{to{transform:none}}
-.fi{opacity:0;animation:fade 1.2s ease forwards;animation-delay:var(--d)}
+#top h1 span i{display:block;font-style:normal;animation:up 1.3s cubic-bezier(.2,.65,.2,1) backwards}
+#top h1 span:last-child i{font-style:italic;padding-right:.12em;background:linear-gradient(100deg,var(--cu1),var(--cu2),var(--cu3),var(--cu2),var(--cu1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);animation:up 1.3s cubic-bezier(.2,.65,.2,1) .15s backwards,sheen 7s linear 1.6s infinite}
+@keyframes up{from{transform:translateY(105%)}}
+.fi{animation:fadeIn 1.2s ease var(--d) backwards}
 @keyframes fade{to{opacity:1}}
 #top .lead{max-width:32ch;color:var(--ink)}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .meta b{display:block;color:var(--ink);font:400 34px/1.1 var(--serif)}.meta b i{font-style:normal}.meta b small{font:500 14px Inter;color:var(--cu2);margin-left:4px}.meta span{line-height:1.4}
 #cell{width:100%;height:auto;max-height:78svh;color:var(--ink);overflow:visible}
-#cell .sp{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dr 1.6s cubic-bezier(.45,.1,.2,1) .2s forwards}
+#cell .sp{animation:fadeIn 1s ease .1s backwards}
 #cell text{stroke:none;fill:var(--mute);font:13px Inter}
 #cell .ly{font:500 13px Inter;fill:var(--cu2)}
 #cell .lt{font:400 18px var(--serif);fill:var(--ink)}
@@ -104,18 +111,19 @@ section{padding:clamp(80px,11vw,140px) 0}
 #cell .cap{font:500 13px Inter;fill:var(--ink)}
 #cell .ticks{stroke:var(--line)}#cell .ticks text{font-size:11px}
 #cell .ol{stroke:var(--line);stroke-width:1}
-#cell .cg .fl{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:fill .9s cubic-bezier(.2,.65,.2,1) var(--d) forwards}
-@keyframes fill{to{transform:none}}
-#cell .lb{opacity:0;animation:fade .9s ease var(--d) forwards}
+#cell .cg .fl{animation:charge .9s ease var(--d) backwards}
+@keyframes charge{from{opacity:0}to{opacity:1}}@keyframes fadeIn{from{opacity:0}}
+#cell .lb{animation:fadeIn .9s ease var(--d) backwards}
 #cell .lb path{stroke:var(--line)}
 #cell a{cursor:pointer;text-decoration:none}
 #cell .lb:hover .lt,#cell .cg:hover~.lb .lt{fill:var(--cu1)}
 #cell .cg:hover .ol,#cell .cg:focus .ol{stroke:var(--cu2);stroke-width:2}
-#cell .now .fl{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--cu2) 60%,transparent))}
+
 #cell .cg.now{animation:glow 3s ease-in-out 3.4s infinite}#cell .lb.now .lt{fill:var(--cu1)}#cell .lb.now .ly{font-size:14px}
 @keyframes glow{50%{opacity:.86}}
 #cell .wave{animation:wv 3.5s linear infinite}
 @keyframes wv{to{transform:translateX(-64px)}}
+@media(max-width:860px){#cell .ls{display:none}#cell .lt{font-size:23px}#cell .lt.big{font-size:27px}#cell .ly{font-size:13px}#cell .cap{font-size:16px}#cell .lb.now .ly{font-size:17px}}
 @keyframes dr{to{stroke-dashoffset:0}}
 .cue{display:inline-flex;gap:12px;align-items:center;margin-top:34px;font-size:14px;color:var(--mute);text-decoration:none}
 .cue i{width:1px;height:36px;background:var(--line);position:relative;overflow:hidden}
@@ -137,7 +145,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 <clipPath id="topc"><rect x="162" y="72" width="126" height="120" rx="8"/></clipPath></defs>
 <rect x="195" y="38" width="60" height="22" rx="4" stroke-width="1.2" class="sp" style="--l:170"/>
 <rect x="150" y="60" width="150" height="440" rx="20" stroke-width="1.4" class="sp" style="--l:1180"/>
-<a href="#ch1" class="cg" style="--d:0.5s"><rect x="162" y="422" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 18%,transparent)"/><rect x="162" y="422" width="126" height="66" rx="6" class="ol"/></a><a href="#ch2" class="cg" style="--d:0.95s"><rect x="162" y="348" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 30%,transparent)"/><rect x="162" y="348" width="126" height="66" rx="6" class="ol"/></a><a href="#ch3" class="cg" style="--d:1.4s"><rect x="162" y="274" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 42%,transparent)"/><rect x="162" y="274" width="126" height="66" rx="6" class="ol"/></a><a href="#ch4" class="cg" style="--d:1.85s"><rect x="162" y="200" width="126" height="66" rx="6" class="fl" style="fill:color-mix(in srgb,var(--cu2) 54%,transparent)"/><rect x="162" y="200" width="126" height="66" rx="6" class="ol"/></a>
+<a href="#ch1" class="cg" style="--d:0.5s"><rect x="162" y="422" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.18"/><rect x="162" y="422" width="126" height="66" rx="6" class="ol"/></a><a href="#ch2" class="cg" style="--d:0.95s"><rect x="162" y="348" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.30"/><rect x="162" y="348" width="126" height="66" rx="6" class="ol"/></a><a href="#ch3" class="cg" style="--d:1.4s"><rect x="162" y="274" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.42"/><rect x="162" y="274" width="126" height="66" rx="6" class="ol"/></a><a href="#ch4" class="cg" style="--d:1.85s"><rect x="162" y="200" width="126" height="66" rx="6" class="fl" style="fill:var(--cu2);fill-opacity:0.54"/><rect x="162" y="200" width="126" height="66" rx="6" class="ol"/></a>
 <a href="#ch5" class="cg now" style="--d:2.4s"><g clip-path="url(#topc)"><rect x="162" y="72" width="126" height="120" style="fill:url(#gr)" class="fl"/><path class="wave" d="M150 92 Q 182 82 214 92 T 278 92 T 342 92 V 200 H150Z" fill="rgba(255,255,255,.14)" stroke="none"/></g><rect x="162" y="72" width="126" height="120" rx="8" class="ol" style="stroke:var(--cu2)"/><text x="225" y="128" text-anchor="middle" class="nw">Now</text><text x="225" y="150" text-anchor="middle" class="nw2">2025 –</text></a>
 <g class="ticks"><path d="M132 500 h16"/><path d="M132 456 h10"/><path d="M132 412 h10"/><path d="M132 368 h10"/><path d="M132 324 h10"/><path d="M132 280 h16"/><path d="M132 236 h10"/><path d="M132 192 h10"/><path d="M132 148 h10"/><path d="M132 104 h10"/><path d="M132 60 h16"/><text x="122" y="504" text-anchor="end">0</text><text x="122" y="64" text-anchor="end">100</text></g>
 <a href="#ch1" class="lb" style="--d:0.8s"><path d="M300 455.0 H330"/><text x="338" y="451.0" class="ly">2013</text><text x="380" y="451.0" class="lt">B.E., VNIT Nagpur</text><text x="338" y="469.0" class="ls">Mechanical engineering</text></a><a href="#ch2" class="lb" style="--d:1.25s"><path d="M300 381.0 H330"/><text x="338" y="377.0" class="ly">2017</text><text x="380" y="377.0" class="lt">VE Commercial Vehicles</text><text x="338" y="395.0" class="ls">Engines, FEAD, cooling</text></a><a href="#ch3" class="lb" style="--d:1.7s"><path d="M300 307.0 H330"/><text x="338" y="303.0" class="ly">2019</text><text x="380" y="303.0" class="lt">M.Tech, NIT Raipur</text><text x="338" y="321.0" class="ls">Thermal sciences · gold medal</text></a><a href="#ch4" class="lb" style="--d:2.15s"><path d="M300 233.0 H330"/><text x="338" y="229.0" class="ly">2021</text><text x="380" y="229.0" class="lt">Ph.D., IIT Patna</text><text x="338" y="247.0" class="ls">Battery thermal management · ANRF project</text></a>
@@ -160,7 +168,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .man{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,50px);line-height:1.25;max-width:24em;margin:0}
 .man w{color:var(--faint);transition:color .35s}
 .man w.l{color:var(--ink)}
-.man w.a.l{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.08em}
+.man w.a.l{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);font-style:italic;padding-right:.08em}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(64px,9vw,110px)}
 .four div{border-top:1px solid var(--line);padding-top:18px;position:relative;transition:transform .5s cubic-bezier(.2,.65,.2,1),opacity 1s,translate 1s}.four div::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.65,.2,1) calc(var(--d) + .3s)}.four div.in::before{transform:none}.four div:hover h3{color:var(--hot)}.four h3{transition:color .4s}
 .four h3{font-size:24px}
@@ -179,7 +187,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .bento .b1{grid-column:span 7;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--cool) 16%,transparent),transparent 60%),radial-gradient(80% 120% at 0% 100%,color-mix(in srgb,var(--hot) 12%,transparent),transparent 60%),var(--bg2)}
 .bento .b2{grid-column:span 5}.bento .b6{grid-column:1/-1}
 .b1 .now{font:400 clamp(26px,2.8vw,36px)/1.15 var(--serif);color:var(--ink);margin:0}
-.b1 .now em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.b1 .now em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);padding-right:.08em}
 .b1 p{color:var(--mute);margin:14px 0 0;max-width:46ch}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
@@ -189,7 +197,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .rows li:first-child{border-top:0;padding-top:0}
 .rows b{font-weight:500}.rows small{color:var(--mute);font-size:13px;grid-column:1}
 .rows i{font:400 26px/1 var(--serif);font-style:normal;grid-column:2;grid-row:1/3;align-self:center}
-.b2 .rows li:first-child i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b2 .rows li:first-child i{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1)}
 .hon li i{font-size:14px;font-family:Inter;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
@@ -277,7 +285,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 <section id="papers">
 <div class="wrap ph"><div class="rv" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end"><div><p class="k">Four answers</p><h2>Publications</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Three peer-reviewed articles, each testing a different way to carry heat out of a pack (through a cold plate, through a bath, and into a material that melts), and an experimental study now under review.</p></div></div>
 <style>
-.grant{margin:clamp(40px,6vw,64px) 0 clamp(16px,3vw,32px);border-radius:24px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;color:#eef0f7;background:linear-gradient(135deg,light-dark(#1c2633,#161b22),light-dark(#121820,#0f1216));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.grant{margin:clamp(40px,6vw,64px) 0 clamp(16px,3vw,32px);border-radius:24px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;color:#eef0f7;background:linear-gradient(135deg,var(--pn1),var(--pn2));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
 .grant::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(140,192,200,.16),transparent 65%);animation:float 18s ease-in-out infinite alternate}
 .grant::after{content:"";position:absolute;width:460px;height:460px;left:-140px;bottom:-240px;border-radius:50%;background:radial-gradient(circle,rgba(227,162,113,.22),transparent 65%);animation:float 22s ease-in-out infinite alternate-reverse}
 .grant>*{position:relative;z-index:1}
@@ -291,7 +299,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .gfacts div:first-child{border-top:0;padding-top:0}
 .gfacts small{display:block;font-size:13px;opacity:.65}
 .gfacts b{font:400 22px/1.3 var(--serif)}
-.gfacts .amt{font-size:clamp(34px,4vw,48px);background:linear-gradient(100deg,#c27440,#e3a271,#f3d1a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gfacts .amt{font-size:clamp(34px,4vw,48px);background:linear-gradient(100deg,#c27440,#e3a271,#f3d1a2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1)}
 .role{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:4px}
 .role div{border-radius:16px;padding:18px;background:rgba(238,240,247,.06);border:1px solid rgba(238,240,247,.14);transition:background .4s,transform .4s}
 .role div:hover{background:rgba(238,240,247,.12);transform:translateY(-3px)}
@@ -332,47 +340,47 @@ section{padding:clamp(80px,11vw,140px) 0}
 .prow .rev{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--pc)}.prow .rev::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc);animation:pul 2s infinite;box-shadow:0 0 0 0 var(--pc)}
 .pfig svg{width:100%;height:auto;max-height:420px;color:var(--ink)}
 .pfig text{font:13px Inter;fill:var(--mute);stroke:none}
-.pfig .flow,.pfig .melt{stroke:var(--pc)}
+.pfig .flow,.pfig .melt,.pfig .pulse{stroke:var(--pc)}.pulse{animation:pls 3.2s ease-in-out infinite}@keyframes pls{50%{opacity:.25}}
 .prow .ptx,.prow .pfig{transition:transform 1.1s cubic-bezier(.2,.65,.2,1),opacity 1.1s}
-.prow:not(.in) .pfig{transform:translateX(40px);opacity:0}.prow.alt:not(.in) .pfig{transform:translateX(-40px)}
+.js .prow:not(.in) .pfig{transform:translateX(40px);opacity:0}.js .prow.alt:not(.in) .pfig{transform:translateX(-40px)}
 @media(max-width:860px){.prow{grid-template-columns:minmax(0,1fr)}.prow.alt .ptx{order:0}.pfig{order:-1}.pfig svg{max-height:280px}}
 </style>
 <div class="wrap" id="run"><div class="plist">
 <article class="prow rv" style="--pc:var(--cool)"><div class="ptx"><p class="y"><b>Indirect liquid cooling</b> · August 2024</p><h3>Numerical evaluation of nanofluid-based indirect liquid cooling of a Li-ion battery pack using equivalent circuit model under static and dynamic loading conditions</h3><p class="j">International Communications in Heat and Mass Transfer · Vol. 159, 108079</p><p class="au">Piyusha Jha, M. Hussain, M.K. Khan · <span class="anrf">ANRF CRG project</span></p><p class="d">Cold plates carrying a nanofluid run between pouch cells; an equivalent circuit model supplies the heat under steady and dynamic loads.</p><a class="go" href="https://www.sciencedirect.com/science/article/pii/S0735193324008418" target="_blank" rel="noopener">Read the paper on ScienceDirect →</a></div><div class="pfig"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Indirect liquid cooling: pouch cells sandwiched between cold plates carrying nanofluid">
-<path class="draw" pathLength="1" d="M40 330H440"/>
-<g class="cells"><rect class="draw" pathLength="1" x="70" y="80" width="50" height="230" rx="4"/><rect class="draw" pathLength="1" x="150" y="80" width="50" height="230" rx="4" style="--d:.15s"/><rect class="draw" pathLength="1" x="230" y="80" width="50" height="230" rx="4" style="--d:.3s"/><rect class="draw" pathLength="1" x="310" y="80" width="50" height="230" rx="4" style="--d:.45s"/><rect class="draw" pathLength="1" x="390" y="80" width="40" height="230" rx="4" style="--d:.6s" opacity=".4"/></g>
+<path class="draw" d="M40 330H440"/>
+<g class="cells"><rect class="draw" x="70" y="80" width="50" height="230" rx="4"/><rect class="draw" x="150" y="80" width="50" height="230" rx="4" style="--d:.15s"/><rect class="draw" x="230" y="80" width="50" height="230" rx="4" style="--d:.3s"/><rect class="draw" x="310" y="80" width="50" height="230" rx="4" style="--d:.45s"/><rect class="draw" x="390" y="80" width="40" height="230" rx="4" style="--d:.6s" opacity=".4"/></g>
 <path d="M85 80v-18M105 80v-18M165 80v-18M185 80v-18M245 80v-18M265 80v-18M325 80v-18M345 80v-18"/>
 <path class="flow" stroke="var(--ac)" stroke-width="1.6" d="M30 300H135V100H215V300H295V100H375V300H450"/>
 <text x="30" y="352">Nanofluid in</text><text x="450" y="352" text-anchor="end">out</text><text x="72" y="52">Pouch cell</text><text x="219" y="52">Cold-plate channel</text>
 </svg></div></article>
 <article class="prow rv alt" style="--pc:var(--ac)"><div class="ptx"><p class="y"><b>Immersion cooling</b> · April 2024</p><h3>Thermal management of high-energy lithium titanate oxide batteries using an effective channeled dielectric fluid immersion cooling system</h3><p class="j">Energy Conversion and Management · Vol. 313, 118644</p><p class="au">M. Hussain, M.K. Khan, M. Pathak · <span class="anrf">ANRF CRG project</span></p><p class="d">High-energy LTO cells sit directly in a dielectric fluid, with channels that guide the flow past every cell.</p><a class="go" href="https://www.sciencedirect.com/science/article/pii/S0196890424005855" target="_blank" rel="noopener">Read the paper on ScienceDirect →</a></div><div class="pfig"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Immersion cooling: lithium titanate cells submerged in channelled dielectric fluid">
-<path class="draw" pathLength="1" d="M50 60V330H430V60"/>
+<path class="draw" d="M50 60V330H430V60"/>
 <path class="flow" stroke="var(--ac)" stroke-width="1.3" d="M50 110 Q 100 98 145 110 T 240 110 T 335 110 T 430 110"/>
-<g><rect class="draw" pathLength="1" x="90" y="70" width="56" height="240" rx="28"/><rect class="draw" pathLength="1" x="176" y="70" width="56" height="240" rx="28" style="--d:.15s"/><rect class="draw" pathLength="1" x="262" y="70" width="56" height="240" rx="28" style="--d:.3s"/><rect class="draw" pathLength="1" x="348" y="70" width="56" height="240" rx="28" style="--d:.45s"/></g>
+<g><rect class="draw" x="90" y="70" width="56" height="240" rx="28"/><rect class="draw" x="176" y="70" width="56" height="240" rx="28" style="--d:.15s"/><rect class="draw" x="262" y="70" width="56" height="240" rx="28" style="--d:.3s"/><rect class="draw" x="348" y="70" width="56" height="240" rx="28" style="--d:.45s"/></g>
 <path stroke="var(--ac)" stroke-width=".8" opacity=".7" class="flow" d="M161 320V140M247 320V140M333 320V140"/>
 <path d="M60 330v14h360v-14" opacity=".5"/>
 <text x="50" y="40">Dielectric fluid</text><text x="430" y="40" text-anchor="end">LTO cell</text><text x="240" y="366" text-anchor="middle">Flow channels between cells</text>
 </svg></div></article>
 <article class="prow rv" style="--pc:var(--hot)"><div class="ptx"><p class="y"><b>Phase-change material</b> · April 2023</p><h3>Thermal analysis of phase change material encapsulated Li-ion battery pack using multi-scale multi-dimensional framework</h3><p class="j">Journal of Energy Storage · Vol. 65, 107290</p><p class="au">M. Hussain, M.K. Khan, M. Pathak · <span class="anrf">ANRF CRG project</span></p><p class="d">Prismatic cells are encased in a phase-change material that absorbs heat as it melts, analysed with the multi-scale multi-dimensional (MSMD) framework.</p><a class="go" href="https://www.sciencedirect.com/science/article/pii/S2352152X23006874" target="_blank" rel="noopener">Read the paper on ScienceDirect →</a></div><div class="pfig"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Phase change material: prismatic cells encased in a PCM block that melts around each cell">
 <defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor" stroke-width=".5" opacity=".35"/></pattern></defs>
-<rect class="draw" pathLength="1" x="40" y="60" width="400" height="260" rx="6" fill="url(#hat)"/>
-<rect class="melt" x="60" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:0.0s"/><rect class="draw" pathLength="1" x="70" y="100" width="58" height="190" rx="5" style="--d:0.0s;fill:var(--bg2)"/><path d="M84 100v-14h10v14M104 100v-14h10v14" stroke-width=".9"/><path d="M78 120h42" opacity=".35"/><rect class="melt" x="155" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:0.5s"/><rect class="draw" pathLength="1" x="165" y="100" width="58" height="190" rx="5" style="--d:0.15s;fill:var(--bg2)"/><path d="M179 100v-14h10v14M199 100v-14h10v14" stroke-width=".9"/><path d="M173 120h42" opacity=".35"/><rect class="melt" x="250" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:1.0s"/><rect class="draw" pathLength="1" x="260" y="100" width="58" height="190" rx="5" style="--d:0.3s;fill:var(--bg2)"/><path d="M274 100v-14h10v14M294 100v-14h10v14" stroke-width=".9"/><path d="M268 120h42" opacity=".35"/><rect class="melt" x="345" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:1.5s"/><rect class="draw" pathLength="1" x="355" y="100" width="58" height="190" rx="5" style="--d:0.44999999999999996s;fill:var(--bg2)"/><path d="M369 100v-14h10v14M389 100v-14h10v14" stroke-width=".9"/><path d="M363 120h42" opacity=".35"/>
+<rect class="draw" x="40" y="60" width="400" height="260" rx="6" fill="url(#hat)"/>
+<rect class="pulse" x="60" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:0.0s"/><rect class="draw" x="70" y="100" width="58" height="190" rx="5" style="--d:0.0s;fill:var(--bg2)"/><path d="M84 100v-14h10v14M104 100v-14h10v14" stroke-width=".9"/><path d="M78 120h42" opacity=".35"/><rect class="pulse" x="155" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:0.5s"/><rect class="draw" x="165" y="100" width="58" height="190" rx="5" style="--d:0.15s;fill:var(--bg2)"/><path d="M179 100v-14h10v14M199 100v-14h10v14" stroke-width=".9"/><path d="M173 120h42" opacity=".35"/><rect class="pulse" x="250" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:1.0s"/><rect class="draw" x="260" y="100" width="58" height="190" rx="5" style="--d:0.3s;fill:var(--bg2)"/><path d="M274 100v-14h10v14M294 100v-14h10v14" stroke-width=".9"/><path d="M268 120h42" opacity=".35"/><rect class="pulse" x="345" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:1.5s"/><rect class="draw" x="355" y="100" width="58" height="190" rx="5" style="--d:0.44999999999999996s;fill:var(--bg2)"/><path d="M369 100v-14h10v14M389 100v-14h10v14" stroke-width=".9"/><path d="M363 120h42" opacity=".35"/>
 <text x="40" y="44">PCM matrix</text><text x="440" y="44" text-anchor="end">Melt front</text><text x="240" y="350" text-anchor="middle">Prismatic Li-ion cells in phase-change material</text>
 </svg></div></article>
 <article class="prow rv alt" style="--pc:var(--amb)"><div class="ptx"><p class="y"><b>Experimental study</b> · Under review</p><h3>Experiments on the purpose-built BTMS test rig</h3><p class="j">Journal manuscript under review · title to follow on publication</p><p class="au">M. Hussain et al. · <span class="anrf">ANRF CRG project</span></p><p class="d">Measurements from the experimental setup built for the ANRF project: an instrumented battery module inside a thermal chamber, driven by a battery cycler, with a data logger recording cell temperatures.</p><span class="rev">Under peer review · details to follow</span></div><div class="pfig"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Experimental setup: battery cycler, thermal chamber with an instrumented module, data logger and computer">
-<rect class="draw" pathLength="1" x="20" y="70" width="120" height="200" rx="6"/>
+<rect class="draw" x="20" y="70" width="120" height="200" rx="6"/>
 <rect x="34" y="86" width="92" height="34" rx="3"/><path class="flow" stroke-width="1.4" d="M38 110 l10 -14 l10 10 l10 -8 l10 12 l10 -16 l10 10 l10 -4"/>
 <circle cx="44" cy="150" r="6"/><circle cx="44" cy="186" r="6"/><circle cx="44" cy="222" r="6"/><circle cx="68" cy="150" r="6"/><circle cx="68" cy="186" r="6"/><circle cx="68" cy="222" r="6"/><circle cx="92" cy="150" r="6"/><circle cx="92" cy="186" r="6"/><circle cx="92" cy="222" r="6"/><circle cx="116" cy="150" r="6"/><circle cx="116" cy="186" r="6"/><circle cx="116" cy="222" r="6"/>
 <text x="80" y="292" text-anchor="middle">Battery cycler</text>
-<rect class="draw" pathLength="1" x="180" y="50" width="200" height="240" rx="10" style="--d:.2s"/>
+<rect class="draw" x="180" y="50" width="200" height="240" rx="10" style="--d:.2s"/>
 <rect x="198" y="70" width="164" height="170" rx="6" opacity=".6"/>
-<g class="melt" style="transform-origin:280px 165px"><rect x="214" y="110" width="132" height="110" rx="6" stroke-dasharray="3 5" stroke-width="1.2"/></g>
-<rect class="draw" pathLength="1" x="228" y="126" width="20" height="80" rx="3" style="--d:0.4s"/><circle cx="238" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/><rect class="draw" pathLength="1" x="254" y="126" width="20" height="80" rx="3" style="--d:0.5s"/><circle cx="264" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/><rect class="draw" pathLength="1" x="280" y="126" width="20" height="80" rx="3" style="--d:0.6000000000000001s"/><circle cx="290" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/><rect class="draw" pathLength="1" x="306" y="126" width="20" height="80" rx="3" style="--d:0.7000000000000001s"/><circle cx="316" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/>
+<g class="pulse"><rect x="214" y="110" width="132" height="110" rx="6" stroke-dasharray="3 5" stroke-width="1.2"/></g>
+<rect class="draw" x="228" y="126" width="20" height="80" rx="3" style="--d:0.4s"/><circle cx="238" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/><rect class="draw" x="254" y="126" width="20" height="80" rx="3" style="--d:0.5s"/><circle cx="264" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/><rect class="draw" x="280" y="126" width="20" height="80" rx="3" style="--d:0.6000000000000001s"/><circle cx="290" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/><rect class="draw" x="306" y="126" width="20" height="80" rx="3" style="--d:0.7000000000000001s"/><circle cx="316" cy="150" r="2.5" style="fill:var(--pc);stroke:none"/>
 <circle cx="350" cy="260" r="8"/><path d="M200 260h100"/>
 <text x="280" y="312" text-anchor="middle">Thermal chamber · module with thermocouples</text>
 <path class="flow" stroke-width="1.1" d="M140 160 C 160 160 170 150 198 150"/>
 <path class="flow" stroke-width="1.1" d="M140 200 C 165 200 175 190 198 190"/>
-<rect class="draw" pathLength="1" x="400" y="150" width="64" height="60" rx="5" style="--d:.5s"/><path d="M410 168h44M410 180h30M410 192h38" opacity=".5"/>
+<rect class="draw" x="400" y="150" width="64" height="60" rx="5" style="--d:.5s"/><path d="M410 168h44M410 180h30M410 192h38" opacity=".5"/>
 <path class="flow" stroke-width="1.1" d="M362 180 H400"/>
 <text x="432" y="230" text-anchor="middle">Data logger</text>
 <rect x="404" y="70" width="56" height="40" rx="3"/><path d="M424 110v10h16v-10M418 120h28"/>
@@ -413,8 +421,8 @@ section{padding:clamp(80px,11vw,140px) 0}
 .pane .intro p{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.45;font-weight:300;margin:24px 0 0}
 .pane .intro small{display:block;color:var(--mute);margin-top:14px}
 .pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px)}
-.pl li{opacity:0;transform:translateY(14px);animation:pin .7s cubic-bezier(.2,.65,.2,1) forwards;animation-delay:calc(var(--i)*70ms)}
-@keyframes pin{to{opacity:1;transform:none}}
+.pl li{animation:pin .7s cubic-bezier(.2,.65,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
 .pl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;position:relative}
 .pl a{transition:padding .4s}.pl a:hover{padding-left:10px}.pl a.nl{cursor:default}.pl a:hover b{color:var(--tc)}.pl b{transition:color .3s}
 .pl a::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--tc);transform:scaleX(0);transform-origin:left;transition:transform .6s}
@@ -437,7 +445,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .st{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,88px)}
 .pin{position:sticky;top:150px;align-self:start;height:calc(100svh - 200px);display:flex;flex-direction:column}
 .yr{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.5vw,124px);line-height:.9;letter-spacing:-.04em;position:relative;height:1.9em}
-.yr span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em;position:absolute;inset:0 auto auto 0;transition:opacity .7s,transform .8s cubic-bezier(.2,.65,.2,1);opacity:0;transform:translateY(30px)}
+.yr span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);padding-right:.1em;position:absolute;inset:0 auto auto 0;transition:opacity .7s,transform .8s cubic-bezier(.2,.65,.2,1);opacity:0;transform:translateY(30px)}
 .yr span.on{opacity:1;transform:none}.yr span.past{transform:translateY(-30px)}
 .toc{list-style:none;margin:auto 0 0;padding:0;position:relative}
 .toc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
@@ -466,7 +474,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 </div></div></section>
 
 <style>
-#voices{background:linear-gradient(135deg,light-dark(#1c2633,#161b22),light-dark(#121820,#0f1216));color:#eef0f7;position:relative;overflow:hidden}#voices .wrap{position:relative;z-index:1}#voices .aur{opacity:.5}
+#voices{background:linear-gradient(135deg,var(--pn1),var(--pn2));color:#eef0f7;position:relative;overflow:hidden}#voices .wrap{position:relative;z-index:1}#voices .aur{opacity:.5}
 #voices .k{opacity:.6;color:inherit}
 .vq{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:28px}
 .vq article{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.35fr);gap:clamp(24px,5vw,72px);align-items:end}
@@ -516,7 +524,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 #contact{background:var(--bg2)}
 #contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 #contact h2{font-size:clamp(40px,6vw,74px);font-weight:300}
-#contact h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}#contact{position:relative;overflow:hidden}#contact .wrap{position:relative;z-index:1}
+#contact h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);padding-right:.1em}#contact{position:relative;overflow:hidden}#contact .wrap{position:relative;z-index:1}
 .cd{margin-top:36px}
 .cd div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .cd span{color:var(--mute);font-size:14px}
@@ -561,7 +569,7 @@ const NS='http://www.w3.org/2000/svg';
 
 /* hero spiral */
 const spiral=(r0,r1,turns,ph)=>{let d='';const n=turns*90;for(let i=0;i<=n;i++){const a=i/90*2*Math.PI+ph,r=r0+(r1-r0)*i/n;d+=(i?'L':'M')+(260+r*Math.cos(a)).toFixed(1)+' '+(260+r*Math.sin(a)).toFixed(1)}return d};
-{const soc=$('#soc'),t0=performance.now()+(still?-9e9:500),D=2600;const st=n=>{const k=Math.max(0,Math.min(1,(n-t0)/D));soc.textContent=Math.round(100*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+{const soc=$('#soc'),t0=performance.now()+(still?-9e9:450),D=2850;const st=n=>{const k=Math.max(0,Math.min(1,(n-t0)/D));soc.textContent=Math.round(100*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 
 /* manifesto: words light up with scroll */
 const man=$('#man');man.innerHTML=man.textContent.split(' ').map(w=>{const a=w.startsWith('*');w=w.replace(/\*/g,'');return `<w class="${a?'a':''}">${w}</w>`}).join(' ');
@@ -580,10 +588,10 @@ $('#conf').innerHTML=conf.map((c,i)=>`<li class="rv" style="--d:${i*.08}s"><span
 
 /* projects by theme */
 const icon={
-cell:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><rect class="draw" pathLength="1" x="20" y="12" width="44" height="64" rx="5"/><path d="M34 6h16v6"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M26 62c8 0 10-16 16-16s8-18 16-18"/></svg>',
-heat:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><path class="draw" pathLength="1" d="M8 72h68M16 72V30M28 72V22M40 72V16M52 72V22M64 72V30"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M6 12c8 4 16-4 24 0s16-4 24 0 16-4 24 0"/></svg>',
-mach:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><circle class="draw" pathLength="1" cx="28" cy="48" r="18"/><circle class="draw" pathLength="1" cx="62" cy="26" r="12" style="--d:.2s"/><circle cx="28" cy="48" r="4"/><circle cx="62" cy="26" r="3"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M14 36 52 16M42 60 72 36"/></svg>',
-data:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><path class="draw" pathLength="1" d="M10 74V10M10 74h64"/><path class="draw" pathLength="1" stroke="var(--ac)" style="--d:.4s" d="M14 64c10-2 14-30 24-30s12 16 20 14 10-26 16-30"/><circle cx="24" cy="58" r="2"/><circle cx="38" cy="36" r="2"/><circle cx="54" cy="46" r="2"/><circle cx="66" cy="22" r="2"/></svg>'};
+cell:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><rect class="draw" x="20" y="12" width="44" height="64" rx="5"/><path d="M34 6h16v6"/><path class="draw" stroke="var(--ac)" style="--d:.4s" d="M26 62c8 0 10-16 16-16s8-18 16-18"/></svg>',
+heat:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><path class="draw" d="M8 72h68M16 72V30M28 72V22M40 72V16M52 72V22M64 72V30"/><path class="draw" stroke="var(--ac)" style="--d:.4s" d="M6 12c8 4 16-4 24 0s16-4 24 0 16-4 24 0"/></svg>',
+mach:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><circle class="draw" cx="28" cy="48" r="18"/><circle class="draw" cx="62" cy="26" r="12" style="--d:.2s"/><circle cx="28" cy="48" r="4"/><circle cx="62" cy="26" r="3"/><path class="draw" stroke="var(--ac)" style="--d:.4s" d="M14 36 52 16M42 60 72 36"/></svg>',
+data:'<svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1"><path class="draw" d="M10 74V10M10 74h64"/><path class="draw" stroke="var(--ac)" style="--d:.4s" d="M14 64c10-2 14-30 24-30s12 16 20 14 10-26 16-30"/><circle cx="24" cy="58" r="2"/><circle cx="38" cy="36" r="2"/><circle cx="54" cy="46" r="2"/><circle cx="66" cy="22" r="2"/></svg>'};
 const TC=['var(--ac)','var(--hot)','var(--amb)','var(--cool)'];
 const T=[
 ['cell','Cells & packs','From the chemistry of one cell to the cooling and control of a whole pack. The heart of the doctoral research.',[
@@ -703,8 +711,16 @@ const SECS=['top','glance','question','papers','projects','journey','voices','to
 const subFrame=()=>{let id='top';SECS.forEach(s=>{if(s&&s.getBoundingClientRect().top<innerHeight*.3)id=s.id});subOn(id);
 if(id==='papers')subAct($('#confs').getBoundingClientRect().top<innerHeight*.5?2:$('#run').getBoundingClientRect().top<innerHeight*.5?1:0);
 else if(id==='projects')subAct(curT);else if(id==='journey')subAct(curCh);
-const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;$('#totop').classList.toggle('v',y>innerHeight);$('#ring').style.strokeDashoffset=1-(h>0?y/h:0)};
+const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;$('#totop').classList.toggle('v',y>innerHeight);$('#ring').style.strokeDashoffset=151*(1-(h>0?y/h:0))};
 addEventListener('scroll',()=>requestAnimationFrame(subFrame),{passive:true});subFrame();
+
+/* robustness + performance */
+{const de=document.documentElement,c=navigator.connection||{},slow=c.saveData||/2g|3g/.test(c.effectiveType||'')||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+if(slow)de.classList.add('lite');
+if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});
+document.querySelectorAll('#top,.mq,.prow,#voices,#contact,#grant,#projects').forEach(el=>po.observe(el))}
+else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')}),2500)}
 
 /* dynamics */
 const count=el=>{const t=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1800),v=t*(1-(1-k)**4);el.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
@@ -712,10 +728,10 @@ setTimeout(()=>$$('[data-n]').forEach(still?(e=>e.textContent=(+e.dataset.n).toF
 const aur=$('#aur');
 if(!still)$('#top').addEventListener('pointermove',e=>{aur.style.setProperty('--mx',((e.clientX/innerWidth)-.5)*-60+'px');aur.style.setProperty('--my',((e.clientY/innerHeight)-.5)*-60+'px')});
 const cur=$('#cur');let cx=-99,cy=-99,tx=-99,ty=-99;
-if(matchMedia('(pointer:fine)').matches&&!still){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;cur.classList.toggle('big',!!e.target.closest('a,button'))});
-const cl=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)};cl();document.addEventListener('pointerleave',()=>cur.style.opacity=0)}
+if(matchMedia('(pointer:fine)').matches&&!still&&!document.documentElement.classList.contains('lite')){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;cur.classList.toggle('big',!!e.target.closest('a,button'))});
+let run=false;const cl=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(cl);else run=false};addEventListener('pointermove',()=>{if(!run){run=true;requestAnimationFrame(cl)}});document.addEventListener('pointerleave',()=>cur.style.opacity=0)}
 const mqa=$('#mqd').getAnimations?$('#mqd').getAnimations()[0]:null;let lastY=scrollY,vel=0;
-if(mqa&&!still){const mv=()=>{const d=scrollY-lastY;lastY=scrollY;vel+=(Math.abs(d)-vel)*.1;mqa.playbackRate=1+Math.min(vel,60)/6;requestAnimationFrame(mv)};mv()}
+if(mqa&&!still){let t=0;addEventListener('scroll',()=>{const d=Math.abs(scrollY-lastY);lastY=scrollY;mqa.playbackRate=1+Math.min(d,80)/10;clearTimeout(t);t=setTimeout(()=>{mqa.playbackRate=1},160)},{passive:true})}
 }
 </script>
 </body>
