@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className+=' js';try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' intro'}catch(e){}try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.className+=' js';try{var rp=0;try{rp=sessionStorage.getItem('mh-replay');sessionStorage.removeItem('mh-replay')}catch(e){}if(rp)history.scrollRestoration='manual';if(rp||!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' intro'}catch(e){}try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mazhar Hussain · Battery Modeling Engineer</title>
 <meta name="description" content="Mazhar Hussain, Ph.D. (IIT Patna): battery modeling engineer working on lithium-ion thermal management and state estimation. Publications, projects and career.">
@@ -451,7 +451,7 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 <h1><span><i>Mazhar</i></span><span><i>Hussain</i></span></h1>
 <p class="lead fi" style="--d:.7s">Keeping lithium-ion batteries cool, from the physics of a single cell to the cooling of a whole pack.</p>
 <div class="meta fi" style="--d:1s"><span><b><i data-n="5">0</i><small>yrs</small></b>In Batteries · Ph.D. & SmartHelio</span><span><b><i data-n="6">0</i><small>yrs</small></b>CFD & Simulation · M.Tech & Ph.D.</span><span><b><i data-n="3">0</i><small>yrs</small></b>Industry · VECV, Internships, SmartHelio</span><span><b><i data-n="3">0</i><sup class="star">★</sup></b>Journal Articles <em class="stn">★ +1 Under Review</em></span><span><b>₹<i data-n="63.36" data-d="2">0</i><small>L</small></b>ANRF CRG Project · Core Researcher</span><span><b class="aw">Best Paper</b>Prof. S.C. Mishra Award · IHMTC 2023</span></div>
-<a class="cue fi" style="--d:1.3s" href="#question"><i></i>Scroll to Begin</a>
+<a class="cue fi" style="--d:1.3s" href="#question"><i></i>Scroll to Begin</a><button class="rply fi" style="--d:1.4s" type="button" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></svg>Replay Intro</button>
 </div>
 <svg id="cell" viewBox="100 20 560 530" fill="none" stroke="currentColor" role="img" aria-label="A career drawn as a battery charging: B.Tech in Mechanical Engineering at VNIT Nagpur, VE Commercial Vehicles, M.Tech in Thermal Sciences at NIT Raipur and a Ph.D. at IIT Patna fill the lower cells; the top cell, glowing, is the present work in battery modeling and state estimation">
 <defs><linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cu1)"/><stop offset=".6" style="stop-color:var(--cu2)"/><stop offset="1" style="stop-color:var(--cu3)"/></linearGradient>
@@ -503,6 +503,16 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 .b1 .now{font:400 clamp(26px,2.8vw,36px)/1.15 var(--serif);color:var(--ink);margin:0}
 .b1 .now em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cu1);padding-right:.08em}
 .b1 p{color:var(--mute);margin:14px 0 0;max-width:46ch}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soc a{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 18px 6px 6px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);transition:border-color .3s,transform .3s,box-shadow .3s;max-width:100%}
+.soc a:hover{border-color:var(--cu2);transform:translateY(-1px);box-shadow:0 8px 22px -14px var(--cu1)}
+.soc .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.soc .li .ic{background:#0A66C2}.soc .ml .ic{background:var(--grad)}
+.soc svg{width:17px;height:17px;fill:#fff}
+.soc b{display:block;font-size:14px;font-weight:600;line-height:1.2}.soc small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3;overflow-wrap:anywhere}
+.cd a.lnk{display:inline-flex;align-items:center;gap:8px}.cd a.lnk svg{width:15px;height:15px;fill:#0A66C2}.cd a.mlk svg{fill:var(--cu2)}
+.rply{display:inline-flex;align-items:center;gap:8px;margin:34px 0 0 22px;padding:0;border:0;background:none;font:inherit;font-size:14px;color:var(--mute);cursor:pointer;transition:color .3s}
+.rply:hover{color:var(--cu2)}.rply svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s}.rply:hover svg{transform:rotate(-300deg)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
 .jump a:first-child,.jump a:hover{background:var(--grad);color:#fff;border-color:transparent}
@@ -542,7 +552,7 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 <section id="glance"><div class="wrap">
 <div class="gh rv"><div><p class="k">Snapshot</p><h2>At a Glance</h2></div><p class="lead">Five years on lithium-ion batteries: electrochemical-thermal modeling, cooling design and rig testing at IIT Patna, then state estimation and health analytics for grid storage at SmartHelio. Before that, CFD and engine thermal integration.</p></div>
 <div class="bento">
-<article class="b1 rv"><h3>Most Recently</h3><p class="now">Battery Modeling Engineer at <em>SmartHelio</em>, after a Ph.D. at IIT Patna</p><p>Kalman-filter SOC estimation and data-driven SOH and fault models for battery storage (2025), on top of doctoral work on liquid, immersion and phase-change cooling of lithium-ion packs. Ph.D. defended in 2025.</p><div class="jump"><a href="#papers">Read the Papers</a><a href="#projects">See the Projects</a><a href="#contact">Get in Touch</a></div></article>
+<article class="b1 rv"><h3>Most Recently</h3><p class="now">Battery Modeling Engineer at <em>SmartHelio</em>, after a Ph.D. at IIT Patna</p><p>Kalman-filter SOC estimation and data-driven SOH and fault models for battery storage (2025), on top of doctoral work on liquid, immersion and phase-change cooling of lithium-ion packs. Ph.D. defended in 2025.</p><div class="jump"><a href="#papers">Read the Papers</a><a href="#projects">See the Projects</a><a href="#contact">Get in Touch</a></div><div class="soc"><a class="li" href="https://in.linkedin.com/in/mazhar-h" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1-4.96 0 2.48 2.48 0 0 1 4.96 0zM.22 8h4.56v14H.22zM8.34 8h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.62c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.54 1.72-2.54 3.5V22H8.34z"/></svg></span><span><b>LinkedIn</b><small>in/mazhar-h</small></span></a><a class="ml" href="mailto:munnavar016@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zm.9 2.1v.3l8.1 5.6 8.1-5.6v-.3zm0 2.7V16.6h16.2v-6.3L12 15.9z"/></svg></span><span><b>Email</b><small>munnavar016@gmail.com</small></span></a></div></article>
 <article class="b2 rv" style="--d:.08s"><h3>Education</h3><ul class="rows">
 <li><b>Ph.D., IIT Patna</b><small>Battery Thermal Management · Defended 2025</small><i>2021–25</i></li>
 <li><b>M.Tech, NIT Raipur</b><small>Thermal Sciences & Engineering · LBM, CFD</small><i>2019–21</i></li>
@@ -1174,7 +1184,8 @@ textarea{min-height:130px;resize:vertical}
 <section id="contact"><div class="aur" aria-hidden="true" style="opacity:.35"><i></i><i></i><i></i></div><div class="wrap">
 <div class="rv"><p class="k">Epilogue</p><h2>The Next Chapter Is <em>Open.</em></h2><p class="lead">For research collaborations and roles in battery engineering and energy technology.</p>
 <div class="cd">
-<div><span>Email</span><a href="mailto:munnavar016@gmail.com">munnavar016@gmail.com</a></div>
+<div><span>LinkedIn</span><a class="lnk" href="https://in.linkedin.com/in/mazhar-h" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1-4.96 0 2.48 2.48 0 0 1 4.96 0zM.22 8h4.56v14H.22zM8.34 8h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.62c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.54 1.72-2.54 3.5V22H8.34z"/></svg>in/mazhar-h</a></div>
+<div><span>Email</span><a class="lnk mlk" href="mailto:munnavar016@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zm.9 2.1v.3l8.1 5.6 8.1-5.6v-.3zm0 2.7V16.6h16.2v-6.3L12 15.9z"/></svg>munnavar016@gmail.com</a></div>
 <div><span>Scholar</span><a href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a></div>
 <div><span>Twitter / X</span><a href="https://twitter.com/electrifykosmos" target="_blank" rel="noopener">@electrifykosmos</a></div>
 <div><span>Based in</span><p>Hyderabad, Telangana, India</p></div>
@@ -1188,7 +1199,7 @@ textarea{min-height:130px;resize:vertical}
 </form>
 </div></section>
 
-<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© Mazhar Hussain</span><a href="#top">Back to the beginning</a></div></footer>
+<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© Mazhar Hussain</span><span style="display:flex;gap:22px;flex-wrap:wrap"><button class="rply" style="margin:0" type="button" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></svg>Replay Intro</button><a href="#top">Back to the beginning</a></span></div></footer>
 
 <script>
 {
@@ -1321,6 +1332,7 @@ const mr=man.getBoundingClientRect(),mp=still?1:Math.max(0,Math.min(1,(innerHeig
 const cr=chw.getBoundingClientRect();tocp.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.5-cr.top)/cr.height)));
 let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-replay]');if(!r)return;try{sessionStorage.setItem('mh-replay','1')}catch(x){}try{history.scrollRestoration='manual'}catch(x){}scrollTo(0,0);location.reload()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:still?'auto':'smooth'})});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
