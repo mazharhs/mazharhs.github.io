@@ -383,16 +383,17 @@ function score(){
   fs.forEach(function(f,i){var o=osc('sawtooth',f,t,dur,ac.createGain());o.disconnect();vg.connect(o.detune);o.detune.value=(i%2?5:-5);forms.forEach(function(fm){var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fm[0];bp.Q.value=fm[1];o.connect(bp);var gg=G(fm[2]/fs.length,g);bp.connect(gg)})});return g}
  /* the breath before the touch, then a hush */
  var br=G(0,flt('bandpass',1400,.7,pan(0,0,0,1)));br.gain.setValueAtTime(0,at(.9));br.gain.linearRampToValueAtTime(.06,at(1.74));br.gain.linearRampToValueAtTime(0,at(1.82));noise(WN,.9,1,br,1);
+ var SB=1.778; /* +5 dB on the spark */
  /* the touch: one soft spark, then the voices meet in a single radiant chord */
- for(var c=0;c<5;c++){var ct=1.84+c*.02,cg=G(0,flt('highpass',4200,.7,P(0)));env(cg,ct,.001,.06,.03);noise(WN,ct,.05,cg)}
+ for(var c=0;c<5;c++){var ct=1.84+c*.02,cg=G(0,flt('highpass',4200,.7,P(0)));env(cg,ct,.001,.06*SB,.03);noise(WN,ct,.05,cg)}
  /* the surge of current: a hard crack, a crackling arc, a buzzing hum and a deep thump */
  var CK=ac.createBuffer(1,ac.sampleRate*1.5|0,ac.sampleRate),cd=CK.getChannelData(0),pv=0;for(var i=0;i<cd.length;i++){var tt=i/ac.sampleRate;pv=Math.random()<(.03*Math.exp(-tt*3)+.002)?(Math.random()*2-1)*(.35+.65*Math.exp(-tt*2.2)):pv*.6;cd[i]=pv}
- var kc=G(0,flt('highpass',1500,.6,P(0)));kc.connect(G(.5,RV));env(kc,1.84,.0008,.55,.16);noise(WN,1.84,.3,kc);
- var kc2=G(0,flt('lowpass',900,.7));env(kc2,1.84,.001,.5,.09);noise(WN,1.84,.15,kc2);
- [-.5,.5].forEach(function(pp,ii){var cr=G(.0001,flt('bandpass',2600+ii*1400,.9,P(pp)));cr.connect(G(.35,RV));cr.gain.setValueAtTime(.0001,at(1.84));cr.gain.linearRampToValueAtTime(.7,at(1.85));cr.gain.exponentialRampToValueAtTime(.0001,at(3.2));noise(CK,1.84+ii*.013,1.45,cr)});
- var hz=G(0,flt('bandpass',900,1.6,P(0)));env(hz,1.84,.004,.09,1.1);var lf=ac.createOscillator();lf.frequency.value=31;var lg=ac.createGain();lg.gain.value=.05;lf.connect(lg);lg.connect(hz.gain);lf.start(at(1.84));lf.stop(at(3.2));
+ var kc=G(0,flt('highpass',1500,.6,P(0)));kc.connect(G(.5,RV));env(kc,1.84,.0008,.55*SB,.16);noise(WN,1.84,.3,kc);
+ var kc2=G(0,flt('lowpass',900,.7));env(kc2,1.84,.001,.5*SB,.09);noise(WN,1.84,.15,kc2);
+ [-.5,.5].forEach(function(pp,ii){var cr=G(.0001,flt('bandpass',2600+ii*1400,.9,P(pp)));cr.connect(G(.35,RV));cr.gain.setValueAtTime(.0001,at(1.84));cr.gain.linearRampToValueAtTime(.7*SB,at(1.85));cr.gain.exponentialRampToValueAtTime(.0001,at(3.2));noise(CK,1.84+ii*.013,1.45,cr)});
+ var hz=G(0,flt('bandpass',900,1.6,P(0)));env(hz,1.84,.004,.09*SB,1.1);var lf=ac.createOscillator();lf.frequency.value=31;var lg=ac.createGain();lg.gain.value=.05*SB;lf.connect(lg);lg.connect(hz.gain);lf.start(at(1.84));lf.stop(at(3.2));
  osc('sawtooth',100,1.84,1.3,hz);osc('square',150.5,1.84,1.3,hz);
- var th=G(0);env(th,1.84,.004,.55,.75);var tho=osc('sine',78,1.84,1,th);tho.frequency.exponentialRampToValueAtTime(30,at(2.5));
+ var th=G(0);env(th,1.84,.004,.55*SB,.75);var tho=osc('sine',78,1.84,1,th);tho.frequency.exponentialRampToValueAtTime(30,at(2.5));
  var sw=G(0);sw.connect(G(.7,RV));env(sw,1.86,.25,.16,2.2);var so=osc('sine',49,1.86,2.6,sw);
  voice([196,246.94,293.66,392,493.88,587.33],1.86,3.1,.06,.35,1.6,pan(0,0,1.86,2),[[760,6,1],[1180,7,.7],[2500,9,.3]],5);
  [1567.98,2349.32,3135.96,1975.53].forEach(function(f,i){var g=G(0,P((i-1.5)*.3));g.connect(G(.9,RV));env(g,1.88+i*.06,.004,.07-i*.01,3);osc('sine',f,1.88+i*.06,3.1,g);var g2=G(0);g2.connect(RV);env(g2,1.88+i*.06,.004,.02,2);osc('sine',f*2.01,1.88+i*.06,2.1,g2)});
