@@ -1336,6 +1336,535 @@ textarea{min-height:130px;resize:vertical}
 
 <svg class="nm" viewBox="0 0 1000 640" aria-hidden="true" style="z-index:2;pointer-events:none"><g><text x="500" y="86" text-anchor="middle" font-size="54" fill="url(#allah)" style="font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif" stroke="#fff6e6" stroke-width="1.2" stroke-opacity=".9" paint-order="stroke">الله</text></g></svg><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
 <p class="lcap rv">This is how I spend time with God when I am in distress, or in dreams.</p><div class="lqw"><div class="cos" role="img" aria-label="The Cosmic Cliffs of the Carina Nebula, a star-forming region photographed by the James Webb Space Telescope"></div><span class="ccr">Carina Nebula · NASA, ESA, CSA, STScI</span><div class="lqs"><div class="lq rv" style="--d:0.0s"><blockquote>“God does not play dice with the universe.”</blockquote><cite>Albert Einstein</cite><p>What looks like chance from inside the system is order seen from a height our minds cannot yet reach.</p></div><div class="lq rv" style="--d:0.1s"><blockquote>“I seem to have been only like a boy playing on the seashore… whilst the great ocean of truth lay all undiscovered before me.”</blockquote><cite>Isaac Newton</cite><p>The man who gave us gravity and calculus measured his life’s work against an ocean he never crossed.</p></div><div class="lq rv" style="--d:0.2s"><blockquote>“Science cannot solve the ultimate mystery of nature. And that is because, in the last analysis, we ourselves are a part of the mystery that we are trying to solve.”</blockquote><cite>Max Planck · Where Is Science Going?</cite><p>The founder of quantum theory saw the observer folded into the very thing observed.</p></div><div class="lq rv" style="--d:0.3s"><blockquote>“The last proceeding of reason is to recognise that there is an infinity of things which are beyond it.”</blockquote><cite>Blaise Pascal · Pensées</cite><p>Reason, followed all the way, is what shows us where reason ends.</p></div></div><div class="lq lqa rv"><blockquote>“For one kind thought about the whole of humanity, there’ll be a reward for that.”</blockquote><cite>A.R. Rahman · The Mozart of Madras, Oscar-Winning Composer</cite><p>For him, purpose is what keeps the fire burning, and a kind thought for every human being is the prayer inside it.</p></div></div>
+<style>
+#philo{padding-top:clamp(80px,10vw,130px)}#philo .lh{margin-bottom:6px}.ph-lede{margin-top:0}
+
+
+
+
+
+
+
+
+.ph-lede{max-width:64ch;color:var(--mute);font:400 clamp(16px,1.4vw,19px)/1.6 var(--serif);margin:0 0 30px}
+.ph-room{position:relative;border-radius:22px;overflow:hidden;background:#0a0705;box-shadow:0 40px 90px -40px rgba(20,12,6,.75)}
+.ph-room svg{display:block;width:100%;height:auto}
+.ph-who{cursor:pointer;outline:none}
+.ph-who .ph-hl{opacity:0;transition:opacity .4s}
+.ph-who:hover .ph-hl,.ph-who:focus-visible .ph-hl{opacity:.5}
+.ph-who .ph-tag{font:500 13px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;fill:#f2dcc0;opacity:0;transition:opacity .35s;paint-order:stroke;stroke:#0a0705;stroke-width:4px}
+.ph-who:hover .ph-tag,.ph-who:focus-visible .ph-tag{opacity:.95}
+.ph-snd{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,167,111,.55);background:rgba(10,7,5,.6);color:#f0d2ad;cursor:pointer;display:grid;place-items:center}
+.ph-snd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.ph-snd .ph-w{opacity:.4}.ph-snd.ph-on .ph-w{opacity:1}
+.ph-hint{position:absolute;left:16px;bottom:22px;margin:0;font-size:13px;color:#cdb898;opacity:.85}.ph-hint .ph-hm{display:none}.ph-hint>i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e3a76f;margin-right:9px;vertical-align:1px;animation:phgl 1.4s ease-in-out infinite alternate;box-shadow:0 0 10px #e3a76f}@media(max-width:600px){.ph-hint .ph-hd{display:none}.ph-hint .ph-hm{display:inline}.ph-hint{font-size:10.5px;left:10px;bottom:12px;right:54px}.ph-snd{width:36px;height:36px;right:8px;bottom:8px}}
+/* motion */
+.ph-smoke circle{animation:phsmk 6s linear infinite}
+@keyframes phsmk{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:.45}100%{transform:translate(var(--sx),-150px) scale(3.2);opacity:0}}
+.ph-flame{animation:phfl 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes phfl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.08) skewX(3deg)}100%{transform:scale(1.04,.95) skewX(-3deg)}}
+.ph-glow{animation:phgl 2.2s ease-in-out infinite alternate}@keyframes phgl{from{opacity:.82}to{opacity:1}}
+.ph-page{animation:phpg 7s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 50%}
+@keyframes phpg{0%,70%{transform:scaleX(1)}80%,100%{transform:scaleX(-1)}}
+.ph-quill{animation:phql 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:10% 90%}
+@keyframes phql{from{transform:translate(-6px,0) rotate(-4deg)}to{transform:translate(6px,1px) rotate(4deg)}}
+.ph-ink{stroke-dasharray:130;animation:phink 6s linear infinite}@keyframes phink{0%{stroke-dashoffset:130}85%,100%{stroke-dashoffset:0}}
+.ph-gest{animation:phgs 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:90% 10%}
+@keyframes phgs{0%,100%{transform:rotate(0)}30%{transform:rotate(9deg)}55%{transform:rotate(-3deg)}75%{transform:rotate(5deg)}}
+.ph-nod{animation:phnd 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes phnd{0%,100%{transform:rotate(0)}40%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
+.ph-cig{animation:phcg 6s ease-in-out infinite;transform-box:fill-box;transform-origin:15% 10%}
+@keyframes phcg{0%,55%,100%{transform:rotate(0)}64%,80%{transform:rotate(-26deg)}}
+.ph-breathe{animation:phbr 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes phbr{50%{transform:scale(1.008,1.014)}}
+.ph-talkh{animation:phth 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes phth{0%,100%{transform:rotate(0)}35%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}}
+.ph-me-h{animation:phmh 9s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes phmh{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-1deg)}}
+.ph-dust circle{animation:phdst 16s linear infinite}@keyframes phdst{0%{transform:translate(0,0);opacity:0}20%{opacity:.55}100%{transform:translate(30px,-110px);opacity:0}}
+.ph-sway{animation:phsw 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0%}@keyframes phsw{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+/* profile sheet */
+.ph-sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vh 3vw;background:rgba(10,7,5,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.ph-sheet.ph-on{opacity:1;pointer-events:auto}
+.ph-doc{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;border-radius:20px;background:#15100c;color:#efe3d2;box-shadow:0 40px 100px -30px #000;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);transform:translateY(16px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ph-sheet.ph-on .ph-doc{transform:none}
+.ph-art{position:sticky;top:0;align-self:start;height:94vh;max-height:100%;min-height:320px;background:radial-gradient(120% 90% at 50% 34%,#3a2516,#120c08 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 18px;overflow:hidden}
+@media(max-width:760px){.ph-doc{grid-template-columns:minmax(0,1fr)}.ph-art{position:relative;height:auto;min-height:0;padding:22px 16px 18px}.ph-art svg{max-height:250px}}
+.ph-art svg{width:92%;height:auto;max-height:calc(100% - 90px);flex:0 1 auto}.ph-art .ph-act{margin:0;font:italic 400 16px/1.4 Georgia,serif;color:#f3dcc0;text-align:center}
+.ph-art .ph-yrs{margin:0;text-align:center;font:400 13px Inter,system-ui,sans-serif;letter-spacing:.18em;color:#e3a76f}
+.ph-txt{padding:clamp(24px,4vw,44px)}
+.ph-txt .ph-role{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3a76f;margin:0}
+.ph-txt h3{font:400 clamp(32px,4vw,48px)/1.05 var(--serif);margin:.2em 0 .15em;color:#fff5e8}
+.ph-txt .ph-life{font-size:13px;color:#b9a891;margin:0 0 18px}
+.ph-txt blockquote{margin:0 0 20px;padding-left:16px;border-left:2px solid #b8693a;font:italic 400 clamp(19px,2vw,24px)/1.45 var(--serif);color:#f9ead6}
+.ph-txt h4{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c89a6e;margin:22px 0 6px}
+.ph-txt p{margin:0 0 12px;color:#e2d6c4;font-size:15.5px;line-height:1.7}
+.ph-txt .ph-works{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.ph-txt .ph-works li{padding:6px 12px;border-radius:999px;border:1px solid rgba(227,167,111,.35);font-size:12.5px;color:#f0dcc0}
+.ph-txt .ph-wk{display:inline-block;margin-top:18px;color:#e3a76f;font-size:13px;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid rgba(227,167,111,.4)}
+.ph-meter{display:flex;align-items:center;gap:14px;margin-top:22px}
+.ph-meter .ph-bar2{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.ph-meter .ph-bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a3a1c,#e3a76f);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.ph-meter b{font:400 30px var(--serif);color:#fff1de}
+.ph-meter small{display:block;font-size:11px;color:#a89a86;letter-spacing:.08em}
+.ph-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(227,167,111,.4);background:rgba(10,7,5,.6);color:#f6e2c6;font-size:20px;cursor:pointer;z-index:2}
+.ph-mix{margin-top:30px}.ph-mix .ph-strip{display:flex;height:10px;border-radius:9px;overflow:hidden;gap:2px}.ph-mix .ph-strip span{cursor:pointer;transition:filter .3s}.ph-mix .ph-strip span:hover{filter:brightness(1.25)}
+.ph-mix .ph-keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--mute)}.ph-mix .ph-keys i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.ph-mix p{font-size:11px;color:#8f8272;margin:6px 0 0}
+.ph-closing{margin:34px auto 0;max-width:70ch;text-align:center;font:italic 400 clamp(19px,2vw,25px)/1.55 var(--serif)}
+.ph-closing small{display:block;margin-top:10px;font:12px Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--mute);font-style:normal}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+
+<div id="philo">
+<div class="lh rv"><p class="k">Life · Philosophy</p><h2>Five Voices <em>at My Table</em></h2></div>
+<p class="ph-lede">Why do good people suffer, why does morality matter when life isn't fair, and does goodness have anything to do with destiny? I keep returning to these questions, and these five thinkers keep pulling up a chair. Touch any of them to hear who they are and what they left with me.</p>
+<div class="ph-room" id="ph-room">
+<svg id="ph-sv" viewBox="0 0 1200 760" role="group" aria-label="A candlelit round table seen from above. Mazhar sits in the centre foreground. Around the table: Spinoza reading, Marcus Aurelius writing on a scroll, Viktor Frankl smiling over a coffee, Schopenhauer smoking a cigar, and Nietzsche leaning in to talk to Mazhar.">
+<defs>
+<radialGradient id="ph-floor" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#3b2717"/><stop offset=".45" stop-color="#1d130b"/><stop offset="1" stop-color="#070504"/></radialGradient>
+<radialGradient id="ph-rug" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5a2418"/><stop offset=".8" stop-color="#3a160e"/><stop offset="1" stop-color="#2a0f09"/></radialGradient>
+<radialGradient id="ph-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd08c" stop-opacity=".6"/><stop offset=".4" stop-color="#e39a4c" stop-opacity=".22"/><stop offset="1" stop-color="#e39a4c" stop-opacity="0"/></radialGradient>
+<radialGradient id="ph-wood" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#9a6238"/><stop offset=".5" stop-color="#6a3c1e"/><stop offset="1" stop-color="#2e190b"/></radialGradient>
+<linearGradient id="ph-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3018"/><stop offset=".5" stop-color="#2e170a"/><stop offset="1" stop-color="#140904"/></linearGradient>
+<radialGradient id="ph-skin" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#f6d2ab"/><stop offset=".55" stop-color="#cf966b"/><stop offset="1" stop-color="#6e4129"/></radialGradient>
+<radialGradient id="ph-skinD" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#e1b086"/><stop offset=".55" stop-color="#ad7049"/><stop offset="1" stop-color="#55301c"/></radialGradient>
+<linearGradient id="ph-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf0d8"/><stop offset="1" stop-color="#c9ae84"/></linearGradient>
+<linearGradient id="ph-fold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<radialGradient id="ph-candleL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb866" stop-opacity=".35"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient>
+<radialGradient id="ph-vig" cx=".5" cy=".5" r=".72"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<filter id="ph-blur10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="ph-blur4" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="ph-blur2"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="ph-glowF" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="ph-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2"><animate attributeName="seed" values="1;2;3;4" dur=".4s" repeatCount="indefinite"/></feTurbulence><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .07 0"/></filter>
+<!-- candlelight falling on the figures: warm on the side facing the table centre -->
+<filter id="ph-lit" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.04"/><feFuncG type="linear" slope=".98"/><feFuncB type="linear" slope=".88"/></feComponentTransfer></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#ph-floor)"/>
+<g filter="url(#ph-blur2)" opacity=".55"><g id="ph-shelves"></g></g>
+<ellipse cx="600" cy="470" rx="560" ry="250" fill="url(#ph-rug)" opacity=".7"/>
+<ellipse cx="600" cy="470" rx="540" ry="238" fill="none" stroke="#a0623a" stroke-opacity=".25" stroke-width="3" stroke-dasharray="14 8"/>
+<!-- lamp from above -->
+<g class="ph-sway"><path d="M600 0 V60" stroke="#24170d" stroke-width="3"/><path d="M556 60 Q600 40 644 60 L658 84 L542 84Z" fill="#3a2413"/><ellipse cx="600" cy="85" rx="58" ry="8" fill="#ffe2ad" class="ph-glow"/></g>
+<path d="M542 86 L230 600 L970 600 L658 86Z" fill="#ffd9a0" opacity=".06" class="ph-glow" filter="url(#ph-blur10)"/>
+<g class="ph-dust" id="ph-dust"></g>
+<g id="ph-far"></g>
+<!-- the round table -->
+<ellipse cx="600" cy="484" rx="392" ry="178" fill="#0a0603" opacity=".55" filter="url(#ph-blur10)"/>
+<ellipse cx="600" cy="468" rx="384" ry="170" fill="url(#ph-edge)"/>
+<ellipse cx="600" cy="452" rx="384" ry="166" fill="url(#ph-wood)"/>
+<ellipse cx="600" cy="452" rx="372" ry="158" fill="none" stroke="#c48a58" stroke-opacity=".22" stroke-width="2"/>
+<g id="ph-grainwood" opacity=".2" fill="none" stroke="#2a150a"></g>
+<ellipse cx="600" cy="452" rx="270" ry="118" fill="url(#ph-pool)" class="ph-glow"/>
+<g id="ph-shadows"></g>
+<g id="ph-props"></g>
+<g transform="translate(600 446)">
+ <ellipse cx="0" cy="20" rx="34" ry="10" fill="#1e1008" opacity=".7"/>
+ <ellipse cx="0" cy="14" rx="20" ry="6" fill="#8a6a3a"/>
+ <rect x="-9" y="-30" width="18" height="44" rx="3" fill="#f2e6cc"/><path d="M-9 -30 h18 v6 h-18z" fill="#d9c6a2"/><path d="M5 -24 c2 8 1 16 3 26" stroke="#e8d6b2" stroke-width="2" fill="none"/>
+ <ellipse cx="0" cy="-54" rx="46" ry="46" fill="#ffc46b" opacity=".2" filter="url(#ph-glowF)" class="ph-glow"/>
+ <path class="ph-flame" d="M0 -54 C6 -46 7 -40 4 -35 C2 -32 -2 -32 -4 -35 C-7 -40 -6 -46 0 -54Z" fill="#ffcf78"/>
+ <path class="ph-flame" d="M0 -46 C3 -42 3 -38 1.6 -36 C.6 -35 -.6 -35 -1.6 -36 C-3 -38 -3 -42 0 -46Z" fill="#fff8e4"/>
+</g>
+<g id="ph-near"></g>
+<g id="ph-me"></g>
+<rect width="1200" height="760" fill="url(#ph-vig)" pointer-events="none"/>
+<rect width="1200" height="760" filter="url(#ph-grain)" pointer-events="none"/>
+</svg>
+<p class="ph-hint"><i></i><span class="ph-hd">Touch anyone at the table to know who they are and how they shaped me</span><span class="ph-hm">Touch anyone to know their story</span></p>
+<button class="ph-snd" type="button" aria-pressed="false" aria-label="Hear the table"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path class="ph-w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+</div>
+<div class="ph-mix"><div class="ph-strip" id="ph-strip"></div><div class="ph-keys" id="ph-keys"></div><p>How much each voice shapes me: an illustrative estimate from my own reflections, not a measured score.</p></div>
+<p class="ph-closing">“I don’t need the universe to be fair to believe in justice. I don’t need life to be painless to find meaning. And I don’t need comforting illusions to find reasons to live.”<small>Where the five meet</small></p>
+</div>
+<div class="ph-sheet" id="ph-sheet" aria-hidden="true"><div class="ph-doc" role="dialog" aria-modal="true" aria-labelledby="ph-pname">
+ <button class="ph-x" id="ph-close" type="button" aria-label="Close">×</button>
+ <div class="ph-art" id="ph-art"></div>
+ <div class="ph-txt" id="ph-txt"></div>
+</div></div>
+<script>
+(function(){
+if(!document.getElementById('ph-sv'))return;var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var seed=3;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var T=[
+ {id:'as',wiki:'https://en.wikipedia.org/wiki/Arthur_Schopenhauer',name:'Arthur Schopenhauer',short:'Schopenhauer',role:'The Dark Realist',pct:12,col:'#6b3a1f',
+  born:'22 February 1788, Danzig (now Gdańsk)',died:'21 September 1860, Frankfurt',yrs:'1788 – 1860',
+  line:'Existence is not designed around human happiness.',
+  work:['Schopenhauer saw the world through two lenses: as representation, the picture our minds build of things, and as Will, a blind and endless striving beneath everything that lives. In The World as Will and Representation (1818) he argued that this striving rarely rests. We want, we get, we grow bored, we want again, and so suffering is woven into existence itself rather than being an accident that better luck might avoid.',
+        'Yet his bleakness ends in tenderness. Because every creature suffers under the same Will, he made compassion the root of morality: when I recognise your pain as kin to mine, the wall between us thins. Art, music above all, and a quiet loosening of desire were his paths to relief. His thinking flowed into Nietzsche, Wagner, Freud and Tolstoy, and into the meeting of Western philosophy with the Upanishads and Buddhism.'],
+  me:['He is the voice I reach for when I refuse to pretend that things are fine. I tend to face the darker side of existence rather than reach automatically for optimism, and Schopenhauer gives that honesty a structure: suffering is not a mistake in the system; it is part of how the system works.',
+        'What I keep from him is not the gloom but the conclusion he draws from it. If suffering is universal, then compassion is not a luxury; it is the most reasonable response to being alive among others who hurt as I do.'],
+  works:['The World as Will and Representation (1818)','On the Basis of Morality (1840)','Parerga and Paralipomena (1851)'],
+  act:'Smoking a cigar, unhurried'},
+ {id:'sp',wiki:'https://en.wikipedia.org/wiki/Baruch_Spinoza',name:'Baruch Spinoza',short:'Spinoza',role:'The Rational Anchor',pct:25,col:'#e3a76f',
+  born:'24 November 1632, Amsterdam',died:'21 February 1677, The Hague',yrs:'1632 – 1677',
+  line:'Understand rather than resent.',
+  work:['Expelled from Amsterdam’s Jewish community at twenty-three, Spinoza earned his living grinding optical lenses and spent his evenings building one of the most daring systems in philosophy. His Ethics, published only after his death, is laid out like geometry, with definitions, axioms and proofs, and arrives at a startling picture: there is one substance, God or Nature, and everything that exists, minds and bodies alike, is an expression of it, following from necessary causes.',
+        'From that unity follows a different kind of freedom. We are not free because we escape causes but because we understand them. Passions such as fear, envy and resentment arise when we are pushed around by causes we don’t grasp; when we understand them, they lose their grip, and joy grows. His Theological-Political Treatise argued for freedom of thought and the separation of philosophy from dogma, ideas that fed the Enlightenment for a century after him.'],
+  me:['Spinoza is my rational anchor. I look for explanations before I reach for supernatural justifications, and he taught me that the universe does not run on human ideas of fairness; everything has causes, even when I cannot see them yet.',
+        'That does not make the world colder to me; it makes it steadier. When something feels unjust, his discipline is to ask what caused it before asking whom to blame. Understanding does not erase the pain, but it frees me from resentment, and that is a freedom I can actually practise.'],
+  works:['Ethics (1677)','Theological-Political Treatise (1670)','Treatise on the Emendation of the Intellect'],
+  act:'Reading, lost in the page'},
+ {id:'ma',wiki:'https://en.wikipedia.org/wiki/Marcus_Aurelius',name:'Marcus Aurelius',short:'Aurelius',role:'The Moral Anchor',pct:25,col:'#c8834b',
+  born:'26 April 121, Rome',died:'17 March 180, on campaign on the Danube',yrs:'121 – 180',
+  line:'The world may be unfair; don’t let it make you unjust.',
+  work:['Emperor of Rome for nineteen years, through plague, war on the Danube frontier and betrayal, Marcus Aurelius kept a private notebook never meant for anyone else. Written in Greek and addressed to himself, it is known to us as the Meditations: short reminders to act with justice, to accept what lies outside his control and to meet ingratitude and difficult people without becoming like them.',
+        'His Stoicism is practical rather than theoretical. Each day, he reminds himself, he will meet the meddling, the arrogant and the dishonest, and none of them can harm his character unless he lets them. Virtue is its own reward; the rest, fame, comfort, even life, is passing. Nearly two thousand years later the notebook still reads like advice from someone who had every power and chose restraint.'],
+  me:['He is my moral anchor. My question about keeping a moral compass when life is unfair is, at heart, a Stoic question, and Marcus answers it plainly: other people’s actions don’t have to dictate my character, and goodness is not a transaction for rewards.',
+        'What moves me is that he wrote it for himself, under far greater pressure than mine. Integrity, for him, was a daily practice, not a mood, and that is the version I try to hold to: my responsibility is to act well, whatever the world decides to pay back.'],
+  works:['Meditations (written c. 170–180)'],
+  act:'Writing to himself on a scroll'},
+ {id:'vf',wiki:'https://en.wikipedia.org/wiki/Viktor_Frankl',name:'Viktor Frankl',short:'Frankl',role:'The Meaning Anchor',pct:22,col:'#a8653a',
+  born:'26 March 1905, Vienna',died:'2 September 1997, Vienna',yrs:'1905 – 1997',
+  line:'Suffering doesn’t have to be the end of meaning.',
+  work:['A Viennese psychiatrist and neurologist, Frankl survived several Nazi concentration camps, including Auschwitz; his wife, his parents and his brother did not. Out of that experience, and work he had begun before the war, came logotherapy: the idea that the primary drive of a human being is not pleasure or power but meaning.',
+        'His book Man’s Search for Meaning (1946) describes the camps with unsparing clarity and then makes its claim: even when everything else is taken, a person keeps the freedom to choose an attitude towards what happens. Meaning can be found in what we create, in what and whom we love, and in how we bear the suffering we cannot avoid. It became one of the most widely read books of the twentieth century.'],
+  me:['Frankl is my meaning anchor. I want to understand how someone keeps a purpose when circumstances are set against them, and he answered that question not from an armchair but from inside the worst place a person can be.',
+        'He does not tell me life is fair; he tells me that fairness was never the condition for meaning. That shift matters to me: dignity and responsibility remain in my hands, even on days when nothing else does.'],
+  works:['Man’s Search for Meaning (1946)','The Doctor and the Soul (1946)','The Will to Meaning (1969)'],
+  act:'Smiling, warm and at ease'},
+ {id:'fn',wiki:'https://en.wikipedia.org/wiki/Friedrich_Nietzsche',name:'Friedrich Nietzsche',short:'Nietzsche',role:'The Challenger',pct:16,col:'#8a4b26',
+  born:'15 October 1844, Röcken, Prussia',died:'25 August 1900, Weimar',yrs:'1844 – 1900',
+  line:'Question inherited morality. Create your own values.',
+  work:['A professor of classical philology at twenty-four, Nietzsche left academic life through illness and spent his most productive decade wandering between Swiss mountains and Italian towns, writing books that refused the polite habits of philosophy. Thus Spoke Zarathustra, Beyond Good and Evil and On the Genealogy of Morality ask where our values came from, whom they served, and whether they still deserve our loyalty.',
+        'His famous line that “God is dead” is a diagnosis, not a celebration: once the old foundations of meaning collapse, people must either sink into nihilism or find the strength to create values of their own. Against resentment and comfortable illusions he set amor fati, love of one’s fate, and the courage to affirm life as it is. His work, often misread and misused, shaped existentialism, psychology and modern literature.'],
+  me:['He is my challenger, the voice that does not let me rest on easy answers. My resistance to conventional explanations, and my wish to examine morality itself rather than simply inherit it, is a Nietzschean impulse.',
+        'From him I take a demanding question: are my values genuinely mine? Life does not guarantee justice, and he asks me to face that without comforting illusions, and still to say yes to living.'],
+  works:['Thus Spoke Zarathustra (1883–85)','Beyond Good and Evil (1886)','On the Genealogy of Morality (1887)'],
+  act:'Leaning in, talking to me'}
+];
+var EMB={
+ sp:'<path d="M-6 -20 C4 -10 4 10 -6 20 C-16 10 -16 -10 -6 -20Z" fill="none" stroke="#fff1de" stroke-width="1.4"/><path d="M-30 -12 L-12 -12 L16 0 M-30 -4 L-12 -4 L16 0 M-30 4 L-12 4 L16 0 M-30 12 L-12 12 L16 0" fill="none" stroke="#e3a76f" stroke-width=".9"/><circle cx="18" cy="0" r="2.6" fill="#fff1de"/>',
+ ma:'<path d="M0 20 C20 12 22 -8 8 -20 M0 20 C-20 12 -22 -8 -8 -20" fill="none" stroke="#fff1de" stroke-width="1.3"/><g fill="#e3a76f"><ellipse cx="-14" cy="10" rx="5" ry="2.2" transform="rotate(-60 -14 10)"/><ellipse cx="-18" cy="0" rx="5" ry="2.2" transform="rotate(-80 -18 0)"/><ellipse cx="-16" cy="-10" rx="5" ry="2.2" transform="rotate(-110 -16 -10)"/><ellipse cx="14" cy="10" rx="5" ry="2.2" transform="rotate(60 14 10)"/><ellipse cx="18" cy="0" rx="5" ry="2.2" transform="rotate(80 18 0)"/><ellipse cx="16" cy="-10" rx="5" ry="2.2" transform="rotate(110 16 -10)"/></g>',
+ vf:'<path d="M0 -20 C10 -8 12 2 8 10 C5 17 -5 17 -8 10 C-12 2 -8 -6 -2 -10 C-2 -4 2 -2 4 -4 C4 -10 2 -16 0 -20Z" fill="none" stroke="#fff1de" stroke-width="1.4"/><path d="M0 4 C4 8 3 13 0 14 C-3 13 -4 8 0 4Z" fill="#e3a76f"/><path d="M-14 20 L14 20" stroke="#e3a76f" stroke-width="1.3"/>',
+ fn:'<circle cx="8" cy="-8" r="6" fill="none" stroke="#e3a76f" stroke-width="1.3"/><path d="M-22 18 L-6 -10 L2 2 L8 -4 L22 18Z" fill="none" stroke="#fff1de" stroke-width="1.4" stroke-linejoin="round"/>',
+ as:'<path d="M6 -20 A14 14 0 1 0 6 8 A11 11 0 1 1 6 -20Z" fill="none" stroke="#fff1de" stroke-width="1.4"/><path d="M12 4 C16 10 17 14 14 17 C11 19 8 17 8 14 C8 11 10 8 12 4Z" fill="#e3a76f"/>'};
+var sheet=$('ph-sheet');document.body.appendChild(sheet),art=$('ph-art'),txt=$('ph-txt'),ix=0,ORDER=['sp','ma','vf','fn','as'];
+function byId(id){return T.filter(function(t){return t.id===id})[0]}
+var CX=600,CY=452;
+/* back wall with shelves, soft focus */
+(function(){var sh=$('ph-shelves');
+ var wg=el('linearGradient',{id:'ph-wallG',x1:0,y1:0,x2:0,y2:1},sh);el('stop',{offset:0,'stop-color':'#0c0805'},wg);el('stop',{offset:1,'stop-color':'#24160c'},wg);
+ el('rect',{width:1200,height:178,fill:'url(#ph-wallG)'},sh);
+ [26,80,134].forEach(function(y){var x=14;while(x<1186){if(x>470&&x<730){x=730;continue}var w=7+r()*13,h=30+r()*16;
+  el('rect',{x:x.toFixed(1),y:(y+40-h).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),fill:['#4a2a18','#2f3a2a','#5a3a1c','#3a2230','#6a4a26','#28262e'][r()*6|0],opacity:(.55+r()*.4).toFixed(2)},sh);
+  if(r()<.4)el('rect',{x:(x+1).toFixed(1),y:(y+40-h+5).toFixed(1),width:(w-2).toFixed(1),height:1.6,fill:'#c9a46a',opacity:.4},sh);x+=w+1.2}
+  el('rect',{x:0,y:y+40,width:1200,height:6,fill:'#1a0f07'},sh)});
+ el('rect',{x:0,y:176,width:1200,height:7,fill:'#2e1c0f'},sh);
+ for(var i=0;i<46;i++){var c=el('circle',{cx:(470+r()*260).toFixed(0),cy:(100+r()*420).toFixed(0),r:(r()*1.4+.4).toFixed(1),fill:'#ffe0b0'},$('ph-dust'));c.style.animationDelay=(-r()*16).toFixed(1)+'s';c.style.animationDuration=(12+r()*8).toFixed(1)+'s'}
+ for(var i=0;i<26;i++){var k=.25+i*.028;el('ellipse',{cx:(CX+(r()-.5)*30).toFixed(0),cy:(CY+(r()-.5)*14).toFixed(0),rx:(384*k*(1+i*.02)).toFixed(0),ry:(166*k).toFixed(0),'stroke-width':(.5+r()*.9).toFixed(1),'stroke-dasharray':(40+r()*160).toFixed(0)+' '+(10+r()*40).toFixed(0)},$('ph-grainwood'))}
+})();
+
+var SEAT={as:{x:200,y:574,s:1.06,g:'near'},sp:{x:264,y:366,s:.9,g:'far'},ma:{x:600,y:296,s:.84,g:'far'},vf:{x:936,y:366,s:.9,g:'far'},fn:{x:1000,y:574,s:1.06,g:'near'}};
+var LOOK={
+ as:{coat:['#5a5c62','#2a2b2f'],shirt:'#efe8da',neck:'cravat',hair:'#ece7dd',skin:['#f2cfaa','#c18a64','#6a3e27'],age:1},
+ sp:{coat:['#2a2724','#0d0c0b'],shirt:'#f3efe6',neck:'band',hair:'#1c130d',skin:['#e9bf96','#b07a52','#57331f'],age:0},
+ ma:{coat:['#eee3cc','#a99677'],shirt:'#eee3cc',neck:'toga',hair:'#4a3020',skin:['#f0c9a0','#bb835c','#623a24'],age:.5},
+ vf:{coat:['#6c7078','#33363b'],shirt:'#f2f0ea',neck:'tie',hair:'#3b3633',skin:['#f2cfab','#c48d67','#6a3f28'],age:.8},
+ fn:{coat:['#3a322c','#151210'],shirt:'#e9e2d4',neck:'high',hair:'#4a3221',skin:['#f0cba5','#bd855e','#633b25'],age:.4}
+};
+var defs=document.querySelector('#ph-sv defs');(function(){var f=el('linearGradient',{id:'ph-fadeB',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#0a0705','stop-opacity':0},f);el('stop',{offset:1,'stop-color':'#0a0705','stop-opacity':.95},f)})();
+function grads(id,L,d){
+ var g=el('radialGradient',{id:'ph-sk_'+id,cx:(.5+d*.2).toFixed(2),cy:'.58',r:'.75'},defs);
+ el('stop',{offset:0,'stop-color':L.skin[0]},g);el('stop',{offset:.55,'stop-color':L.skin[1]},g);el('stop',{offset:1,'stop-color':L.skin[2]},g);
+ var c=el('linearGradient',{id:'ph-ct_'+id,x1:(.5-d*.5).toFixed(2),y1:0,x2:(.5+d*.5).toFixed(2),y2:1},defs);
+ el('stop',{offset:0,'stop-color':L.coat[1]},c);el('stop',{offset:.6,'stop-color':L.coat[0]},c);el('stop',{offset:1,'stop-color':L.coat[1]},c);
+}
+function pt(a){return a.map(function(v){return v.toFixed(1)}).join(' ')}
+
+/* a seated person, seen from the elevated corner of the room */
+function body(id,parent){var S=SEAT[id],L=LOOK[id],x=S.x,y=S.y,s=S.s,d=Math.sign(CX-x);
+ var g=el('g',{class:'ph-who','data-id':id,tabindex:0,role:'button'},parent);
+ var b=el('g',{transform:'translate('+x+' '+y+') scale('+s+')'},g);
+ if(id==='fn')b.setAttribute('transform','translate('+x+' '+y+') scale('+s+') rotate(-7)');
+ el('ellipse',{class:'ph-hl',cx:0,cy:-90,rx:90,ry:110,fill:'#ffb766',filter:'url(#ph-glowF)'},b);
+ /* chair */
+ el('path',{d:'M-70 -30 V-148 Q0 -184 70 -148 V-30Z',fill:'#24130a'},b);
+ el('path',{d:'M-62 -40 V-142 Q0 -172 62 -142 V-40',fill:'none',stroke:'#4b2c16',"stroke-width":5},b);
+ el('path',{d:'M-62 -142 Q0 -172 62 -142',fill:'none',stroke:'#c58a55','stroke-opacity':.35,'stroke-width':2},b);
+ var bb=el('g',{class:'ph-breathe'},b);
+ /* torso */
+ if(L.neck==='toga'){
+  el('path',{d:'M-60 -62 Q-62 -76 -38 -84 L-14 -90 L14 -90 L38 -84 Q62 -76 60 -62 L58 80 L-58 80Z',fill:'url(#ph-ct_'+id+')'},bb);
+  ['M-40 -70 Q-10 -20 30 30','M-20 -84 Q10 -40 44 20','M-52 -40 Q-30 0 -10 34','M10 -86 Q36 -50 54 -20'].forEach(function(p){el('path',{d:p,fill:'none',stroke:'#8a7656','stroke-opacity':.55,'stroke-width':2.2,filter:'url(#ph-blur2)'},bb)});
+  el('path',{d:'M-44 -80 Q4 -30 52 26 L40 32 Q-4 -20 -56 -66Z',fill:'#7a2620'},bb);
+  el('path',{d:'M-44 -80 Q4 -30 52 26',fill:'none',stroke:'#c0574a','stroke-opacity':.6,'stroke-width':1.4},bb);
+ }else{
+  el('path',{d:'M-60 -62 Q-62 -76 -38 -84 L-14 -90 L14 -90 L38 -84 Q62 -76 60 -62 L58 80 L-58 80Z',fill:'url(#ph-ct_'+id+')'},bb);
+  el('path',{d:'M-15 -90 L0 -46 L15 -90Z',fill:L.shirt},bb);
+  el('path',{d:'M-15 -90 L-26 -72 L-6 -30 L0 -46Z',fill:L.coat[1],opacity:.9},bb);
+  el('path',{d:'M15 -90 L26 -72 L6 -30 L0 -46Z',fill:L.coat[1],opacity:.9},bb);
+  el('path',{d:'M0 -40 V30',stroke:'#000',"stroke-opacity":.35,"stroke-width":1.5},bb);
+  [-12,4,20].forEach(function(yy){el('circle',{cx:4,cy:yy,r:2,fill:'#0a0806',opacity:.7},bb)});
+  if(L.neck==='cravat'){el('path',{d:'M-14 -90 Q0 -80 14 -90 L10 -70 Q0 -62 -10 -70Z',fill:'#f4efe4'},bb);el('path',{d:'M-6 -72 L0 -54 L6 -72Z',fill:'#e2dacb'},bb)}
+  if(L.neck==='band'){el('path',{d:'M-12 -86 L-10 -60 L-1 -62 L-2 -86Z M12 -86 L10 -60 L1 -62 L2 -86Z',fill:'#f6f2ea'},bb)}
+  if(L.neck==='tie'){el('path',{d:'M-3 -84 L3 -84 L5 -76 L2 -48 L0 -44 L-2 -48 L-5 -76Z',fill:'#3a2c2a'},bb)}
+  if(L.neck==='high'){el('path',{d:'M-18 -94 L-14 -78 L14 -78 L18 -94 L10 -86 L-10 -86Z',fill:L.coat[1]},bb);el('path',{d:'M-6 -84 L6 -84 L4 -74 L-4 -74Z',fill:'#e9e2d4'},bb)}
+ }
+ el('rect',{x:-64,y:0,width:128,height:84,fill:'url(#ph-fadeB)'},bb);
+ el('ellipse',{cx:0,cy:84,rx:90,ry:18,fill:'#000',opacity:.5,filter:'url(#ph-blur4)'},b);
+ /* candlelight rim on the shoulder that faces the table */
+ el('path',{d:d>=0?'M14 -90 L38 -84 Q62 -76 60 -62 L57 0':'M-14 -90 L-38 -84 Q-62 -76 -60 -62 L-57 0',fill:'none',stroke:'#ffc583','stroke-opacity':.42,'stroke-width':3,filter:'url(#ph-blur2)'},bb);
+ if(d===0)el('path',{d:'M-56 20 Q0 40 56 20',fill:'none',stroke:'#ffc583','stroke-opacity':.4,'stroke-width':4,filter:'url(#ph-blur2)'},bb);
+ /* head */
+ var hw=el('g',{transform:'translate(0 -122)'},bb);var h=el('g',{class:id==='vf'?'ph-nod':id==='fn'?'ph-talkh':''},hw);
+ head(id,h,L,d);
+ var tag=el('text',{class:'ph-tag',x:0,y:-196,'text-anchor':'middle'},b);tag.textContent=byId(id).short;
+ return g}
+
+function head(id,h,L,d){var f=d*5,down=(id==='sp'||id==='ma');
+ el('rect',{x:-11,y:18,width:22,height:26,rx:6,fill:L.skin[1]},h);
+ el('rect',{x:-11,y:30,width:22,height:12,fill:'#000',opacity:.3,filter:'url(#ph-blur2)'},h);
+ /* hair behind */
+ if(id==='sp')el('path',{d:'M-34 -12 Q-40 30 -30 58 Q-10 50 -6 30 L6 30 Q10 50 30 58 Q40 30 34 -12 Q30 -44 0 -46 Q-30 -44 -34 -12Z',fill:L.hair},h);
+ /* ears */
+ el('ellipse',{cx:-29,cy:4,rx:6,ry:10,fill:L.skin[1]},h);el('ellipse',{cx:29,cy:4,rx:6,ry:10,fill:L.skin[1]},h);
+ /* skull */
+ el('ellipse',{cx:0,cy:0,rx:29,ry:36,fill:'url(#ph-sk_'+id+')'},h);
+ /* soft modelling: shadow side, eye sockets, cheekbones, chin */
+ el('path',{d:d>=0?'M-29 -6 Q-30 26 -10 36 Q-22 18 -22 -10Z':'M29 -6 Q30 26 10 36 Q22 18 22 -10Z',fill:L.skin[2],opacity:.55,filter:'url(#ph-blur2)'},h);
+ if(d===0)el('path',{d:'M-27 -12 Q-24 22 -6 34 M27 -12 Q24 22 6 34',fill:'none',stroke:L.skin[2],'stroke-width':6,opacity:.35,filter:'url(#ph-blur2)'},h);
+ [-11,11].forEach(function(ex){el('ellipse',{cx:ex+f*.8,cy:-1,rx:9,ry:6,fill:'#3a1f12',opacity:.38,filter:'url(#ph-blur2)'},h)});
+ el('ellipse',{cx:-14+f,cy:12,rx:7,ry:4,fill:'#e07c62',opacity:.18,filter:'url(#ph-blur2)'},h);el('ellipse',{cx:14+f,cy:12,rx:7,ry:4,fill:'#e07c62',opacity:.18,filter:'url(#ph-blur2)'},h);
+ el('ellipse',{cx:f*.6,cy:30,rx:12,ry:5,fill:'#3a1f12',opacity:.22,filter:'url(#ph-blur2)'},h);
+ /* eyes */
+ [-11,11].forEach(function(ex){var X=ex+f;
+  if(down){el('path',{d:'M'+(X-5)+' 0 Q'+X+' 3 '+(X+5)+' 0',fill:'none',stroke:'#2a160c','stroke-width':1.8,'stroke-linecap':'round'},h)}
+  else{el('ellipse',{cx:X,cy:-1,rx:4.6,ry:2.4,fill:'#f3e6d6',opacity:.85},h);el('circle',{cx:X+d*1.4,cy:-1,r:2.1,fill:'#24150c'},h);el('circle',{cx:X+d*1.4+.7,cy:-1.8,r:.6,fill:'#fff',opacity:.8},h);
+   el('path',{d:'M'+(X-5)+' -2.6 Q'+X+' -5 '+(X+5)+' -2.6',fill:'none',stroke:'#2a160c','stroke-width':1.3},h)}});
+ /* brows */
+ var bc=id==='as'?'#d8d2c6':id==='vf'?'#4a4440':'#2a1a10',bw=id==='fn'?4.2:2.6,ang=id==='fn'?3:0;
+ el('path',{d:'M'+(-18+f)+' '+(-9+ang)+' Q'+(-11+f)+' -13 '+(-4+f)+' '+(-10)},h).setAttribute('style','fill:none;stroke:'+bc+';stroke-width:'+bw+';stroke-linecap:round');
+ el('path',{d:'M'+(4+f)+' -10 Q'+(11+f)+' -13 '+(18+f)+' '+(-9+ang)},h).setAttribute('style','fill:none;stroke:'+bc+';stroke-width:'+bw+';stroke-linecap:round');
+ /* nose */
+ el('path',{d:'M'+(f*.9)+' -4 Q'+(f*1.2-d*4)+' 8 '+(f*1.1-d*2)+' 13',fill:'none',stroke:L.skin[2],'stroke-width':2.6,opacity:.55,filter:'url(#ph-blur2)'},h);
+ el('ellipse',{cx:f*1.2,cy:13,rx:5,ry:3,fill:L.skin[2],opacity:.4},h);el('ellipse',{cx:f*1.2+d*1.2,cy:9,rx:2.2,ry:3,fill:'#fff1df',opacity:.35},h);
+ /* mouth */
+ var m;
+ if(id==='vf'){m=el('path',{d:'M'+(-9+f)+' 21 Q'+f+' 28 '+(9+f)+' 21',fill:'none',stroke:'#7a3424','stroke-width':2.4,'stroke-linecap':'round'},h);el('path',{d:'M'+(-7+f)+' 22 Q'+f+' 26 '+(7+f)+' 22',fill:'#f4ece0',opacity:.7},h)}
+ else if(id==='fn'){m=el('ellipse',{cx:f,cy:24,rx:6,ry:2,fill:'#3a1810'},h);var a=el('animate',{attributeName:'ry',values:'1.5;4;2;3.6;1.2;3;1.5',dur:'1.7s',repeatCount:'indefinite'},m)}
+ else m=el('path',{d:'M'+(-8+f)+' 22 Q'+f+' 24 '+(8+f)+' 22',fill:'none',stroke:'#7a3a28','stroke-width':2.2,'stroke-linecap':'round'},h);
+ /* hair, beards, details */
+ if(id==='as'){el('ellipse',{cx:-6+f,cy:-26,rx:18,ry:9,fill:'#fff6ea',opacity:.28,filter:'url(#ph-blur2)'},h);
+  [[-32,-10],[-36,0],[-34,10],[-28,-18],[32,-10],[36,0],[34,10],[28,-18]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:9+r()*3,fill:L.hair},h)});
+  el('path',{d:'M-34 -8 Q-40 4 -32 14 M34 -8 Q40 4 32 14',fill:'none',stroke:'#fff',opacity:.4,'stroke-width':1.5},h);
+  el('path',{d:'M'+(-10+f)+' 23 Q'+f+' 21 '+(10+f)+' 23',fill:'none',stroke:'#4a2218','stroke-width':2},h)}
+ if(id==='sp'){el('path',{d:'M-30 -14 Q-28 -40 0 -42 Q28 -40 30 -14 Q22 -30 0 -32 Q-22 -30 -30 -14Z',fill:L.hair},h);
+  for(var i=0;i<7;i++)el('path',{d:'M'+(-30+i*2)+' '+(-6+i*7)+' q-6 8 0 14',fill:'none',stroke:'#3a2a1e','stroke-width':1.2,opacity:.6},h);
+  el('path',{d:'M'+(-8+f)+' 18 Q'+f+' 15 '+(8+f)+' 18',fill:'none',stroke:L.hair,'stroke-width':2.2},h)}
+ if(id==='ma'){for(var i=0;i<30;i++){var a2=Math.PI*(1.05+i/29*.9),R=31+r()*4;el('circle',{cx:(Math.cos(a2)*R).toFixed(1),cy:(Math.sin(a2)*R*1.05-4).toFixed(1),r:(5+r()*3).toFixed(1),fill:L.hair},h)}
+  for(var i=0;i<26;i++){var a3=Math.PI*(.08+i/25*.84),R2=25+r()*8;el('circle',{cx:(Math.cos(a3)*R2*.95).toFixed(1),cy:(Math.sin(a3)*R2+10).toFixed(1),r:(4.5+r()*3).toFixed(1),fill:i%3?L.hair:'#5e3e28'},h)}
+  el('path',{d:'M-9 19 Q0 15 9 19 Q0 23 -9 19Z',fill:'#3a2414'},h);
+  el('path',{d:'M-30 -20 Q0 -44 30 -20',fill:'none',stroke:'#5a7a3a',"stroke-width":3,opacity:.0},h)}
+ if(id==='vf'){el('path',{d:'M-29 -8 Q-31 -38 0 -40 Q30 -38 29 -8 Q26 -24 14 -28 Q0 -22 -14 -28 Q-26 -24 -29 -8Z',fill:L.hair},h);
+  el('path',{d:'M-20 -32 Q0 -42 20 -32',fill:'none',stroke:'#8a8480','stroke-width':1.2,opacity:.6},h);
+  [-11,11].forEach(function(ex){el('circle',{cx:ex+f,cy:-1,r:8.5,fill:'#ffffff',opacity:.06,stroke:'#1d1a18','stroke-width':1.8},h)});
+  el('path',{d:'M'+(-2.5+f)+' -2 Q'+f+' -5 '+(2.5+f)+' -2',fill:'none',stroke:'#1d1a18','stroke-width':1.6},h);
+  el('path',{d:'M'+(-19+f)+' -2 L-28 -4 M'+(19+f)+' -2 L28 -4',stroke:'#1d1a18','stroke-width':1.4},h)}
+ if(id==='fn'){el('path',{d:'M-29 -8 Q-34 -46 2 -46 Q34 -44 30 -10 Q24 -32 4 -34 Q-18 -32 -29 -8Z',fill:L.hair},h);
+  for(var i=0;i<6;i++)el('path',{d:'M'+(-20+i*8)+' -38 Q'+(-14+i*8)+' -44 '+(-6+i*8)+' -36',fill:'none',stroke:'#6a4a32','stroke-width':1.2},h);
+  el('path',{d:'M'+(-17+f)+' 22 Q'+(-14+f)+' 12 '+f+' 14 Q'+(14+f)+' 12 '+(17+f)+' 22 Q'+(18+f)+' 30 '+(12+f)+' 31 Q'+(8+f)+' 22 '+f+' 22 Q'+(-8+f)+' 22 '+(-12+f)+' 31 Q'+(-18+f)+' 30 '+(-17+f)+' 22Z',fill:'#3e2818'},h);
+  for(var i=0;i<9;i++)el('path',{d:'M'+(-14+i*3.5+f)+' 16 q'+(i<4?-2:2)+' 7 '+(i<4?-3:3)+' 13',fill:'none',stroke:'#6a4630','stroke-width':.9,opacity:.7},h)}
+ /* candle rim on the face */
+ el('path',{d:d>0?'M24 -22 Q31 0 20 26':d<0?'M-24 -22 Q-31 0 -20 26':'M-16 30 Q0 38 16 30',fill:'none',stroke:'#ffd29a','stroke-width':3,opacity:.5,filter:'url(#ph-blur2)'},h);
+}
+
+/* arms, hands and the things on the table */
+function V(id){var S=SEAT[id],vx=CX-S.x,vy=(CY-S.y)*1.6,l=Math.hypot(vx,vy);return{x:vx/l,y:vy/l,px:-vy/l,py:vx/l}}
+function shoulder(id,side){var S=SEAT[id],a=id==='fn'?-7*Math.PI/180:0,lx=side*52,ly=-70;return[S.x+(lx*Math.cos(a)-ly*Math.sin(a))*S.s,S.y+(lx*Math.sin(a)+ly*Math.cos(a))*S.s]}
+function armPath(sh,hn,bulge){var mx=(sh[0]+hn[0])/2,my=(sh[1]+hn[1])/2;return 'M'+pt(sh)+' Q'+pt([mx+bulge[0],my+bulge[1]])+' '+pt(hn)}
+function arm(id,p,sh,hn,bulge){var L=LOOK[id],S=SEAT[id];
+ var a=el('path',{d:armPath(sh,hn,bulge),fill:'none',stroke:L.neck==='toga'?'#d8ccb2':L.coat[0],'stroke-width':(21*S.s).toFixed(1),'stroke-linecap':'round'},p);
+ var sh2=el('path',{d:armPath(sh,hn,bulge),fill:'none',stroke:'#000','stroke-opacity':.25,'stroke-width':(8*S.s).toFixed(1),'stroke-linecap':'round',transform:'translate(2 3)',filter:'url(#ph-blur2)'},p);
+ return [a,sh2]}
+function hand(id,p,c,rot){var S=SEAT[id],L=LOOK[id],g=el('g',{transform:'translate('+pt(c)+') rotate('+(rot||0).toFixed(0)+') scale('+S.s+')'},p);
+ if(L.neck!=='toga')el('rect',{x:-11,y:-14,width:22,height:7,rx:3,fill:L.shirt},g);
+ el('ellipse',{cx:0,cy:0,rx:10,ry:12,fill:'url(#ph-sk_'+id+')'},g);
+ for(var i=0;i<4;i++)el('path',{d:'M'+(-6+i*4)+' 6 v6',stroke:L.skin[2],'stroke-width':1,opacity:.5},g);
+ return g}
+function shadow(c,rx,ry){el('ellipse',{cx:c[0]+6,cy:c[1]+8,rx:rx,ry:ry,fill:'#120802',opacity:.45,filter:'url(#ph-blur4)'},$('ph-shadows'))}
+function add(a,b,k){return[a[0]+b[0]*k,a[1]+b[1]*k]}
+
+function G(id,lx,ly){var S=SEAT[id],d=Math.sign(CX-S.x)||1,a=id==='fn'?-7*Math.PI/180:0,X=lx*d,Y=ly;return[S.x+(X*Math.cos(a)-Y*Math.sin(a))*S.s,S.y+(X*Math.sin(a)+Y*Math.cos(a))*S.s]}
+function arm2(id,p,sh,hn,side){var L=LOOK[id],S=SEAT[id],d=Math.sign(CX-S.x)||1,dd=armPath(sh,hn,[side*d*16*S.s,12*S.s]),toga=L.neck==='toga';
+ var o=el('path',{d:dd,fill:'none',stroke:'#000','stroke-opacity':.35,'stroke-width':(12*S.s).toFixed(1),'stroke-linecap':'round',transform:'translate(3 5)',filter:'url(#ph-blur2)'},p);
+ var a=el('path',{d:dd,fill:'none',stroke:toga?'#b9a888':L.coat[1],'stroke-width':(22*S.s).toFixed(1),'stroke-linecap':'round'},p);
+ var h=el('path',{d:dd,fill:'none',stroke:toga?'#efe5cf':L.coat[0],'stroke-width':(12*S.s).toFixed(1),'stroke-linecap':'round',transform:'translate('+(d*3)+' -2)',opacity:.9},p);
+ return[o,a,h]}
+function rot(a,b){return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI-90}
+function hands(id,parent){var S=SEAT[id],s=S.s,d=Math.sign(CX-S.x)||1,P=el('g',{class:'ph-who','data-id':id},parent);
+ var shO=G(id,-50,-70),shI=G(id,50,-70);
+ if(id==='sp'){var c=G(id,22,34);shadow(c,60*s,24*s);
+  var bk=el('g',{transform:'translate('+pt(c)+') rotate(-6) scale('+(s*.82)+')'},P);
+  el('path',{d:'M-62 -40 L0 -36 L62 -40 L64 40 L0 44 L-64 40Z',fill:'#3a1a10'},bk);
+  el('path',{d:'M-58 -36 Q-28 -42 0 -32 L0 40 Q-28 30 -58 36Z',fill:'url(#ph-paper)'},bk);
+  el('path',{d:'M58 -36 Q28 -42 0 -32 L0 40 Q28 30 58 36Z',fill:'url(#ph-paper)'},bk);
+  for(var i=0;i<9;i++){el('path',{d:'M-50 '+(-26+i*7)+' Q-28 '+(-30+i*7)+' -8 '+(-23+i*7),fill:'none',stroke:'#5a4630','stroke-width':.9,opacity:.5},bk);el('path',{d:'M8 '+(-23+i*7)+' Q28 '+(-30+i*7)+' 50 '+(-26+i*7),fill:'none',stroke:'#5a4630','stroke-width':.9,opacity:.5},bk)}
+  el('rect',{x:-6,y:-34,width:12,height:74,fill:'url(#ph-fold)'},bk);
+  el('path',{class:'ph-page',d:'M0 -32 Q28 -42 58 -36 L58 36 Q28 30 0 40Z',fill:'#f6ead0',stroke:'#c9ae84','stroke-width':.6},bk);
+  var l=G(id,-26,40),rr=G(id,72,36);arm2(id,P,shO,l,-1);arm2(id,P,shI,rr,1);hand(id,P,l,30);hand(id,P,rr,-30);return P}
+ if(id==='ma'){var c=G(id,0,46);shadow(c,90*s,22*s);
+  var sc=el('g',{transform:'translate('+pt(c)+') scale('+s+')'},P);
+  el('rect',{x:-76,y:-24,width:152,height:48,fill:'url(#ph-paper)'},sc);
+  [-80,80].forEach(function(x){el('rect',{x:x-7,y:-30,width:14,height:60,rx:7,fill:'#d9c39a'},sc);el('rect',{x:x-2,y:-34,width:4,height:68,rx:2,fill:'#5a3a1e'},sc)});
+  for(var i=0;i<4;i++)el('path',{d:'M-62 '+(-14+i*8)+' q20 -3 40 0 t40 0 t36 0',fill:'none',stroke:'#3a2a1a','stroke-width':1,opacity:.45},sc);
+  el('path',{class:'ph-ink',d:'M-62 18 q8 -5 14 0 t14 0 t14 -2 t14 2 t14 0 t14 -1 t14 1 t14 0',fill:'none',stroke:'#1a120a','stroke-width':1.3},sc);
+  var l=G(id,-62,40),rr=G(id,30,52);arm2(id,P,G(id,-50,-70),l,-1);arm2(id,P,G(id,50,-70),rr,1);hand(id,P,l,40);
+  var q=el('g',{class:'ph-quill'},P);hand(id,q,rr,-20);var qq=el('g',{transform:'translate('+pt(rr)+') scale('+s+')'},q);
+  el('path',{d:'M-4 6 L-2 4 L34 -46 Q44 -60 40 -40 Q30 -14 -2 8Z',fill:'#efe6d2',opacity:.95},qq);el('path',{d:'M-3 6 L36 -48',stroke:'#9a8a70','stroke-width':1},qq);return P}
+ if(id==='vf'){var cp=G(id,74,44);shadow(cp,26*s,12*s);
+  var cg=el('g',{transform:'translate('+pt(cp)+') scale('+s+')'},P);
+  el('ellipse',{cx:0,cy:8,rx:24,ry:9,fill:'#e8e0d0'},cg);el('ellipse',{cx:0,cy:8,rx:18,ry:6,fill:'#cfc5b2'},cg);
+  el('path',{d:'M-13 -12 L-11 8 Q0 13 11 8 L13 -12Z',fill:'#f2ece0'},cg);el('path',{d:'M13 -8 q9 0 8 8 q-1 6 -9 4',fill:'none',stroke:'#f2ece0','stroke-width':3},cg);
+  el('ellipse',{cx:0,cy:-12,rx:13,ry:4.5,fill:'#3a1f10'},cg);
+  var st=el('g',{class:'ph-smoke'},cg);for(var i=0;i<6;i++){var q=el('circle',{cx:(r()-.5)*8,cy:-14,r:3,fill:'#fff'},st);q.style.setProperty('--sx',((r()-.5)*30).toFixed(0)+'px');q.style.animationDelay=(-i).toFixed(1)+'s';q.style.opacity='.2'}
+  var l=G(id,-6,40),rr=G(id,10,44);shadow(G(id,2,44),30*s,10*s);arm2(id,P,shO,l,-1);arm2(id,P,shI,rr,1);hand(id,P,l,60);hand(id,P,rr,-60);return P}
+ if(id==='as'){var at=G(id,96,-34);shadow(at,24*s,10*s);
+  var ag=el('g',{transform:'translate('+pt(at)+') scale('+s+')'},P);el('ellipse',{cx:0,cy:0,rx:22,ry:9,fill:'#6a5a48'},ag);el('ellipse',{cx:0,cy:-1,rx:16,ry:6,fill:'#2a221c'},ag);el('circle',{cx:-4,cy:-1,r:2.4,fill:'#8a8a86'},ag);
+  var gl=G(id,140,-70);shadow(gl,16*s,8*s);var gg=el('g',{transform:'translate('+pt(gl)+') scale('+s+')'},P);
+  el('path',{d:'M-10 -26 L-8 6 Q0 10 8 6 L10 -26Z',fill:'#ffffff',opacity:.14,stroke:'#fff','stroke-opacity':.35},gg);el('path',{d:'M-8.6 -6 L-8 6 Q0 10 8 6 L8.6 -6Z',fill:'#7a2a14',opacity:.75},gg);
+  var lap=G(id,-24,20);arm2(id,P,shO,lap,-1);hand(id,P,lap,20);
+  var mouth=G(id,6,-98),restH=G(id,64,-14),upH=[mouth[0]+14*s,mouth[1]+4*s];
+  var dr=armPath(shI,restH,[16*s,12*s]),du=armPath(shI,upH,[26*s,44*s]);
+  arm2(id,P,shI,restH,1).forEach(function(p){el('animate',{attributeName:'d',values:[dr,dr,du,du,dr,dr].join(';'),keyTimes:'0;.48;.6;.76;.88;1',dur:'6s',repeatCount:'indefinite',calcMode:'spline',keySplines:'0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1'},p)});
+  var hg=el('g',{},P);hand(id,hg,restH,-40);
+  var cig=el('g',{transform:'translate('+pt(restH)+') rotate(-28) scale('+s+')'},hg);
+  el('rect',{x:-2,y:-4,width:36,height:7,rx:3,fill:'#6a3a1c'},cig);el('rect',{x:-2,y:-4,width:36,height:2,rx:1,fill:'#9a6038',opacity:.7},cig);el('rect',{x:30,y:-4,width:5,height:7,fill:'#8a8680'},cig);
+  var em=el('circle',{cx:35,cy:-.5,r:3.6,fill:'#ff7a2a',filter:'url(#ph-blur2)'},cig);
+  el('animate',{attributeName:'opacity',values:'.55;.55;1;1;.55;.55',keyTimes:'0;.48;.6;.76;.88;1',dur:'6s',repeatCount:'indefinite'},em);
+  var dx=upH[0]-restH[0],dy=upH[1]-restH[1];
+  el('animateTransform',{attributeName:'transform',type:'translate',values:'0 0;0 0;'+dx.toFixed(1)+' '+dy.toFixed(1)+';'+dx.toFixed(1)+' '+dy.toFixed(1)+';0 0;0 0',keyTimes:'0;.48;.6;.76;.88;1',dur:'6s',repeatCount:'indefinite',calcMode:'spline',keySplines:'0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1'},hg);
+  var tip=add(restH,[Math.cos(-28*Math.PI/180),Math.sin(-28*Math.PI/180)],35*s),sm=el('g',{class:'ph-smoke',transform:'translate('+pt(tip)+')'},$('ph-smokeL'));
+  for(var i=0;i<14;i++){var q=el('circle',{cx:0,cy:0,r:4,fill:'#d8d2ca'},sm);q.style.setProperty('--sx',((r()-.3)*60).toFixed(0)+'px');q.style.animationDelay=(-i*.45).toFixed(2)+'s'}
+  var ex=el('g',{transform:'translate('+pt(add(mouth,[1,-.2],6*s))+')'},$('ph-smokeL'));
+  for(var i=0;i<5;i++){var c2=el('circle',{cx:0,cy:0,r:6,fill:'#e6e0d8',opacity:0,filter:'url(#ph-blur4)'},ex);
+   el('animate',{attributeName:'opacity',values:'0;0;.5;0',keyTimes:'0;.8;.84;1',dur:'6s',repeatCount:'indefinite'},c2);
+   el('animate',{attributeName:'r',values:'4;4;10;'+(30+i*8),keyTimes:'0;.8;.84;1',dur:'6s',repeatCount:'indefinite'},c2);
+   el('animate',{attributeName:'cx',values:'0;0;'+(8+i*4)+';'+(40+i*14),keyTimes:'0;.8;.84;1',dur:'6s',repeatCount:'indefinite'},c2);
+   el('animate',{attributeName:'cy',values:'0;0;'+(-4-i*3)+';'+(-50-i*10),keyTimes:'0;.8;.84;1',dur:'6s',repeatCount:'indefinite'},c2)}
+  return P}
+ if(id==='fn'){var gl=G(id,120,-60);shadow(gl,16*s,8*s);var gg=el('g',{transform:'translate('+pt(gl)+') scale('+s+')'},P);
+  el('path',{d:'M-10 -26 L-8 6 Q0 10 8 6 L10 -26Z',fill:'#ffffff',opacity:.14,stroke:'#fff','stroke-opacity':.35},gg);el('path',{d:'M-8.6 -10 L-8 6 Q0 10 8 6 L8.6 -10Z',fill:'#c9a050',opacity:.6},gg);
+  var lap=G(id,-22,22);arm2(id,P,shO,lap,-1);hand(id,P,lap,-20);
+  var elbow=G(id,60,4),gh=G(id,98,-30),fa=el('g',{},P);
+  el('path',{d:'M'+pt(shI)+' Q'+pt(G(id,70,-30))+' '+pt(elbow),fill:'none',stroke:LOOK.fn.coat[1],'stroke-width':(22*s).toFixed(1),'stroke-linecap':'round'},P);
+  el('path',{d:'M'+pt(elbow)+' L'+pt(gh),fill:'none',stroke:LOOK.fn.coat[1],'stroke-width':(20*s).toFixed(1),'stroke-linecap':'round'},fa);
+  el('path',{d:'M'+pt(elbow)+' L'+pt(gh),fill:'none',stroke:LOOK.fn.coat[0],'stroke-width':(10*s).toFixed(1),'stroke-linecap':'round',transform:'translate(-3 -2)'},fa);
+  hand(id,fa,gh,rot(elbow,gh));
+  el('animateTransform',{attributeName:'transform',type:'rotate',values:'0 '+pt(elbow)+';14 '+pt(elbow)+';-6 '+pt(elbow)+';9 '+pt(elbow)+';-2 '+pt(elbow)+';0 '+pt(elbow),keyTimes:'0;.22;.45;.62;.82;1',dur:'3.6s',repeatCount:'indefinite',calcMode:'spline',keySplines:'.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1'},fa);
+  return P}
+}
+
+/* Mazhar, from behind */
+function meFig(){var g=el('g',{transform:'translate(600 716) scale(1.22)'},$('ph-me'));
+ el('ellipse',{cx:0,cy:60,rx:120,ry:30,fill:'#000',opacity:.5,filter:'url(#ph-blur10)'},g);
+ el('path',{d:'M-74 -64 Q-76 -86 -46 -94 L-16 -100 L16 -100 L46 -94 Q76 -86 74 -64 L80 60 L-80 60Z',fill:'#191512'},g);
+ el('path',{d:'M-74 -64 Q-76 -86 -46 -94 L-16 -100 L16 -100 L46 -94 Q76 -86 74 -64',fill:'none',stroke:'#e09a5c','stroke-width':3.5,opacity:.75,filter:'url(#ph-blur2)'},g);
+ el('path',{d:'M0 -96 V56',stroke:'#000',opacity:.35,'stroke-width':2},g);
+ el('path',{d:'M-90 4 Q0 -14 90 4 L92 22 Q0 4 -92 22Z',fill:'#3a2010'},g);
+ el('path',{d:'M-90 4 Q0 -14 90 4',fill:'none',stroke:'#d4935a',opacity:.5,'stroke-width':2},g);
+ [-60,-30,0,30,60].forEach(function(x){el('rect',{x:x-4,y:12,width:8,height:60,fill:'#2a170b'},g)});
+ var h=el('g',{class:'ph-me-h'},g);
+ el('rect',{x:-12,y:-118,width:24,height:24,rx:6,fill:'#8a5a3a'},h);
+ el('ellipse',{cx:-31,cy:-136,rx:6,ry:10,fill:'#a86c46'},h);el('ellipse',{cx:31,cy:-136,rx:6,ry:10,fill:'#a86c46'},h);
+ el('ellipse',{cx:0,cy:-140,rx:31,ry:37,fill:'#140e0a'},h);
+ for(var i=0;i<14;i++)el('path',{d:'M'+(-24+i*3.6)+' -170 q'+((i-7)*.6)+' 14 '+((i-7)*1.4)+' 30',fill:'none',stroke:'#2a1c14','stroke-width':1.2},h);
+ el('path',{d:'M-26 -162 Q0 -184 26 -162',fill:'none',stroke:'#e6a568','stroke-width':3,opacity:.75,filter:'url(#ph-blur2)'},h);
+ el('path',{d:'M28 -150 Q34 -130 26 -110',fill:'none',stroke:'#e6a568','stroke-width':2.5,opacity:.6,filter:'url(#ph-blur2)'},h);
+ var t=el('text',{x:0,y:-196,'text-anchor':'middle',fill:'#f2dcc0','font-size':13,'letter-spacing':'.2em',opacity:.0},g);t.textContent='ME';}
+
+/* build, back to front */
+var smL=el('g',{id:'ph-smokeL'},null);
+['sp','ma','vf'].forEach(function(id){grads(id,LOOK[id],Math.sign(CX-SEAT[id].x));body(id,$('ph-far'))});
+['sp','ma','vf'].forEach(function(id){hands(id,$('ph-props'))});
+['as','fn'].forEach(function(id){grads(id,LOOK[id],Math.sign(CX-SEAT[id].x))});
+$('ph-near').appendChild(smL);
+['as','fn'].forEach(function(id){body(id,$('ph-near'));});
+$('ph-near').appendChild(smL);
+['as','fn'].forEach(function(id){hands(id,$('ph-near'))});
+$('ph-near').appendChild(smL);
+meFig();
+
+/* profiles */
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function open(id){var t=byId(id);
+ var life=t.yrs.split('–').map(function(s){return parseInt(s,10)}),span=life[1]-life[0];
+ var src=document.querySelector('#ph-sv .ph-who[data-id="'+id+'"][tabindex] > g'),fig=src.cloneNode(true);
+ fig.setAttribute('transform',id==='fn'?'rotate(-5)':'');[].forEach.call(fig.querySelectorAll('.ph-hl,.ph-tag'),function(n){n.remove()});
+ var rings='';for(var i=0;i<span;i+=10)rings+='<circle cy="-122" r="'+(52+i*.75).toFixed(1)+'" fill="none" stroke="#e3a76f" stroke-opacity="'+(.1+i/700).toFixed(2)+'" stroke-dasharray="'+(2+i/10).toFixed(1)+' 6"/>';
+ art.innerHTML='<svg viewBox="-125 -215 250 285" aria-hidden="true"><defs><radialGradient id="ph-ag" cx=".5" cy=".35" r=".55"><stop offset="0" stop-color="#ffb766" stop-opacity=".45"/><stop offset="1" stop-color="#ffb766" stop-opacity="0"/></radialGradient></defs><circle cy="-122" r="92" fill="url(#ph-ag)"/>'+rings+'<g class="ph-pf"></g><rect x="-125" y="20" width="250" height="52" fill="url(#ph-fadeB)"/></svg><p class="ph-act">'+esc(t.act)+'</p><p class="ph-yrs">'+esc(t.yrs)+' · '+span+' years</p>';
+ art.querySelector('.ph-pf').appendChild(fig);
+ txt.innerHTML='<p class="ph-role">'+esc(t.role)+'</p><h3 id="ph-pname">'+esc(t.name)+'</h3><p class="ph-life">Born '+esc(t.born)+'<br>Died '+esc(t.died)+'</p><blockquote>'+esc(t.line)+'</blockquote>'+
+  '<h4>His Work</h4>'+t.work.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
+  '<h4>How He Shaped Me</h4>'+t.me.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
+  '<h4>Where to Begin</h4><ul class="ph-works">'+t.works.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul>'+
+  '<div class="ph-meter"><div class="ph-bar2"><i></i></div><div><b>0%</b><small>Influence on Me</small></div></div>'+
+  '<a class="ph-wk" href="'+t.wiki+'" target="_blank" rel="noopener">His Portraits and Life on Wikipedia ↗</a>';
+ sheet.classList.add('ph-on');sheet.setAttribute('aria-hidden','false');$('ph-close').focus();txt.parentNode.scrollTop=0;
+ var bar=txt.querySelector('.ph-bar2 i'),num=txt.querySelector('.ph-meter b');requestAnimationFrame(function(){bar.style.width=(t.pct*3.2)+'%'});
+ var s0=performance.now();(function ct(n){var k=Math.min(1,(n-s0)/900);num.textContent=Math.round(t.pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(ct)})(s0)}
+function shut(){sheet.classList.remove('ph-on');sheet.setAttribute('aria-hidden','true')}
+$('ph-close').addEventListener('click',shut);sheet.addEventListener('click',function(e){if(e.target===sheet)shut()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+[].forEach.call(document.querySelectorAll('.ph-who'),function(g){var id=g.dataset.id,t=byId(id);
+ if(g.hasAttribute('tabindex'))g.setAttribute('aria-label',t.name+', '+t.act.toLowerCase()+'. Open his profile.');
+ g.addEventListener('click',function(){open(id)});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id)}})});
+var strip=$('ph-strip'),keys=$('ph-keys');ORDER.forEach(function(id){var t=byId(id),s=document.createElement('span');s.style.background=t.col;s.style.width=t.pct+'%';s.title=t.name+' · '+t.pct+'%';s.addEventListener('click',function(){open(id)});strip.appendChild(s);
+ var k=document.createElement('span');k.innerHTML='<i style="background:'+t.col+'"></i>'+esc(t.short)+' '+t.pct+'%';keys.appendChild(k)});
+
+/* ---------- the sound of the room ---------- */
+var AC=null,OUT,WET,nb,run=false,tick=null,nextTalk=0,nextScr=0,last={page:-1,cig:-1,clink:0},btn=document.querySelector('.ph-snd');
+function ctx(){if(AC)return;var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
+ nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ var comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(AC.destination);
+ OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(comp);
+ var cv=AC.createConvolver(),ir=AC.createBuffer(2,AC.sampleRate*1.4,AC.sampleRate);for(var c=0;c<2;c++){var q=ir.getChannelData(c);for(var i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3.2)}
+ cv.buffer=ir;WET=AC.createGain();WET.gain.value=.32;WET.connect(cv);cv.connect(OUT);
+ /* room tone */
+ var rt=AC.createBufferSource();rt.buffer=nb;rt.loop=true;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;var rg=AC.createGain();rg.gain.value=.05;rt.connect(lp);lp.connect(rg);rg.connect(OUT);rt.start()}
+function dest(pan,dry){var g=AC.createGain();g.gain.value=dry==null?1:dry;var n=g;if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan||0;g.connect(p);n=p}n.connect(OUT);n.connect(WET);return g}
+function burst(t,dur,type,f,q,peak,atk,pan){var s=AC.createBufferSource();s.buffer=nb;var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;var g=AC.createGain();
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(dest(pan));s.start(t,Math.random()*1.5);s.stop(t+dur+.05)}
+/* murmured talk: voiced syllables through moving formants, muffled like voices across a table */
+var VOX={fn:[112,.48,1],me:[124,0,.8],vf:[128,.42,.55],as:[98,-.55,.55],sp:[136,-.42,.35],ma:[104,0,.35]};
+function phrase(who,t){var v=VOX[who],n=4+(Math.random()*9|0),o=AC.createOscillator(),f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain(),g2=AC.createGain();
+ o.type='sawtooth';f1.type=f2.type='bandpass';f1.Q.value=5;f2.Q.value=7;lp.type='lowpass';lp.frequency.value=1500;
+ var vib=AC.createOscillator(),vg=AC.createGain();vib.frequency.value=5.2;vg.gain.value=2.5;vib.connect(vg);vg.connect(o.frequency);
+ o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g2);g2.gain.value=.5;g2.connect(g);var amp=AC.createGain();g.connect(lp);lp.connect(amp);amp.connect(dest(v[1]));
+ amp.gain.setValueAtTime(0,t);var tt=t,p0=v[0]*(.95+Math.random()*.1);
+ for(var i=0;i<n;i++){var d=.09+Math.random()*.16,pk=.11*v[2]*(.6+Math.random()*.5)*(i===0?1.2:1);
+  o.frequency.setValueAtTime(p0*(1+(Math.random()-.4)*.16)*(1-i/n*.12),tt);
+  f1.frequency.setTargetAtTime(320+Math.random()*520,tt,.02);f2.frequency.setTargetAtTime(950+Math.random()*1300,tt,.02);
+  amp.gain.setTargetAtTime(pk,tt,.018);amp.gain.setTargetAtTime(0,tt+d,.03);tt+=d+.03+Math.random()*.07;if(Math.random()<.12)tt+=.18}
+ o.start(t);vib.start(t);o.stop(tt+.2);vib.stop(tt+.2);return tt}
+function chuckle(t){for(var i=0;i<3;i++)burst(t+i*.14,.11,'bandpass',700+Math.random()*200,3,.05,.01,.42)}
+function inhale(t){for(var i=0;i<16;i++)burst(t+Math.random()*.7,.012,'highpass',2600+Math.random()*2400,.7,.05+Math.random()*.08,.002,-.55);burst(t,.75,'bandpass',900,.8,.03,.4,-.55)}
+function exhale(t){burst(t,1.3,'bandpass',620,.6,.07,.22,-.5)}
+function pageTurn(t){burst(t,.32,'bandpass',2400,.7,.16,.05,-.42);burst(t+.26,.12,'lowpass',380,.7,.12,.01,-.42);burst(t+.05,.2,'highpass',5000,.7,.04,.03,-.42)}
+function scratch(t){var n=4+(Math.random()*5|0);for(var i=0;i<n;i++)burst(t+i*(.04+Math.random()*.03),.05,'bandpass',3600+Math.random()*1800,2.2,.05+Math.random()*.05,.006,0)}
+function clink(t){[2380,3720,5150].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05/(i+1),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(dest(.42,.8));o.start(t);o.stop(t+.7)})}
+function phase(sel,P){var e=document.querySelector(sel),a=e&&e.getAnimations&&e.getAnimations()[0];var ms=a&&a.currentTime!=null?a.currentTime:(document.timeline?document.timeline.currentTime:performance.now());return (ms/1000)%P}
+var sv=$('ph-sv'),WHO=['fn','fn','fn','me','me','vf','as','as','sp','ma'];
+function sched(){if(!run)return;var now=AC.currentTime,ahead=now+.35;
+ /* page turn: CSS loop of 7 s, page lifts at 70% */
+ var pp=phase('.ph-page',7),tp=now+((4.9-pp)+7)%7;if(tp<ahead&&tp-last.page>3){pageTurn(tp);last.page=tp}
+ /* cigar: SMIL loop of 6 s, draw at 0.48–0.6, exhale at 0.82 */
+ var cp=sv.getCurrentTime()%6,ti=now+((2.9-cp)+6)%6;if(ti<ahead&&ti-last.cig>3){inhale(ti);exhale(ti+2.05);last.cig=ti}
+ /* stylus: writes for 5.1 s of every 6 s */
+ if(nextScr<now)nextScr=now;while(nextScr<ahead){var ip=(phase('.ph-ink',6)+(nextScr-now))%6;if(ip<5.1)scratch(nextScr);nextScr+=.2+Math.random()*.28}
+ /* the conversation */
+ if(nextTalk<now)nextTalk=now+.2;if(nextTalk<ahead+.4){var w=WHO[Math.random()*WHO.length|0],end=phrase(w,nextTalk);if(w==='vf'&&Math.random()<.5)chuckle(end+.05);
+  if(Math.random()<.25){var w2=WHO[Math.random()*WHO.length|0];if(w2!==w)phrase(w2,nextTalk+.4+Math.random()*.8)}nextTalk=end+.25+Math.random()*.9}
+ if(now-last.clink>9+Math.random()*8){clink(now+.2);last.clink=now}}
+function setSound(on){ctx();if(!AC)return;run=on;btn.classList.toggle('ph-on',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Silence the table':'Hear the table');
+ if(on){AC.resume();last.clink=AC.currentTime;clearInterval(tick);tick=setInterval(sched,90);sched()}else{clearInterval(tick);AC.suspend()}}
+btn.addEventListener('click',function(){setSound(!run)});
+document.addEventListener('visibilitychange',function(){if(!AC)return;if(document.hidden)AC.suspend();else if(run)AC.resume()});
+})();
+</script>
 </div></section>
 <script>
 (function(){
