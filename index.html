@@ -120,15 +120,24 @@ radial-gradient(45% 45% at 18% 70%,rgba(70,60,110,calc(.07 - .03*var(--a))),tran
 #intro.lift .irp{visibility:hidden}
 #intro .snd.ask{animation:askp 1.8s ease-in-out infinite}@keyframes askp{50%{box-shadow:0 0 0 8px rgba(216,154,98,.12),0 0 24px rgba(255,200,140,.25);color:#fff3e4}}
 #intro .rip{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-#intro .rip i{position:absolute;left:var(--x,50%);top:var(--y,40%);width:0;height:0;border-radius:50%;border:1.5px solid rgba(255,226,180,.75);box-shadow:0 0 24px rgba(255,200,140,.35),inset 0 0 40px rgba(255,200,140,.12);opacity:0;transform:translate(-50%,-50%)}
-#intro.rp .rip i{animation:ripw 2.1s cubic-bezier(.16,.7,.3,1) forwards}
-#intro.rp .rip i:nth-child(2){animation-delay:.18s;border-width:1px}
-#intro.rp .rip i:nth-child(3){animation-delay:.36s;border-width:.8px}
-@keyframes ripw{0%{opacity:.95;width:0;height:0}70%{opacity:.3}100%{opacity:0;width:300vmax;height:300vmax}}
+#intro .shk{position:absolute;width:0;height:0}
+#intro .rip .fl{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,40%),rgba(255,250,236,.95),rgba(255,214,160,.55) 18%,rgba(255,170,90,.18) 42%,transparent 70%);mix-blend-mode:screen}
+#intro .rip i{position:absolute;left:var(--x,50%);top:var(--y,40%);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);opacity:0;mix-blend-mode:screen}
+#intro .rip .sf{background:radial-gradient(closest-side,transparent 90%,rgba(255,214,170,.08) 94%,rgba(255,236,210,.85) 98.4%,#fff 99.3%,transparent 100%)}
+#intro .rip .sh{background:radial-gradient(closest-side,transparent 70%,rgba(255,190,120,.05) 80%,rgba(255,206,150,.32) 93%,transparent 100%)}
+#intro .rip .sc{background:radial-gradient(closest-side,rgba(255,170,100,.02) 40%,rgba(255,196,140,.08) 78%,rgba(255,220,180,.14) 92%,transparent 100%)}
+#intro.rp .rip .fl{animation:flsh 1.1s cubic-bezier(.1,.8,.3,1) forwards}
+#intro.rp .rip .sf{animation:shk1 1.35s cubic-bezier(.12,.78,.25,1) forwards}
+#intro.rp .rip .sh{animation:shk2 1.9s cubic-bezier(.12,.7,.25,1) .06s forwards}
+#intro.rp .rip .sc{animation:shk3 2.8s cubic-bezier(.1,.6,.2,1) .12s forwards}
+@keyframes flsh{0%{opacity:0}6%{opacity:1}100%{opacity:0}}
+@keyframes shk1{0%{opacity:1;width:0;height:0}75%{opacity:.75}100%{opacity:0;width:290vmax;height:290vmax}}
+@keyframes shk2{0%{opacity:.9;width:0;height:0}100%{opacity:0;width:230vmax;height:230vmax}}
+@keyframes shk3{0%{opacity:.8;width:0;height:0}60%{opacity:.45}100%{opacity:0;width:170vmax;height:170vmax}}
 #intro.rp .in{animation:quake .9s cubic-bezier(.3,.7,.3,1)}
-@keyframes quake{0%{scale:1;filter:none}12%{scale:1.018;filter:brightness(1.35)}35%{scale:.994}60%{scale:1.006}100%{scale:1;filter:none}}
+@keyframes quake{0%{scale:1}8%{scale:1.022}22%{scale:.992}40%{scale:1.008}62%{scale:.998}100%{scale:1}}
 #intro.rp .amb{animation:ampl 1.6s ease-out}@keyframes ampl{10%{filter:brightness(2.2)}100%{filter:none}}
-@media(prefers-reduced-motion:reduce){#intro.rp .rip i,#intro.rp .in,#intro.rp .amb{animation:none}}
+@media(prefers-reduced-motion:reduce){#intro.rp .rip i,#intro.rp .rip .fl,#intro.rp .in,#intro.rp .amb{animation:none}}
 </style><div id="intro" aria-hidden="true"><div class="pn" style="left:0"></div><div class="pn" style="left:calc(100%/6)"></div><div class="pn" style="left:calc(200%/6)"></div><div class="pn" style="left:calc(300%/6)"></div><div class="pn" style="left:calc(400%/6)"></div><div class="pn" style="left:calc(500%/6)"></div>
 <div class="amb" aria-hidden="true"></div><div class="in"><div class="istage"><svg viewBox="0 -40 800 550">
 <defs>
@@ -220,7 +229,7 @@ radial-gradient(45% 45% at 18% 70%,rgba(70,60,110,calc(.07 - .03*var(--a))),tran
 <circle id="hglow" cx="400" cy="112" r="60" fill="url(#iglo)" opacity="0"/>
 <path id="hbolt" d="" fill="none" stroke="#fffaf0" stroke-width="1.1" stroke-linecap="round" opacity="0"/>
 </svg></div>
-<div class="nm"></div><div class="tg">Battery Modeling · Thermal Systems · State Estimation</div></div><div class="sk">Tap to skip</div><button class="snd" type="button" aria-pressed="false" aria-label="Play the intro with sound"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span></button><button class="irp" type="button" aria-label="Replay the intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></svg><span>Replay</span></button><div class="rip" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="nm"></div><div class="tg">Battery Modeling · Thermal Systems · State Estimation</div></div><div class="sk">Tap to skip</div><button class="snd" type="button" aria-pressed="false" aria-label="Play the intro with sound"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span></button><button class="irp" type="button" aria-label="Replay the intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></svg><span>Replay</span></button><div class="rip" aria-hidden="true"><b class="fl"></b><i class="sc"></i><i class="sh"></i><i class="sf"></i></div><svg class="shk" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="shkA" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feImage id="shkAi" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="shkB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feImage id="shkBi" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg></div>
 <script>(function(){var d=document.documentElement,el=document.getElementById('intro');if(!el)return;if(d.className.indexOf('intro')<0){el.parentNode.removeChild(el);return;}
 var Q=function(s){return el.querySelector(s)},NS='http://www.w3.org/2000/svg';
 var nm=Q('.nm'),k=0;[['Mazhar',0],['Hussain',1]].forEach(function(w,wi){if(wi){var sp=document.createElement('span');sp.className='sp';nm.appendChild(sp);}w[0].split('').forEach(function(c){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(k*.035)+'s';if(w[1])s.className='g';k++;nm.appendChild(s);});});
@@ -438,8 +447,21 @@ el.addEventListener('click',fin);document.addEventListener('keydown',function kd
 @media(max-width:700px){#nav .nm{display:none}#nav ul{margin:0 auto}#nav ul a{padding:12px 8px;font-size:13px}#nav ul a::after{left:8px;right:8px}#nav li:nth-child(5){display:none}}
 </style>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;var a=el.querySelector('.amb'),v=el.querySelector('#hveil'),g=el.querySelector('#hglow');if(!a||!v)return;
-var rip=el.querySelector('.rip'),armed=1;function tk(){if(!el.isConnected)return;var vo=+v.getAttribute('opacity'),go=g?+g.getAttribute('opacity')||0:0;
-if(go<.02)armed=1;if(armed&&go>.12&&rip){armed=0;var b=g.getBoundingClientRect();rip.style.setProperty('--x',(b.left+b.width/2)+'px');rip.style.setProperty('--y',(b.top+b.height/2)+'px');el.classList.remove('rp');void el.offsetWidth;el.classList.add('rp')}a.style.setProperty('--a',Math.max(0,Math.min(1,1-vo/.62)).toFixed(3));a.style.setProperty('--f',Math.max(go,0).toFixed(3));requestAnimationFrame(tk)}requestAnimationFrame(tk)})();</script><div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="cb" cx="14" cy="14" r="11"/><circle class="cf" cx="14" cy="14" r="11" pathLength="100" transform="rotate(-90 14 14)"/><path class="cz" d="M14.9 8.6 11.6 14h2.3l-.8 5.4 3.4-5.6h-2.4z"/></svg></div>
+var rip=el.querySelector('.rip'),armed=1,MAP=null,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ringMap(){var N=256,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d'),im=x.createImageData(N,N),D=im.data;
+ for(var j=0;j<N;j++)for(var i=0;i<N;i++){var u=(i+.5)/N*2-1,w=(j+.5)/N*2-1,r=Math.sqrt(u*u+w*w),k=(j*N+i)*4,a=0;
+  if(r<1){var f=(r-.93)/.07;a=f>-1&&f<1?Math.cos(f*Math.PI/2):0;var t=(r-.72)/.2;a+=(t>-1&&t<1?.35*Math.cos(t*Math.PI/2):0);a*=r>.0001?1:0}
+  var ux=r>0?u/r:0,uy=r>0?w/r:0;D[k]=128+127*a*ux;D[k+1]=128+127*a*uy;D[k+2]=128;D[k+3]=255}
+ x.putImageData(im,0,0);return c.toDataURL()}
+function shock(cx,cy){if(rm)return;try{if(!MAP)MAP=ringMap();}catch(e){return}
+ var L=[[el.querySelector('.in'),'shkB',0,46],[el.querySelector('.amb'),'shkA',.05,70]];
+ L.forEach(function(l){var f=document.getElementById(l[1]);if(!l[0]||!f)return;var im=f.querySelector('feImage'),dm=f.querySelector('feDisplacementMap');im.setAttribute('href',MAP);im.setAttributeNS('http://www.w3.org/1999/xlink','href',MAP);l[0].style.filter='url(#'+l[1]+')';l.push(im,dm)});
+ var t0s=performance.now(),D=1500,Rm=Math.hypot(innerWidth,innerHeight)*1.15;
+ (function st(now){var p=(now-t0s)/D,done2=p>=1.1;L.forEach(function(l){if(!l[4])return;var q=Math.max(0,Math.min(1,(p-l[2])/(1-l[2]))),e=1-Math.pow(1-q,3),R=Math.max(2,e*Rm),bb=l[0].getBoundingClientRect(),ox=cx-bb.left,oy=cy-bb.top;
+   l[4].setAttribute('x',(ox-R).toFixed(1));l[4].setAttribute('y',(oy-R).toFixed(1));l[4].setAttribute('width',(2*R).toFixed(1));l[4].setAttribute('height',(2*R).toFixed(1));l[5].setAttribute('scale',(l[3]*Math.pow(1-q,1.4)*(q>0?1:0)).toFixed(2))});
+  if(!done2&&el.isConnected)requestAnimationFrame(st);else L.forEach(function(l){if(l[0])l[0].style.filter=''})})(t0s)}
+function tk(){if(!el.isConnected)return;var vo=+v.getAttribute('opacity'),go=g?+g.getAttribute('opacity')||0:0;
+if(go<.02)armed=1;if(armed&&go>.12&&rip){armed=0;var b=g.getBoundingClientRect();rip.style.setProperty('--x',(b.left+b.width/2)+'px');rip.style.setProperty('--y',(b.top+b.height/2)+'px');el.classList.remove('rp');void el.offsetWidth;el.classList.add('rp');shock(b.left+b.width/2,b.top+b.height/2)}a.style.setProperty('--a',Math.max(0,Math.min(1,1-vo/.62)).toFixed(3));a.style.setProperty('--f',Math.max(go,0).toFixed(3));requestAnimationFrame(tk)}requestAnimationFrame(tk)})();</script><div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="cb" cx="14" cy="14" r="11"/><circle class="cf" cx="14" cy="14" r="11" pathLength="100" transform="rotate(-90 14 14)"/><path class="cz" d="M14.9 8.6 11.6 14h2.3l-.8 5.4 3.4-5.6h-2.4z"/></svg></div>
 <nav id="nav"><div class="wrap">
 <a class="nm" href="#top">Mazhar Hussain</a>
 <ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers"><span class="lgt">Publications</span><span class="sh">Papers</span></a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#life">Life</a></li><li><a href="#contact">Contact</a></li></ul>
