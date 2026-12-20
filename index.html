@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f3ef;--bg2:#eceae4;--ink:#17191e;--mute:#62656d;--faint:#c4c1b8;--line:#d6d3ca;--ac:#2a44a3;--hot:#a9542b;--cool:#2f6b75;--amb:#94701f;--cu1:#7a3519;--cu2:#b8693a;--cu3:#d79d62;--pn1:#efe9df;--pn2:#e2d9cb;--pnInk:#1b1d22;--pnSoft:rgba(27,29,34,.06);--pnLine:rgba(27,29,34,.16);--pnAcc:#9a4a22;--pnLink:#8a3d1c;--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216;--pnInk:#eef0f7;--pnSoft:rgba(238,240,247,.08);--pnLine:var(--pnLine);--pnAcc:#e3a271;--pnLink:#f0c79a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#a3b5ff;--hot:#e0935f;--cool:#8cc0c8;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216;--pnInk:#eef0f7;--pnSoft:rgba(238,240,247,.08);--pnLine:var(--pnLine);--pnAcc:#e3a271;--pnLink:#f0c79a}
+:root{color-scheme:light;--bg:#f4f3ef;--bg2:#eceae4;--ink:#17191e;--mute:#62656d;--faint:#c4c1b8;--line:#d6d3ca;--ac:#9b4a24;--hot:#a9542b;--cool:#8c5a36;--amb:#94701f;--cu1:#7a3519;--cu2:#b8693a;--cu3:#d79d62;--pn1:#efe9df;--pn2:#e2d9cb;--pnInk:#1b1d22;--pnSoft:rgba(27,29,34,.06);--pnLine:rgba(27,29,34,.16);--pnAcc:#9a4a22;--pnLink:#8a3d1c;--grad:linear-gradient(100deg,var(--cu1),var(--cu2) 55%,var(--cu3));--serif:Newsreader,Georgia,'Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#e8a878;--hot:#e0935f;--cool:#d4a47f;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216;--pnInk:#eef0f7;--pnSoft:rgba(238,240,247,.08);--pnLine:var(--pnLine);--pnAcc:#e3a271;--pnLink:#f0c79a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111215;--bg2:#17181c;--ink:#ebe8e1;--mute:#9a9ca3;--faint:#3a3c42;--line:#2a2c31;--ac:#e8a878;--hot:#e0935f;--cool:#d4a47f;--amb:#d7b46d;--cu1:#c27440;--cu2:#e3a271;--cu3:#f3d1a2;--pn1:#161b22;--pn2:#0f1216;--pnInk:#eef0f7;--pnSoft:rgba(238,240,247,.08);--pnLine:var(--pnLine);--pnAcc:#e3a271;--pnLink:#f0c79a}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:124px}
@@ -378,7 +378,7 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 #nav ul a:hover,#nav ul a.on{color:var(--ink)}#nav ul a.on::after{transform:none}
 @media(max-width:700px){#nav .nm{display:none}#nav ul{margin:0 auto}#nav ul a{padding:12px 8px;font-size:13px}#nav ul a::after{left:8px;right:8px}#nav li:nth-child(5){display:none}}
 </style>
-<div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 36 18"><rect class="cb" x="1" y="1" width="29" height="16" rx="3.5"/><rect class="ct" x="31" y="5.5" width="3.5" height="7" rx="1.2"/><rect class="cf" x="3.5" y="3.5" width="24" height="11" rx="2"/><path class="cz" d="M17.5 3 L12.8 9.6 H16.4 L14.6 15 L20.4 8 H16.8 Z"/></svg></div>
+<div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="cb" cx="12" cy="12" r="10"/><circle class="cf" cx="12" cy="12" r="10" pathLength="100"/><path class="cz" d="M13.1 5.6 8.6 12.6h3.2l-1 5.8 4.7-7.2h-3.3z"/></svg></div>
 <nav id="nav"><div class="wrap">
 <a class="nm" href="#top">Mazhar Hussain</a>
 <ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers"><span class="lgt">Publications</span><span class="sh">Papers</span></a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#life">Life</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -553,6 +553,15 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 .lg img[src$="volvo.svg"],.lg img[src$="orcid.svg"],.lg img[src$="smarthelio.svg"],.lg img[src$="python.svg"],.lg img[src$="tensorflow.svg"],.lg img[src$="latex.svg"],.lg img[src$="elsevier-c.svg"]{width:64%;height:64%}
 .pl .vf{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);border-radius:99px;font-size:11px;line-height:18px;color:var(--tc);transition:background .3s,color .3s}.pl a:hover .vf{background:var(--tc);color:var(--bg)}
 .lg img[src$="iitp.png"],.lg img[src$="vnit.png"],.lg img[src$="nitrr.png"],.lg img[src$="mnit.png"],.lg img[src$="amu.png"],.lg img[src$="chanakya.png"],.lg img[src$="narayana.png"]{width:82%;height:82%}
+.lcap{text-align:center;font:italic 300 clamp(19px,2vw,24px)/1.5 var(--serif);color:var(--mute);margin:22px auto 0;max-width:40ch}
+.lqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}@media(max-width:860px){.lqs{grid-template-columns:minmax(0,1fr)}}
+.cd .lnk svg{width:15px;height:15px}.cd .xl svg{color:var(--ink)}.cd p.lnk{display:flex;align-items:center;gap:8px}.cd p.lnk svg{width:16px;height:16px}
+.pkf{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pkf button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);transition:all .3s}.pkf button b{font-weight:500;font-size:11px;opacity:.7}.pkf button:hover{color:var(--ink);border-color:var(--cu2)}.pkf button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}.pkf button:focus-visible{outline:1px solid var(--cu2)}
+#cur{width:24px;height:24px;margin:14px 0 0 12px}
+#cur .cb{fill:color-mix(in srgb,var(--bg) 78%,transparent);stroke:color-mix(in srgb,var(--cu2) 30%,transparent);stroke-width:1.2}
+#cur .cf{fill:none;stroke:var(--cu2);stroke-width:2;stroke-linecap:round;stroke-dasharray:100px;stroke-dashoffset:calc((1 - var(--soc,.12)) * 100px);transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .4s,stroke .3s}
+#cur .cz{fill:var(--cu2);opacity:.7;transition:opacity .25s,fill .25s}
+#cur.big svg{transform:scale(1.35)}#cur.big .cf{stroke-dashoffset:0;stroke:var(--cu1)}#cur.big .cz{opacity:1;fill:var(--cu1)}
 .bkc{margin:0 0 clamp(56px,8vw,96px)}.bkh{margin-bottom:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}.bkh h3{font-size:clamp(28px,3.4vw,44px);margin:8px 0 0}
 .bkp .pfig svg{max-height:400px}
 
@@ -832,37 +841,32 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 <path d="M60 330v14h360v-14" opacity=".5"/>
 <text x="50" y="40">Dielectric Fluid</text><text x="430" y="40" text-anchor="end">LTO Cell</text><text x="240" y="366" text-anchor="middle">Flow Channels Between Cells</text>
 </svg></div></article>
-<article class="prow bkp rv" style="--pc:var(--cool)"><div class="ptx"><p class="y"><b>Book Chapter</b> · January 2024</p><h3>Modelling of Phase Change Material Embedded Li-Ion Battery Pack Under Different Load Conditions Using Equivalent Circuit Model</h3><div class="jb"><img class="cov" src="img/logos/cov-fmfp.jpg" alt="Cover of Fluid Mechanics and Fluid Power, Volume 1" loading="lazy" decoding="async" width="72" height="110"><div><p class="j">Fluid Mechanics and Fluid Power, Volume 1 (FMFP 2022) · pp. 373–385</p><span class="pub"><span class="lg w spr" aria-hidden="true"><img src="img/logos/springer.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>Lecture Notes in Mechanical Engineering</span></div></div><p class="au">M. Hussain, M.K. Khan, M. Pathak · <span class="anrf">IIT Patna</span></p><p class="d">A 4S2P pack of prismatic cells wrapped in an n-octadecane PCM jacket. The MSMD equivalent circuit model supplies the heat at constant 6C, 8C and 10C discharge and under a dynamic drive-cycle load; a 3 mm jacket gives the largest drop in peak pack temperature.</p><a class="go" href="https://link.springer.com/chapter/10.1007/978-981-99-7827-4_30" target="_blank" rel="noopener">Read the chapter on Springer Nature Link →</a></div><div class="pfig" aria-hidden="true"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Book chapter: a 4S2P prismatic pack in a PCM jacket, its equivalent circuit model and the dynamic load evaluation">
-<rect class="melt" x="26" y="38" width="236" height="176" rx="14" stroke-dasharray="5 4" style="--d:.1s"/>
-<rect x="26" y="38" width="236" height="176" rx="14" fill="var(--pc)" fill-opacity=".07" stroke="none"/>
-<g class="cells">
-<rect  x="44" y="62" width="44" height="62" rx="3"/><rect  x="98" y="62" width="44" height="62" rx="3" style="--d:.1s"/><rect  x="152" y="62" width="44" height="62" rx="3" style="--d:.2s"/><rect  x="206" y="62" width="44" height="62" rx="3" style="--d:.3s"/>
-<rect  x="44" y="134" width="44" height="62" rx="3" style="--d:.15s"/><rect  x="98" y="134" width="44" height="62" rx="3" style="--d:.25s"/><rect  x="152" y="134" width="44" height="62" rx="3" style="--d:.35s"/><rect  x="206" y="134" width="44" height="62" rx="3" style="--d:.45s"/>
+<article class="prow bkp rv" style="--pc:var(--cool)"><div class="ptx"><p class="y"><b>Book Chapter</b> · January 2024</p><h3>Modelling of Phase Change Material Embedded Li-Ion Battery Pack Under Different Load Conditions Using Equivalent Circuit Model</h3><div class="jb"><img class="cov" src="img/logos/cov-fmfp.jpg" alt="Cover of Fluid Mechanics and Fluid Power, Volume 1" loading="lazy" decoding="async" width="72" height="110"><div><p class="j">Fluid Mechanics and Fluid Power, Volume 1 (FMFP 2022) · pp. 373–385</p><span class="pub"><span class="lg w spr" aria-hidden="true"><img src="img/logos/springer.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>Lecture Notes in Mechanical Engineering</span></div></div><p class="au">M. Hussain, M.K. Khan, M. Pathak · <span class="anrf">IIT Patna</span></p><p class="d">A 4S2P pack of prismatic cells wrapped in an n-octadecane PCM jacket. The MSMD equivalent circuit model supplies the heat at constant 6C, 8C and 10C discharge and under a dynamic drive-cycle load; a 3 mm jacket gives the largest drop in peak pack temperature.</p><a class="go" href="https://link.springer.com/chapter/10.1007/978-981-99-7827-4_30" target="_blank" rel="noopener">Read the chapter on Springer Nature Link →</a></div><div class="pfig" aria-hidden="true"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-label="Book chapter: a 4S2P prismatic pack in a PCM jacket, its 2RC equivalent circuit model and the dynamic load evaluation">
+<defs><pattern id="hat2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="var(--pc)" stroke-width=".7" opacity=".45"/></pattern></defs>
+<rect x="26" y="40" width="240" height="176" rx="14" fill="var(--pc)" fill-opacity=".08" stroke="none"/>
+<rect x="26" y="40" width="240" height="176" rx="14" fill="url(#hat2)" stroke="var(--pc)" stroke-dasharray="5 4"/>
+<g style="fill:var(--bg2)">
+<rect x="44" y="64" width="46" height="62" rx="3"/><rect x="99" y="64" width="46" height="62" rx="3"/><rect x="154" y="64" width="46" height="62" rx="3"/><rect x="209" y="64" width="46" height="62" rx="3"/>
+<rect x="44" y="134" width="46" height="62" rx="3"/><rect x="99" y="134" width="46" height="62" rx="3"/><rect x="154" y="134" width="46" height="62" rx="3"/><rect x="209" y="134" width="46" height="62" rx="3"/>
 </g>
-<path d="M54 62v-6M78 62v-6M108 62v-6M132 62v-6M162 62v-6M186 62v-6M216 62v-6M240 62v-6"/>
-<path class="flow" d="M78 56H108M132 56H162M186 56H216" stroke-width="1.4"/>
-<path d="M66 74v38M120 74v38M174 74v38M228 74v38M66 146v38M120 146v38M174 146v38M228 146v38" stroke-width="5" stroke-opacity=".35" stroke-linecap="round"/>
-
-<g transform="translate(290 70)">
-<circle  cx="12" cy="40" r="12" style="--d:.3s"/><path d="M8 40h8M12 36v8M8 48h8" stroke-width=".9"/>
-<path  d="M12 28V8H34l4-6 6 12 6-12 6 12 4-6h8" style="--d:.4s"/>
-<path  d="M74 8h10M84 -4v24M84 -4h12M84 20h12M96 -4l3-5 5 10 5-10 3 5h4M96 20h8M108 14v12M112 14v12M112 20h12M124 -4v24" style="--d:.5s"/>
-<path  d="M124 8h8M132 -4v24M132 -4h10M132 20h8M142 -4l3-5 5 10 5-10 3 5h3M140 20h6M150 14v12M154 14v12M154 20h7M161 -4v24M161 8h12V72H12V52" style="--d:.6s"/>
-
-</g>
-<path  d="M40 250v100h410" style="--d:.2s"/>
-<path class="flow" d="M44 330h28v-46h22v46h18v-62h20v62h26v-34h16v34h24v-70h14v70h22v-40h22v40h30v-54h18v54h40" stroke-width="1.3"/>
-<path class="melt" d="M44 322C120 300 180 270 250 262S380 250 446 247" stroke-width="2"/>
-<path d="M44 322C120 296 180 262 250 250S380 230 446 224" stroke-dasharray="4 4" opacity=".55"/>
-
-
-
-
+<path d="M55 64v-7M79 64v-7M110 64v-7M134 64v-7M165 64v-7M189 64v-7M220 64v-7M244 64v-7"/>
+<path d="M79 57H110M134 57H165M189 57H220" stroke="var(--pc)" stroke-width="1.6"/>
+<path d="M67 78v34M122 78v34M177 78v34M232 78v34M67 148v34M122 148v34M177 148v34M232 148v34" stroke="var(--pc)" stroke-width="5" stroke-opacity=".3"/>
+<circle cx="300" cy="130" r="12"/><path d="M296 124h8M300 120v8M296 136h8"/>
+<path d="M300 118V80H316l3-6 6 12 6-12 6 12 6-12 3 6H356"/>
+<path d="M356 66V94M400 66V94M356 66h8l3-6 6 12 6-12 6 12 3-6H400M356 94h18M374 86v16M380 86v16M380 94H400M400 80H410"/>
+<path d="M410 66V94M454 66V94M410 66h8l3-6 6 12 6-12 6 12 3-6H454M410 94h18M428 86v16M434 86v16M434 94H454"/>
+<path d="M454 80H466V180H300V142"/>
+<g fill="var(--pc)" stroke="none"><circle cx="356" cy="80" r="2"/><circle cx="400" cy="80" r="2"/><circle cx="410" cy="80" r="2"/><circle cx="454" cy="80" r="2"/></g>
+<path d="M40 248v102h410"/>
+<path d="M44 330h28v-46h22v46h18v-62h20v62h26v-34h16v34h24v-70h14v70h22v-40h22v40h30v-54h18v54h40" stroke-opacity=".55"/>
+<path d="M44 322C120 296 180 262 250 250S380 230 446 224" stroke-dasharray="4 4" stroke-opacity=".6"/>
+<path d="M44 322C120 300 180 270 250 262S380 250 446 247" stroke="var(--pc)" stroke-width="2.2"/>
 </svg>
 </div></article>
 <article class="prow rv alt" style="--pc:var(--hot)"><div class="ptx"><p class="y"><b>Phase-Change Material</b> · April 2023</p><h3>Thermal analysis of phase change material encapsulated Li-ion battery pack using multi-scale multi-dimensional framework</h3><div class="jb"><img class="cov" src="img/logos/cov-jes.jpg" alt="Cover of Journal of Energy Storage" loading="lazy" decoding="async" width="72" height="96"><div><p class="j">Journal of Energy Storage · Vol. 65, 107290</p><span class="pub"><span class="lg" aria-hidden="true"><img src="img/logos/elsevier-c.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>Elsevier</span></div></div><p class="au">M. Hussain, M.K. Khan, M. Pathak · <span class="anrf">ANRF CRG Project</span></p><p class="d">Prismatic cells are encased in a phase-change material that absorbs heat as it melts, analysed with the multi-scale multi-dimensional (MSMD) framework.</p><a class="go" href="https://www.sciencedirect.com/science/article/pii/S2352152X23006874" target="_blank" rel="noopener">Read the paper on ScienceDirect →</a></div><div class="pfig"><svg viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="1" aria-label="Phase change material: prismatic cells encased in a PCM block that melts around each cell">
-<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor" stroke-width=".5" opacity=".35"/></pattern></defs>
-<rect class="draw" x="40" y="60" width="400" height="260" rx="6" fill="url(#hat)"/>
+<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--pc)" stroke-width=".7" opacity=".5"/></pattern></defs>
+<rect x="40" y="60" width="400" height="260" rx="6" fill="var(--pc)" fill-opacity=".08" stroke="none"/><rect class="draw" x="40" y="60" width="400" height="260" rx="6" fill="url(#hat)"/>
 <rect class="pulse" x="60" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:0.0s"/><rect class="draw" x="70" y="100" width="58" height="190" rx="5" style="--d:0.0s;fill:var(--bg2)"/><path d="M84 100v-14h10v14M104 100v-14h10v14" stroke-width=".9"/><path d="M78 120h42" opacity=".35"/><rect class="pulse" x="155" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:0.5s"/><rect class="draw" x="165" y="100" width="58" height="190" rx="5" style="--d:0.15s;fill:var(--bg2)"/><path d="M179 100v-14h10v14M199 100v-14h10v14" stroke-width=".9"/><path d="M173 120h42" opacity=".35"/><rect class="pulse" x="250" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:1.0s"/><rect class="draw" x="260" y="100" width="58" height="190" rx="5" style="--d:0.3s;fill:var(--bg2)"/><path d="M274 100v-14h10v14M294 100v-14h10v14" stroke-width=".9"/><path d="M268 120h42" opacity=".35"/><rect class="pulse" x="345" y="90" width="78" height="210" rx="14" stroke-width=".9" style="animation-delay:1.5s"/><rect class="draw" x="355" y="100" width="58" height="190" rx="5" style="--d:0.44999999999999996s;fill:var(--bg2)"/><path d="M369 100v-14h10v14M389 100v-14h10v14" stroke-width=".9"/><path d="M363 120h42" opacity=".35"/>
 <text x="40" y="44">PCM Matrix</text><text x="440" y="44" text-anchor="end">Melt Front</text><text x="240" y="350" text-anchor="middle">Prismatic Li-ion Cells in Phase-Change Material</text>
 </svg></div></article>
@@ -934,9 +938,9 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 @media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="wrap">
-<div class="top rv"><div><p class="k">The Body of Work</p><h2>Projects, by the Problem They Solve</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Twenty-five projects, courses and industry assignments grouped into four threads. Choose a thread to see its entries.</p></div>
+<div class="top rv"><div><p class="k">The Body of Work</p><h2>Projects, by the Problem They Solve</h2></div><p style="margin:0;color:var(--mute);max-width:52ch">Twenty-six projects, courses and industry assignments in four threads. Choose a thread, or filter by type to see every course, code or project at once.</p></div>
 <div class="themes rv" id="themes" role="tablist" aria-label="Project themes"></div>
-<div class="pane" id="pane" role="tabpanel"></div>
+<div class="pkf" id="pkf" role="toolbar" aria-label="Filter by type"></div><div class="pane" id="pane" role="tabpanel"></div>
 </div></section>
 
 <style>
@@ -1059,7 +1063,7 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 @media (prefers-reduced-motion:reduce){.scene .bloom::before,.scene .wv,.scene .comet,.scene .rad,.scene .tw,.scene .tr,.scene .sh,.scene .bd,.scene .pt,.scene .rays,.scene .rift,.scene .rip,.scene .neb,.scene .fly,.scene .wing,.scene .shoot{animation:none}}
 </style>
 <section id="life"><div class="wrap">
-<div class="lh rv"><p class="k">Life</p><h2>Toward <em>the Light</em></h2></div>
+<div class="lh rv"><p class="k">Life</p><h2>Towards <em>the Light</em></h2></div>
 <div class="scene">
 <svg id="lscene" viewBox="0 0 1000 640" role="img" aria-label="A garden floating in deep space. A pillar of light rises from its centre and tears the sky open, with the name of God shining at its summit. Blossoming trees ring the garden. A man climbs up a bridge of light, enters through an arched door, rests beneath the trees, and returns to kneel in prayer; the nearer he comes, the brighter the light.">
 <defs>
@@ -1143,7 +1147,7 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 </svg><div class="bloom bl1" aria-hidden="true"></div><div class="bloom bl2" aria-hidden="true"></div><div class="bloom bl3" aria-hidden="true"></div>
 
 <svg class="nm" viewBox="0 0 1000 640" aria-hidden="true" style="z-index:2;pointer-events:none"><g><text x="500" y="86" text-anchor="middle" font-size="54" fill="url(#allah)" style="font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif" stroke="#fff6e6" stroke-width="1.2" stroke-opacity=".9" paint-order="stroke">الله</text></g></svg><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
-<div class="lq rv"><blockquote>“God does not play dice with the universe.”</blockquote><cite>Albert Einstein</cite><p>What looks like chance from inside the system is order seen from a height our minds cannot yet reach.</p></div>
+<p class="lcap rv">This is how I spend time with God when I am in distress, or in dreams.</p><div class="lqs"><div class="lq rv"><blockquote>“God does not play dice with the universe.”</blockquote><cite>Albert Einstein</cite><p>What looks like chance from inside the system is order seen from a height our minds cannot yet reach.</p></div><div class="lq rv" style="--d:.12s"><blockquote>“This most beautiful system of the sun, planets, and comets, could only proceed from the counsel and dominion of an intelligent and powerful Being.”</blockquote><cite>Isaac Newton · Principia, General Scholium</cite><p>The man who wrote the laws of motion saw a designer behind them.</p></div></div>
 </div></section>
 <script>
 (function(){
@@ -1277,9 +1281,9 @@ textarea{min-height:130px;resize:vertical}
 <div class="cd">
 <div><span>LinkedIn</span><a class="lnk" href="https://in.linkedin.com/in/mazhar-h" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1-4.96 0 2.48 2.48 0 0 1 4.96 0zM.22 8h4.56v14H.22zM8.34 8h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.62c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.54 1.72-2.54 3.5V22H8.34z"/></svg>in/mazhar-h</a></div>
 <div><span>Email</span><a class="lnk mlk" href="mailto:munnavar016@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zm.9 2.1v.3l8.1 5.6 8.1-5.6v-.3zm0 2.7V16.6h16.2v-6.3L12 15.9z"/></svg>munnavar016@gmail.com</a></div>
-<div><span>Scholar</span><a href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a></div>
-<div><span>Twitter / X</span><a href="https://twitter.com/electrifykosmos" target="_blank" rel="noopener">@electrifykosmos</a></div>
-<div><span>Based in</span><p>Hyderabad, Telangana, India</p></div>
+<div><span>Scholar</span><a class="lnk" href="https://scholar.google.com/citations?user=23cbE5QAAAAJ&hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.92A9.98 9.98 0 0 1 12 10c2.9 0 5.5 1.24 7.16 3.42L24 9.5z"/></svg>Google Scholar profile</a></div>
+<div><span>Twitter / X</span><a class="lnk xl" href="https://twitter.com/electrifykosmos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.48 3.24H4.3z"/></svg>@electrifykosmos</a></div>
+<div><span>Based in</span><p class="lnk loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--cu2)" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Hyderabad, Telangana, India</p></div>
 </div></div>
 <form id="f" class="rv" novalidate>
 <label>Your Name<input id="fn" name="name" autocomplete="name"></label>
@@ -1338,7 +1342,8 @@ const T=[
 ['Kalman-Filter SOC Estimation','Dynamic BESS Systems · SmartHelio, 2025','Industry',''],
 ['SOH Prediction & Fault Detection','Data-Driven Degradation Models · SmartHelio, 2025','Industry',''],
 ['BMS in MATLAB-Simulink','Coding a Battery Management System','Code','https://www.coursera.org/account/accomplishments/verify/ADRCK4VZ6ZAC'],
-['Li-ion Battery Testing & Analysis','Decibels Lab · Micro-Specialization','Course','https://lms.decibelslab.com/certificates/gcyh1s2c5f'],
+['Li-ion Cell Testing & Characterisation','Decibels Lab · Course','Course','https://lms.decibelslab.com/certificates/gcyh1s2c5f'],
+['Li-ion Cells & BMS Algorithms','Decibels Lab · Micro-Specialization','Course','https://lms.decibelslab.com/certificates/bnq2eiipor'],
 ['Battery Management Systems','University of Colorado · Specialization','Course','https://www.coursera.org/account/accomplishments/specialization/U4A9Y8KAEEY8'],
 ['Advances in Battery Technology','Arizona State University · Specialization','Course','https://www.coursera.org/account/accomplishments/specialization/37L7TFW38KNC']]],
 ['heat','Thermal Sciences','The thermal sciences underneath it all: fluids, heat transfer and the solvers that predict them.',[
@@ -1362,24 +1367,31 @@ const T=[
 ['Questioning Reality','Dartmouth College · Philosophy Specialization','Course','']]]];
 $('#themes').innerHTML=T.map((t,i)=>`<button role="tab" id="tb${i}" aria-selected="${!i}" tabindex="${i?-1:0}" data-i="${i}"><b>${t[1]}</b><small>${t[3].length} Entries</small></button>`).join('');
 const pane=$('#pane');
-const showT=i=>{const t=T[i];curT=i;if(subAct&&subFor==='projects')subAct(i);$('#projects').style.setProperty('--tc',TC[i]);$$('#themes button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pane.setAttribute('aria-labelledby','tb'+i);
-pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} Research or Industry Projects · ${t[3].filter(p=>p[2]==='Code').length} Code · ${t[3].filter(p=>p[2]==='Course').length} Courses</small></div><ul class="pl">${t[3].map((p,k)=>{const L=plg(p);return (p[3]?`<li style="--i:${k}"><a class="${L?'lp':''}" href="${p[3]}"${p[3][0]==='#'?'':' target="_blank" rel="noopener"'}>`:`<li style="--i:${k}"><a class="nl ${L?'lp':''}">`)+L+`<b>${p[0]}</b><small>${p[1]}${p[3]&&p[3][0]!=='#'?'<span class="vf">Verify ↗</span>':''}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`}).join('')}</ul>`;
+const prow=(p,k)=>{const L=plg(p);return (p[3]?`<li style="--i:${k}"><a class="${L?'lp':''}" href="${p[3]}"${p[3][0]==='#'?'':' target="_blank" rel="noopener"'}>`:`<li style="--i:${k}"><a class="nl ${L?'lp':''}">`)+L+`<b>${p[0]}</b><small>${p[1]}${p[3]&&p[3][0]!=='#'?'<span class="vf">Verify ↗</span>':''}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`};
+const showT=i=>{const t=T[i];curT=i;$$('#pkf button').forEach((b,j)=>b.setAttribute('aria-pressed',!j));if(subAct&&subFor==='projects')subAct(i);$('#projects').style.setProperty('--tc',TC[i]);$$('#themes button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pane.setAttribute('aria-labelledby','tb'+i);
+pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} Research or Industry Projects · ${t[3].filter(p=>p[2]==='Code').length} Code · ${t[3].filter(p=>p[2]==='Course').length} Courses</small></div><ul class="pl">${t[3].map(prow).join('')}</ul>`;
 requestAnimationFrame(()=>requestAnimationFrame(()=>pane.querySelector('.intro').classList.add('in')));try{localStorage.setItem('mh-t',i)}catch(e){}};
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(+b.dataset.i)});
 $('#themes').addEventListener('keydown',e=>{const c=+document.activeElement.dataset.i;if(isNaN(c))return;let n=c;if(e.key==='ArrowRight')n=(c+1)%T.length;else if(e.key==='ArrowLeft')n=(c+T.length-1)%T.length;else return;showT(n);$('#tb'+n).focus()});
+const allP=T.flatMap(t=>t[3]),KT=[['All',''],['Research','Research'],['Industry','Industry'],['Code','Code'],['Courses','Course']];
+const KD={Research:'Doctoral and funded research on cells, packs and the heat they make.',Industry:'Work delivered on the job, from truck engines to grid-scale storage.',Code:'Solvers, scripts and tools written along the way.',Course:'Certified courses and specializations, each with a link to verify.'};
+$('#pkf').innerHTML=KT.map((k,j)=>`<button type="button" aria-pressed="${!j}" data-k="${k[1]}">${k[0]}<b>${k[1]?allP.filter(p=>p[2]===k[1]).length:allP.length}</b></button>`).join('');
+const showK=k=>{if(!k){showT(curT);return}$$('#pkf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$$('#themes button').forEach(b=>b.setAttribute('aria-selected','false'));const P=allP.filter(p=>p[2]===k);
+pane.innerHTML=`<div class="intro">${icon[k==='Code'?'data':k==='Course'?'heat':k==='Industry'?'mach':'cell']}<p>${KD[k]}</p><small>${P.length} Entries Across All Four Threads</small></div><ul class="pl">${P.map(prow).join('')}</ul>`;requestAnimationFrame(()=>requestAnimationFrame(()=>pane.querySelector('.intro').classList.add('in')))};
+$('#pkf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showK(b.dataset.k)});
 let t0=0;try{t0=+localStorage.getItem('mh-t')||0}catch(e){}showT(t0<T.length?t0:0);
 
 /* journey */
 const L=()=>'';
 const chs=[
-['2006–13','Beginnings','Grounded in Wanaparthy and Hyderabad','School in Wanaparthy and intermediate in Hyderabad, where mathematics and physics first became a habit of asking how machines move and store energy.',
+['2006–13','Beginnings','Grounded in Roots','School in Wanaparthy and intermediate in Hyderabad, where mathematics and physics first became a habit of asking how machines move and store energy.',
 [['2006 – 2011','Secondary Education','Chanakya High School, Wanaparthy.'],['2011 – 2013','Intermediate','NJC, Hyderabad.']]],
 ['2013–17','Foundations','Mechanical Engineering at VNIT Nagpur','Thermodynamics, fluid mechanics and heat transfer, put to work early. Spur-gear failures were traced with fishbone root-cause analysis at Mahindra & Mahindra; as a research intern at VNIT Nagpur, new vertical-axis wind-turbine rotors were modelled in SolidWorks and evaluated with CFD.',
 [['2013 – 2017','B.Tech, VNIT Nagpur','Mechanical Engineering.'],['Apr – Jul 2015','Gear Failure Analysis · Mahindra & Mahindra','Fishbone root-cause and SWOT analysis of spur gears in Alfa Laval Mahindra vehicles.'],['Mar – Aug 2016','VAWT Aerodynamics · VNIT Nagpur','New rotor geometries in SolidWorks; CFD evaluation of vertical-axis wind turbines.'],['2015 – 2017','Machine Learning','Workshop and certification, MNIT Jaipur.']]],
 ['2017–18','Industry','Engine Thermal Integration at VE Commercial Vehicles','Vehicle-level thermal and mechanical integration: front-end accessory drive (FEAD) layout and cooling installation for a mild-hybrid truck, drive-cycle testing of braking air compressors and fan controllers, NVH analysis and engine encapsulation, and FEAD redesign for electric drivetrains, where heat in electrified powertrains became the question.',
 [['May 2017 – Jul 2018','FEAD & Cooling Installation','Mild-hybrid truck; accessory-drive layout and cooling-system installation; EV-FEAD team.'],['2017 – 2018','Drive-Cycle Testing','Braking air compressors and fan controllers under duty cycles.'],['Aug 2017 – Apr 2018','NVH & Encapsulation','Vehicle NVH analysis, engine encapsulation and SMAAT tech support.'],['Feb 2017','Regional Winner','Nationwide connected-vehicles whitepaper competition, VECV Ltd.','','m']]],
 ['2019–21','Thermal Sciences','Mesoscale Heat Transfer at NIT Raipur','From systems to physics: a Lattice Boltzmann solver written in MATLAB for mesoscopic flow and heat-transfer analysis, teaching heat and mass transfer and CFD, and the first hands-on Li-ion cell testing and analysis.',
-[['2019 – 2021','M.Tech, NIT Raipur','Thermal Sciences & Engineering.'],['2019 – 2021','Lattice Boltzmann Solver','MATLAB code for mesoscopic flow and heat transfer.'],['Aug 2019 – Jun 2021','Teaching Assistant','Heat and mass transfer, computational fluid dynamics, sustainability.'],['2017 – 2021','Li-ion Cell Testing','Battery testing and analysis micro-specialization, Decibels Lab.','<a href="https://lms.decibelslab.com/certificates/gcyh1s2c5f" target="_blank" rel="noopener">Verify Certificate ↗</a>']]],
+[['2019 – 2021','M.Tech, NIT Raipur','Thermal Sciences & Engineering.'],['2019 – 2021','Lattice Boltzmann Solver','MATLAB code for mesoscopic flow and heat transfer.'],['Aug 2019 – Jun 2021','Teaching Assistant','Heat and mass transfer, computational fluid dynamics, sustainability.'],['2017 – 2021','Li-ion Cell Testing','Cell testing course and Li-ion cells & BMS algorithms micro-specialization, Decibels Lab.','<a href="https://lms.decibelslab.com/certificates/gcyh1s2c5f" target="_blank" rel="noopener">Course ↗</a><a href="https://lms.decibelslab.com/certificates/bnq2eiipor" target="_blank" rel="noopener">Micro-Specialization ↗</a>']]],
 ['2021–25','The Battery','Electro-Thermal Battery Modeling at IIT Patna','Cell physics coupled to pack cooling. Heat generation is resolved with the MSMD framework (P2D, ECM and NTGK sub-models), PyBaMM (SPM, SPMe) and reduced-order Simulink models; cooling concepts are then sized and compared: nanofluid cold plates under static and dynamic loads, channelled dielectric immersion of high-energy LTO cells, and PCM-encapsulated prismatic packs. The ANRF-funded rig, with a battery cycler, thermal chamber and thermocouple-instrumented modules, takes the work from simulation to measurement.',
 [['2021 – 2025','Electrochemical-Thermal Models','MSMD (P2D, ECM, NTGK), PyBaMM (SPM, SPMe), reduced-order models in MATLAB-Simulink.'],['2022 – 2023','Electrode & Circuit Models','Porous-electrode design and 2RC equivalent-circuit formulations (IHMTC 2023).'],['2023 – 2024','Three Journal Articles','Indirect liquid, immersion and PCM cooling.','<a href="#run">See the Papers →</a>'],['Dec 2023','Prof. S.C. Mishra Award','Best paper, IHMTC 2023.','','m'],['May 2024','ANRF CRG Test Rig','Battery cycler, thermal chamber, thermocouple-instrumented modules; proposal, procurement and build.','<a href="#grant">See the Project →</a>','m'],['Apr 2025','Thesis Submitted','Ph.D., IIT Patna.']]],
 ['2025','Industry, Again','State Estimation at SmartHelio','From thermal design to battery intelligence for solar-plus-storage: Kalman-filter state-of-charge estimators for dynamic BESS duty, data-driven state-of-health models with early detection of cell imbalance and faults, and automated PV–BESS performance and health reporting from SQL and Azure data.',
