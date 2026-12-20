@@ -111,7 +111,25 @@ radial-gradient(45% 45% at 18% 70%,rgba(70,60,110,calc(.07 - .03*var(--a))),tran
 #intro.lift .snd{opacity:0;pointer-events:none}
 .intro #top *,.intro #top *::before,.intro #top *::after{animation-play-state:paused!important}
 </style>
-<div id="intro" aria-hidden="true"><div class="pn" style="left:0"></div><div class="pn" style="left:calc(100%/6)"></div><div class="pn" style="left:calc(200%/6)"></div><div class="pn" style="left:calc(300%/6)"></div><div class="pn" style="left:calc(400%/6)"></div><div class="pn" style="left:calc(500%/6)"></div>
+<style>
+#intro .snd{transform:translateX(calc(-100% - 6px))!important}
+#intro .irp{position:absolute;left:50%;bottom:44px;margin-left:6px;z-index:4;background:rgba(24,16,12,.72);display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(216,154,98,.35);border-radius:99px;color:#e9c9a4;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;animation:ifade .8s .9s forwards;transition:border-color .3s,color .3s,background .3s}
+#intro .irp:hover{border-color:#d89a62;color:#fff3e4;background:rgba(216,154,98,.08)}
+#intro .irp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ifade{to{opacity:1}}
+#intro.lift .irp{visibility:hidden}
+#intro .snd.ask{animation:askp 1.8s ease-in-out infinite}@keyframes askp{50%{box-shadow:0 0 0 8px rgba(216,154,98,.12),0 0 24px rgba(255,200,140,.25);color:#fff3e4}}
+#intro .rip{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#intro .rip i{position:absolute;left:var(--x,50%);top:var(--y,40%);width:0;height:0;border-radius:50%;border:1.5px solid rgba(255,226,180,.75);box-shadow:0 0 24px rgba(255,200,140,.35),inset 0 0 40px rgba(255,200,140,.12);opacity:0;transform:translate(-50%,-50%)}
+#intro.rp .rip i{animation:ripw 2.1s cubic-bezier(.16,.7,.3,1) forwards}
+#intro.rp .rip i:nth-child(2){animation-delay:.18s;border-width:1px}
+#intro.rp .rip i:nth-child(3){animation-delay:.36s;border-width:.8px}
+@keyframes ripw{0%{opacity:.95;width:0;height:0}70%{opacity:.3}100%{opacity:0;width:300vmax;height:300vmax}}
+#intro.rp .in{animation:quake .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes quake{0%{scale:1;filter:none}12%{scale:1.018;filter:brightness(1.35)}35%{scale:.994}60%{scale:1.006}100%{scale:1;filter:none}}
+#intro.rp .amb{animation:ampl 1.6s ease-out}@keyframes ampl{10%{filter:brightness(2.2)}100%{filter:none}}
+@media(prefers-reduced-motion:reduce){#intro.rp .rip i,#intro.rp .in,#intro.rp .amb{animation:none}}
+</style><div id="intro" aria-hidden="true"><div class="pn" style="left:0"></div><div class="pn" style="left:calc(100%/6)"></div><div class="pn" style="left:calc(200%/6)"></div><div class="pn" style="left:calc(300%/6)"></div><div class="pn" style="left:calc(400%/6)"></div><div class="pn" style="left:calc(500%/6)"></div>
 <div class="amb" aria-hidden="true"></div><div class="in"><div class="istage"><svg viewBox="0 -40 800 550">
 <defs>
 <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0710"/><stop offset=".65" stop-color="#1a1118"/><stop offset="1" stop-color="#33200f"/></linearGradient>
@@ -198,11 +216,11 @@ radial-gradient(45% 45% at 18% 70%,rgba(70,60,110,calc(.07 - .03*var(--a))),tran
 <rect id="hveil" x="0" y="-40" width="800" height="550" fill="#040208" opacity=".62"/>
 <circle id="hring" cx="400" cy="112" r="0" fill="none" stroke="#ffe3b0" stroke-width="2" opacity="0"/>
 <circle id="hring2" cx="400" cy="112" r="0" fill="none" stroke="#ffd08a" stroke-width="26" opacity="0"/>
-<defs><radialGradient id="hdiv" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9bf" stop-opacity=".5"/><stop offset=".5" stop-color="#f3c27e" stop-opacity=".14"/><stop offset="1" stop-color="#e0904c" stop-opacity="0"/></radialGradient><linearGradient id="hray" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d2" stop-opacity=".22"/><stop offset="1" stop-color="#fff0d2" stop-opacity="0"/></linearGradient></defs><g id="hrays" opacity="0"><path d="M800 -40 L620 -40 L430 120 L470 150Z" fill="url(#hray)"/><path d="M800 -40 L800 40 L520 160 L500 130Z" fill="url(#hray)"/><path d="M780 -40 L700 -40 L455 140Z" fill="url(#hray)"/></g><g transform="rotate(-17 400 112)"><g id="hG"><ellipse id="haura" cx="628.0" cy="102.0" rx="260.0" ry="110.0" fill="url(#hdiv)" opacity=".0"/><g id="hGr"><image href="img/intro/god.webp" x="398.8" y="2.8" width="522.0" height="165.0"/></g></g><g id="hA"><g id="hAr"><image href="img/intro/adam.webp" x="-117.2" y="56.8" width="520.8" height="150.0"/></g></g></g>
+<defs><radialGradient id="hdiv" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9bf" stop-opacity=".5"/><stop offset=".5" stop-color="#f3c27e" stop-opacity=".14"/><stop offset="1" stop-color="#e0904c" stop-opacity="0"/></radialGradient><linearGradient id="hray" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d2" stop-opacity=".22"/><stop offset="1" stop-color="#fff0d2" stop-opacity="0"/></linearGradient></defs><g id="hrays" opacity="0"><path d="M800 -40 L620 -40 L430 120 L470 150Z" fill="url(#hray)"/><path d="M800 -40 L800 40 L520 160 L500 130Z" fill="url(#hray)"/><path d="M780 -40 L700 -40 L455 140Z" fill="url(#hray)"/></g><g transform="rotate(-17 400 112)"><g id="hG"><ellipse id="haura" cx="628.0" cy="102.0" rx="260.0" ry="110.0" fill="url(#hdiv)" opacity=".0"/><g id="hGr"><image href="img/intro/god.webp" x="398.8" y="2.8" width="522.0" height="165.0"/></g></g><g id="hA"><g id="hAr"><image href="img/intro/adam.webp" x="-117.2" y="38.8" width="520.8" height="183.0"/></g></g></g>
 <circle id="hglow" cx="400" cy="112" r="60" fill="url(#iglo)" opacity="0"/>
 <path id="hbolt" d="" fill="none" stroke="#fffaf0" stroke-width="1.1" stroke-linecap="round" opacity="0"/>
 </svg></div>
-<div class="nm"></div><div class="tg">Battery Modeling · Thermal Systems · State Estimation</div></div><div class="sk">Tap to skip</div><button class="snd" type="button" aria-pressed="false" aria-label="Play the intro with sound"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span></button></div>
+<div class="nm"></div><div class="tg">Battery Modeling · Thermal Systems · State Estimation</div></div><div class="sk">Tap to skip</div><button class="snd" type="button" aria-pressed="false" aria-label="Play the intro with sound"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span></button><button class="irp" type="button" aria-label="Replay the intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></svg><span>Replay</span></button><div class="rip" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <script>(function(){var d=document.documentElement,el=document.getElementById('intro');if(!el)return;if(d.className.indexOf('intro')<0){el.parentNode.removeChild(el);return;}
 var Q=function(s){return el.querySelector(s)},NS='http://www.w3.org/2000/svg';
 var nm=Q('.nm'),k=0;[['Mazhar',0],['Hussain',1]].forEach(function(w,wi){if(wi){var sp=document.createElement('span');sp.className='sp';nm.appendChild(sp);}w[0].split('').forEach(function(c){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(k*.035)+'s';if(w[1])s.className='g';k++;nm.appendChild(s);});});
@@ -388,9 +406,16 @@ if(sndB){['pointerdown','touchstart','mousedown'].forEach(function(ev){sndB.addE
   sndB.classList.add('on');sndB.setAttribute('aria-pressed','true');sndB.querySelector('span').textContent='Sound on';
   /* replay the story from the start so the music lines up with it */
   t0=null;named=false;lastArc=-1;el.classList.remove('named');clearTimeout(ftm);ftm=setTimeout(fin,11000)})}
+var rpB=Q('.irp');function sndOn(){sndB.classList.remove('ask');sndB.classList.add('on');sndB.setAttribute('aria-pressed','true');sndB.querySelector('span').textContent='Sound on'}
+if(rpB){['pointerdown','touchstart','mousedown'].forEach(function(ev){rpB.addEventListener(ev,function(e){e.stopPropagation()},{passive:true})});
+ rpB.addEventListener('click',function(e){e.stopPropagation();if(done)return;var on=!!ac;if(on){quiet();try{score()}catch(err){}}
+  t0=null;named=false;lastArc=-1;el.classList.remove('named','rp');void el.offsetWidth;clearTimeout(ftm);ftm=setTimeout(fin,on?11000:9600)})}
 function fin(){if(done)return;done=true;cancelAnimationFrame(raf);quiet();el.classList.add('lift');[].slice.call(el.querySelectorAll('.pn')).forEach(function(p,i){p.style.transitionDelay=(.12+Math.abs(i-2.5)*.06)+'s'});
  setTimeout(function(){el.classList.add('open');d.classList.remove('intro');},200);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);window.dispatchEvent(new Event('scroll'));},1500);}
-raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEventListener('keydown',function kd(e){if(e.target===sndB)return;if(e.key==='Escape'||e.key===' '||e.key==='Enter'){document.removeEventListener('keydown',kd);fin()}});var ftm=setTimeout(fin,9600);})();</script>
+raf=requestAnimationFrame(frame);
+/* try to start with sound; browsers that need a tap first show a gentle prompt instead */
+if(AC&&sndB){try{ac=new AC();if(ac.state==='running'){ac.close();ac=null;score();sndOn();clearTimeout(ftm);setTimeout(function(){if(!done){clearTimeout(ftm);ftm=setTimeout(fin,9600)}},0)}else{var pr=ac;ac=null;pr.resume().then(function(){if(pr.state==='running'&&!done&&!ac){pr.close();score();sndOn()}}).catch(function(){});setTimeout(function(){if(!ac&&!done){try{pr.close()}catch(e){}sndB.classList.add('ask');sndB.querySelector('span').textContent='Tap for Sound'}},400)}}catch(e){}}
+el.addEventListener('click',fin);document.addEventListener('keydown',function kd(e){if(e.target===sndB)return;if(e.key==='Escape'||e.key===' '||e.key==='Enter'){document.removeEventListener('keydown',kd);fin()}});var ftm=setTimeout(fin,9600);})();</script>
 
 
 <style>
@@ -413,7 +438,8 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 @media(max-width:700px){#nav .nm{display:none}#nav ul{margin:0 auto}#nav ul a{padding:12px 8px;font-size:13px}#nav ul a::after{left:8px;right:8px}#nav li:nth-child(5){display:none}}
 </style>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;var a=el.querySelector('.amb'),v=el.querySelector('#hveil'),g=el.querySelector('#hglow');if(!a||!v)return;
-function tk(){if(!el.isConnected)return;var vo=+v.getAttribute('opacity'),go=g?+g.getAttribute('opacity')||0:0;a.style.setProperty('--a',Math.max(0,Math.min(1,1-vo/.62)).toFixed(3));a.style.setProperty('--f',Math.max(go,0).toFixed(3));requestAnimationFrame(tk)}requestAnimationFrame(tk)})();</script><div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="cb" cx="14" cy="14" r="11"/><circle class="cf" cx="14" cy="14" r="11" pathLength="100" transform="rotate(-90 14 14)"/><path class="cz" d="M14.9 8.6 11.6 14h2.3l-.8 5.4 3.4-5.6h-2.4z"/></svg></div>
+var rip=el.querySelector('.rip'),armed=1;function tk(){if(!el.isConnected)return;var vo=+v.getAttribute('opacity'),go=g?+g.getAttribute('opacity')||0:0;
+if(go<.02)armed=1;if(armed&&go>.12&&rip){armed=0;var b=g.getBoundingClientRect();rip.style.setProperty('--x',(b.left+b.width/2)+'px');rip.style.setProperty('--y',(b.top+b.height/2)+'px');el.classList.remove('rp');void el.offsetWidth;el.classList.add('rp')}a.style.setProperty('--a',Math.max(0,Math.min(1,1-vo/.62)).toFixed(3));a.style.setProperty('--f',Math.max(go,0).toFixed(3));requestAnimationFrame(tk)}requestAnimationFrame(tk)})();</script><div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="cb" cx="14" cy="14" r="11"/><circle class="cf" cx="14" cy="14" r="11" pathLength="100" transform="rotate(-90 14 14)"/><path class="cz" d="M14.9 8.6 11.6 14h2.3l-.8 5.4 3.4-5.6h-2.4z"/></svg></div>
 <nav id="nav"><div class="wrap">
 <a class="nm" href="#top">Mazhar Hussain</a>
 <ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers"><span class="lgt">Publications</span><span class="sh">Papers</span></a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#life">Life</a></li><li><a href="#contact">Contact</a></li></ul>
