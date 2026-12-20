@@ -43,12 +43,12 @@ section{padding:clamp(80px,11vw,140px) 0}
 .aur i:nth-child(3){background:radial-gradient(circle,color-mix(in srgb,var(--ac) 40%,transparent),transparent 65%);left:0;top:45%;animation-duration:28s;animation-delay:-13s}
 @keyframes float{50%{transform:translate(-9vmax,7vmax) scale(1.18)}100%{transform:translate(7vmax,-5vmax) scale(.88)}}
 @keyframes sheen{to{background-position:-200% 0}}
-#cur{position:fixed;left:0;top:0;width:36px;height:18px;margin:14px 0 0 10px;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s}
-#cur svg{width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.2,.65,.2,1)}
-#cur .cb{fill:color-mix(in srgb,var(--bg) 70%,transparent);stroke:var(--cu1);stroke-width:1.4}#cur .ct{fill:var(--cu1)}
-#cur .cf{fill:var(--cu2);transform-box:fill-box;transform-origin:left center;transform:scaleX(var(--soc,.12));transition:transform .4s,fill .3s}
-#cur .cz{fill:#fff;opacity:0;transition:opacity .25s}
-#cur.big svg{transform:scale(1.35) rotate(-8deg)}#cur.big .cf{transform:scaleX(1);fill:var(--cu1)}#cur.big .cz{opacity:1}
+
+
+
+
+
+
 .spk{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--cu2);pointer-events:none;z-index:39;animation:spk .55s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--sx),var(--sy)) scale(.2);opacity:0}}
 @media (pointer:coarse){#cur{display:none}}
@@ -378,7 +378,7 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 #nav ul a:hover,#nav ul a.on{color:var(--ink)}#nav ul a.on::after{transform:none}
 @media(max-width:700px){#nav .nm{display:none}#nav ul{margin:0 auto}#nav ul a{padding:12px 8px;font-size:13px}#nav ul a::after{left:8px;right:8px}#nav li:nth-child(5){display:none}}
 </style>
-<div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="cb" cx="12" cy="12" r="10"/><circle class="cf" cx="12" cy="12" r="10" pathLength="100"/><path class="cz" d="M13.1 5.6 8.6 12.6h3.2l-1 5.8 4.7-7.2h-3.3z"/></svg></div>
+<div id="bar"><i class="bk"></i><i class="bf"></i><i class="bh"></i></div><div id="cur" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="cb" cx="14" cy="14" r="11"/><circle class="cf" cx="14" cy="14" r="11" pathLength="100" transform="rotate(-90 14 14)"/><path class="cz" d="M14.9 8.6 11.6 14h2.3l-.8 5.4 3.4-5.6h-2.4z"/></svg></div>
 <nav id="nav"><div class="wrap">
 <a class="nm" href="#top">Mazhar Hussain</a>
 <ul><li><a href="#glance">Snapshot</a></li><li><a href="#papers"><span class="lgt">Publications</span><span class="sh">Papers</span></a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#voices">Testimonials</a></li><li><a href="#life">Life</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -557,11 +557,23 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 .lqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}@media(max-width:860px){.lqs{grid-template-columns:minmax(0,1fr)}}
 .cd .lnk svg{width:15px;height:15px}.cd .xl svg{color:var(--ink)}.cd p.lnk{display:flex;align-items:center;gap:8px}.cd p.lnk svg{width:16px;height:16px}
 .pkf{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pkf button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);transition:all .3s}.pkf button b{font-weight:500;font-size:11px;opacity:.7}.pkf button:hover{color:var(--ink);border-color:var(--cu2)}.pkf button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}.pkf button:focus-visible{outline:1px solid var(--cu2)}
-#cur{width:24px;height:24px;margin:14px 0 0 12px}
-#cur .cb{fill:color-mix(in srgb,var(--bg) 78%,transparent);stroke:color-mix(in srgb,var(--cu2) 30%,transparent);stroke-width:1.2}
-#cur .cf{fill:none;stroke:var(--cu2);stroke-width:2;stroke-linecap:round;stroke-dasharray:100px;stroke-dashoffset:calc((1 - var(--soc,.12)) * 100px);transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .4s,stroke .3s}
-#cur .cz{fill:var(--cu2);opacity:.7;transition:opacity .25s,fill .25s}
-#cur.big svg{transform:scale(1.35)}#cur.big .cf{stroke-dashoffset:0;stroke:var(--cu1)}#cur.big .cz{opacity:1;fill:var(--cu1)}
+#cur{position:fixed;left:0;top:0;width:28px;height:28px;margin:12px 0 0 12px;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s}
+#cur svg{width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.2,.65,.2,1)}
+#cur .cb{fill:none;stroke:var(--cu2);stroke-opacity:.22;stroke-width:1.4}
+#cur .cf{fill:none;stroke:var(--cu2);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:calc((1 - var(--soc,.12)) * 100);transition:stroke-dashoffset .4s}
+#cur .cz{fill:var(--cu2);opacity:.55;transition:opacity .25s}
+#cur.big svg{transform:scale(1.2)}#cur.big .cz{opacity:1}
+@media(pointer:coarse){#cur{display:none}}
+.cue{vertical-align:top;height:36px}.rply{vertical-align:top;height:36px;margin-top:34px}
+.lgp{margin-top:26px}.lgp small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.lgp .lang{margin-top:0;display:flex;flex-wrap:wrap;gap:4px 26px}
+.ln{position:relative;display:inline-grid;font:300 clamp(28px,3vw,38px)/1.25 var(--serif);cursor:default;outline:none}
+.ln>span{grid-area:1/1;transition:opacity .6s,transform .6s,filter .6s}
+.ln .en{opacity:0;transform:translateY(8px);filter:blur(3px);font-style:italic;color:var(--cu2)}
+.ln:is(:hover,:focus-visible,.sw) .nv{opacity:0;transform:translateY(-8px);filter:blur(3px)}
+.ln:is(:hover,:focus-visible,.sw) .en{opacity:1;transform:none;filter:none}
+.lgp:first-of-type .ln .nv{color:var(--ink)}.lgp .ln:nth-child(even) .nv{color:var(--mute)}
+.lqs .lq blockquote{font-size:clamp(20px,2.1vw,28px);line-height:1.4}.lqs{row-gap:clamp(28px,4vw,48px)}
 .bkc{margin:0 0 clamp(56px,8vw,96px)}.bkh{margin-bottom:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}.bkh h3{font-size:clamp(28px,3.4vw,44px);margin:8px 0 0}
 .bkp .pfig svg{max-height:400px}
 
@@ -1019,7 +1031,7 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 </style>
 <section id="toolkit" style="border-top:1px solid var(--line)"><div class="wrap tk">
 <div class="rv"><p class="k">Tools of the Trade</p><h2>Software</h2><div class="sk" id="sk"></div></div>
-<div><div class="rv"><p class="k">Spoken</p><div class="lang"><b>English</b><b>Hindi</b><b>Telugu</b><b>Urdu</b></div></div>
+<div><div class="rv"><p class="k">Spoken</p><div class="lgp"><small>Mother Tongue</small><div class="lang"><span class="ln" tabindex="0" lang="te" data-en="Telugu" aria-label="Telugu"><span class="nv">తెలుగు</span><span class="en" aria-hidden="true">Telugu</span></span><span class="ln" tabindex="0" lang="ur" dir="rtl" data-en="Urdu" aria-label="Urdu"><span class="nv">اردو</span><span class="en" aria-hidden="true">Urdu</span></span><span class="ln" tabindex="0" lang="dcc" dir="rtl" data-en="Dakhni" aria-label="Dakhni"><span class="nv">دکنی</span><span class="en" aria-hidden="true">Dakhni</span></span></div></div><div class="lgp"><small>Speak, Read & Write</small><div class="lang"><span class="ln" tabindex="0" lang="en" data-en="English" aria-label="English"><span class="nv">English</span><span class="en" aria-hidden="true">English</span></span><span class="ln" tabindex="0" lang="hi" data-en="Hindi" aria-label="Hindi"><span class="nv">हिन्दी</span><span class="en" aria-hidden="true">Hindi</span></span><span class="ln" tabindex="0" lang="te" data-en="Telugu" aria-label="Telugu"><span class="nv">తెలుగు</span><span class="en" aria-hidden="true">Telugu</span></span><span class="ln" tabindex="0" lang="ur" dir="rtl" data-en="Urdu" aria-label="Urdu"><span class="nv">اردو</span><span class="en" aria-hidden="true">Urdu</span></span></div></div><div class="lgp"><small>Read</small><div class="lang"><span class="ln" tabindex="0" lang="kn" data-en="Kannada" aria-label="Kannada"><span class="nv">ಕನ್ನಡ</span><span class="en" aria-hidden="true">Kannada</span></span><span class="ln" tabindex="0" lang="ar" dir="rtl" data-en="Arabic" aria-label="Arabic"><span class="nv">العربية</span><span class="en" aria-hidden="true">Arabic</span></span></div></div><div class="lgp"><small>Learning</small><div class="lang"><span class="ln" tabindex="0" lang="es" data-en="Spanish" aria-label="Spanish"><span class="nv">Español</span><span class="en" aria-hidden="true">Spanish</span></span></div></div></div>
 </div>
 </div></section>
 
@@ -1147,7 +1159,7 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 </svg><div class="bloom bl1" aria-hidden="true"></div><div class="bloom bl2" aria-hidden="true"></div><div class="bloom bl3" aria-hidden="true"></div>
 
 <svg class="nm" viewBox="0 0 1000 640" aria-hidden="true" style="z-index:2;pointer-events:none"><g><text x="500" y="86" text-anchor="middle" font-size="54" fill="url(#allah)" style="font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif" stroke="#fff6e6" stroke-width="1.2" stroke-opacity=".9" paint-order="stroke">الله</text></g></svg><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
-<p class="lcap rv">This is how I spend time with God when I am in distress, or in dreams.</p><div class="lqs"><div class="lq rv"><blockquote>“God does not play dice with the universe.”</blockquote><cite>Albert Einstein</cite><p>What looks like chance from inside the system is order seen from a height our minds cannot yet reach.</p></div><div class="lq rv" style="--d:.12s"><blockquote>“This most beautiful system of the sun, planets, and comets, could only proceed from the counsel and dominion of an intelligent and powerful Being.”</blockquote><cite>Isaac Newton · Principia, General Scholium</cite><p>The man who wrote the laws of motion saw a designer behind them.</p></div></div>
+<p class="lcap rv">This is how I spend time with God when I am in distress, or in dreams.</p><div class="lqs"><div class="lq rv" style="--d:0.0s"><blockquote>“God does not play dice with the universe.”</blockquote><cite>Albert Einstein</cite><p>What looks like chance from inside the system is order seen from a height our minds cannot yet reach.</p></div><div class="lq rv" style="--d:0.1s"><blockquote>“I seem to have been only like a boy playing on the seashore… whilst the great ocean of truth lay all undiscovered before me.”</blockquote><cite>Isaac Newton</cite><p>The man who gave us gravity and calculus measured his life’s work against an ocean he never crossed.</p></div><div class="lq rv" style="--d:0.2s"><blockquote>“Science cannot solve the ultimate mystery of nature. And that is because, in the last analysis, we ourselves are a part of the mystery that we are trying to solve.”</blockquote><cite>Max Planck · Where Is Science Going?</cite><p>The founder of quantum theory saw the observer folded into the very thing observed.</p></div><div class="lq rv" style="--d:0.3s"><blockquote>“The last proceeding of reason is to recognise that there is an infinity of things which are beyond it.”</blockquote><cite>Blaise Pascal · Pensées</cite><p>Reason, followed all the way, is what shows us where reason ends.</p></div></div>
 </div></section>
 <script>
 (function(){
@@ -1424,6 +1436,9 @@ vq.addEventListener('scroll',()=>{vi=Math.round(vq.scrollLeft/vq.clientWidth);sh
 const SKL={"CAD: ProE": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/d/df/PTC_Creo_logo.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "ANSYS": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"img/logos/ansys.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "STAR-CCM+": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"img/logos/siemens.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "Python": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"img/logos/python.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "MATLAB": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Matlab_Logo.png/250px-Matlab_Logo.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "TecPlot, LaTeX": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"img/logos/latex.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "MS Tools": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"img/logos/microsoft.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "COMSOL": "<span class=\"lg\" aria-hidden=\"true\"><img src=\"img/logos/comsol.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>", "OpenFOAM": "<span class=\"lg w\" aria-hidden=\"true\"><img src=\"img/logos/openfoam.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"></span>"};
 $('#sk').innerHTML=[['CAD: ProE',70],['ANSYS',70],['STAR-CCM+',70],['Python',60],['MATLAB',60],['TecPlot, LaTeX',60],['MS Tools',60],['COMSOL',30],['OpenFOAM',20]].map((s,i)=>`<div><b style="font-weight:500">${SKL[s[0]]||''}${s[0]}</b><span>${s[1]}%</span><i style="--w:${s[1]}%;--d:${i*.08}s"></i></div>`).join('');
 
+
+/* languages: native script, flip to English for 2s in turn */
+{const lns=$$('.ln');if(lns.length&&!still){let k=0;setInterval(()=>{const e=lns[k%lns.length];e.classList.add('sw');setTimeout(()=>e.classList.remove('sw'),2000);k++},2600)}}
 /* contact */
 $('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),em=$('#fe').value.trim(),m=$('#fm').value.trim();
 if(!n||!m||!/.+@.+\..+/.test(em)){$('#fs').textContent='Please add your name, a valid email and a message.';return}
