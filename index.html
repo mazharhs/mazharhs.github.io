@@ -551,6 +551,8 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 .lg img[src$="ansys.svg"],.lg img[src$="siemens.svg"],.lg img[src$="comsol.svg"],.lg img[src$="mahindra.svg"],.lg img[src$="serb.png"],.lg.ibm img{width:80%;height:80%}
 .lg img[src$="gtsuite.png"],.lg img[src$="github.svg"]{width:60%;height:60%}
 .lg img[src$="volvo.svg"],.lg img[src$="orcid.svg"],.lg img[src$="smarthelio.svg"],.lg img[src$="python.svg"],.lg img[src$="tensorflow.svg"],.lg img[src$="latex.svg"],.lg img[src$="elsevier-c.svg"]{width:64%;height:64%}
+.pl .vf{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);border-radius:99px;font-size:11px;line-height:18px;color:var(--tc);transition:background .3s,color .3s}.pl a:hover .vf{background:var(--tc);color:var(--bg)}
+.lg img[src$="iitp.png"],.lg img[src$="vnit.png"],.lg img[src$="nitrr.png"],.lg img[src$="mnit.png"],.lg img[src$="amu.png"],.lg img[src$="chanakya.png"],.lg img[src$="narayana.png"]{width:82%;height:82%}
 .bkc{margin:0 0 clamp(56px,8vw,96px)}.bkh{margin-bottom:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}.bkh h3{font-size:clamp(28px,3.4vw,44px);margin:8px 0 0}
 .bkp .pfig svg{max-height:400px}
 
@@ -1335,10 +1337,10 @@ const T=[
 ['ANRF CRG: Robust BTMS for EVs','Funded Project, 2024–27 · Experimental Setup, Proposal, Procurement','Research','#grant'],
 ['Kalman-Filter SOC Estimation','Dynamic BESS Systems · SmartHelio, 2025','Industry',''],
 ['SOH Prediction & Fault Detection','Data-Driven Degradation Models · SmartHelio, 2025','Industry',''],
-['BMS in MATLAB-Simulink','Coding a Battery Management System','Code',''],
-['Li-ion Battery Testing & Analysis','Decibels Lab · Micro-Specialization','Course',''],
-['Battery Management Systems','University of Colorado · Specialization','Course',''],
-['Advances in Battery Technology','Arizona State University · Specialization','Course','']]],
+['BMS in MATLAB-Simulink','Coding a Battery Management System','Code','https://www.coursera.org/account/accomplishments/verify/ADRCK4VZ6ZAC'],
+['Li-ion Battery Testing & Analysis','Decibels Lab · Micro-Specialization','Course','https://lms.decibelslab.com/certificates/gcyh1s2c5f'],
+['Battery Management Systems','University of Colorado · Specialization','Course','https://www.coursera.org/account/accomplishments/specialization/U4A9Y8KAEEY8'],
+['Advances in Battery Technology','Arizona State University · Specialization','Course','https://www.coursera.org/account/accomplishments/specialization/37L7TFW38KNC']]],
 ['heat','Thermal Sciences','The thermal sciences underneath it all: fluids, heat transfer and the solvers that predict them.',[
 ['Lattice Boltzmann Method','Source Code in MATLAB for Mesoscopic Analysis · NIT Raipur','Research',''],
 ['CFD of Finned Heat Sinks','Modeling & Simulation','Research',''],
@@ -1352,16 +1354,16 @@ const T=[
 ['data','Data & Computation','Numerical methods, optimisation, learning and production reporting, with one detour into philosophy.',[
 ['Scientific Computing with Python','NumPy and SciPy','Code',''],
 ['Metaheuristics in Python & MATLAB','Optimization on Datasets','Code',''],
-['Mathematics for Machine Learning','Imperial College London · Specialization','Course',''],
-['Machine Learning','IBM · Professional Certificate','Course',''],
-['Data Science','IBM · Professional Certificate','Course',''],
+['Mathematics for Machine Learning','Imperial College London · Specialization','Course','https://www.coursera.org/account/accomplishments/specialization/MXMQZDO33IMK'],
+['Machine Learning','IBM · Specialization','Course','https://www.coursera.org/account/accomplishments/specialization/G7Y781S1J60M'],
+['Data Science','IBM · Professional Certificate','Course','https://www.coursera.org/account/accomplishments/professional-cert/TPXZQVGK9YVK'],
 ['Automated PV–BESS KPI Reports','Performance & Health Reports from SQL/Azure · SmartHelio, 2025','Industry',''],
 ['Web Development','Building on GitHub Pages','Code',''],
 ['Questioning Reality','Dartmouth College · Philosophy Specialization','Course','']]]];
 $('#themes').innerHTML=T.map((t,i)=>`<button role="tab" id="tb${i}" aria-selected="${!i}" tabindex="${i?-1:0}" data-i="${i}"><b>${t[1]}</b><small>${t[3].length} Entries</small></button>`).join('');
 const pane=$('#pane');
 const showT=i=>{const t=T[i];curT=i;if(subAct&&subFor==='projects')subAct(i);$('#projects').style.setProperty('--tc',TC[i]);$$('#themes button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pane.setAttribute('aria-labelledby','tb'+i);
-pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} Research or Industry Projects · ${t[3].filter(p=>p[2]==='Code').length} Code · ${t[3].filter(p=>p[2]==='Course').length} Courses</small></div><ul class="pl">${t[3].map((p,k)=>{const L=plg(p);return (p[3]&&p[3][0]==='#'?`<li style="--i:${k}"><a class="${L?'lp':''}" href="${p[3]}">`:`<li style="--i:${k}"><a class="nl ${L?'lp':''}">`)+L+`<b>${p[0]}</b><small>${p[1]}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`}).join('')}</ul>`;
+pane.innerHTML=`<div class="intro">${icon[t[0]]}<p>${t[2]}</p><small>${t[3].filter(p=>p[2]==='Research'||p[2]==='Industry').length} Research or Industry Projects · ${t[3].filter(p=>p[2]==='Code').length} Code · ${t[3].filter(p=>p[2]==='Course').length} Courses</small></div><ul class="pl">${t[3].map((p,k)=>{const L=plg(p);return (p[3]?`<li style="--i:${k}"><a class="${L?'lp':''}" href="${p[3]}"${p[3][0]==='#'?'':' target="_blank" rel="noopener"'}>`:`<li style="--i:${k}"><a class="nl ${L?'lp':''}">`)+L+`<b>${p[0]}</b><small>${p[1]}${p[3]&&p[3][0]!=='#'?'<span class="vf">Verify ↗</span>':''}</small><em class="${p[2]==='Research'?'r':''}">${p[2]}</em></a></li>`}).join('')}</ul>`;
 requestAnimationFrame(()=>requestAnimationFrame(()=>pane.querySelector('.intro').classList.add('in')));try{localStorage.setItem('mh-t',i)}catch(e){}};
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(+b.dataset.i)});
 $('#themes').addEventListener('keydown',e=>{const c=+document.activeElement.dataset.i;if(isNaN(c))return;let n=c;if(e.key==='ArrowRight')n=(c+1)%T.length;else if(e.key==='ArrowLeft')n=(c+T.length-1)%T.length;else return;showT(n);$('#tb'+n).focus()});
@@ -1377,7 +1379,7 @@ const chs=[
 ['2017–18','Industry','Engine Thermal Integration at VE Commercial Vehicles','Vehicle-level thermal and mechanical integration: front-end accessory drive (FEAD) layout and cooling installation for a mild-hybrid truck, drive-cycle testing of braking air compressors and fan controllers, NVH analysis and engine encapsulation, and FEAD redesign for electric drivetrains, where heat in electrified powertrains became the question.',
 [['May 2017 – Jul 2018','FEAD & Cooling Installation','Mild-hybrid truck; accessory-drive layout and cooling-system installation; EV-FEAD team.'],['2017 – 2018','Drive-Cycle Testing','Braking air compressors and fan controllers under duty cycles.'],['Aug 2017 – Apr 2018','NVH & Encapsulation','Vehicle NVH analysis, engine encapsulation and SMAAT tech support.'],['Feb 2017','Regional Winner','Nationwide connected-vehicles whitepaper competition, VECV Ltd.','','m']]],
 ['2019–21','Thermal Sciences','Mesoscale Heat Transfer at NIT Raipur','From systems to physics: a Lattice Boltzmann solver written in MATLAB for mesoscopic flow and heat-transfer analysis, teaching heat and mass transfer and CFD, and the first hands-on Li-ion cell testing and analysis.',
-[['2019 – 2021','M.Tech, NIT Raipur','Thermal Sciences & Engineering.'],['2019 – 2021','Lattice Boltzmann Solver','MATLAB code for mesoscopic flow and heat transfer.'],['Aug 2019 – Jun 2021','Teaching Assistant','Heat and mass transfer, computational fluid dynamics, sustainability.'],['2017 – 2021','Li-ion Cell Testing','Battery testing and analysis micro-specialization, Decibels Lab.']]],
+[['2019 – 2021','M.Tech, NIT Raipur','Thermal Sciences & Engineering.'],['2019 – 2021','Lattice Boltzmann Solver','MATLAB code for mesoscopic flow and heat transfer.'],['Aug 2019 – Jun 2021','Teaching Assistant','Heat and mass transfer, computational fluid dynamics, sustainability.'],['2017 – 2021','Li-ion Cell Testing','Battery testing and analysis micro-specialization, Decibels Lab.','<a href="https://lms.decibelslab.com/certificates/gcyh1s2c5f" target="_blank" rel="noopener">Verify Certificate ↗</a>']]],
 ['2021–25','The Battery','Electro-Thermal Battery Modeling at IIT Patna','Cell physics coupled to pack cooling. Heat generation is resolved with the MSMD framework (P2D, ECM and NTGK sub-models), PyBaMM (SPM, SPMe) and reduced-order Simulink models; cooling concepts are then sized and compared: nanofluid cold plates under static and dynamic loads, channelled dielectric immersion of high-energy LTO cells, and PCM-encapsulated prismatic packs. The ANRF-funded rig, with a battery cycler, thermal chamber and thermocouple-instrumented modules, takes the work from simulation to measurement.',
 [['2021 – 2025','Electrochemical-Thermal Models','MSMD (P2D, ECM, NTGK), PyBaMM (SPM, SPMe), reduced-order models in MATLAB-Simulink.'],['2022 – 2023','Electrode & Circuit Models','Porous-electrode design and 2RC equivalent-circuit formulations (IHMTC 2023).'],['2023 – 2024','Three Journal Articles','Indirect liquid, immersion and PCM cooling.','<a href="#run">See the Papers →</a>'],['Dec 2023','Prof. S.C. Mishra Award','Best paper, IHMTC 2023.','','m'],['May 2024','ANRF CRG Test Rig','Battery cycler, thermal chamber, thermocouple-instrumented modules; proposal, procurement and build.','<a href="#grant">See the Project →</a>','m'],['Apr 2025','Thesis Submitted','Ph.D., IIT Patna.']]],
 ['2025','Industry, Again','State Estimation at SmartHelio','From thermal design to battery intelligence for solar-plus-storage: Kalman-filter state-of-charge estimators for dynamic BESS duty, data-driven state-of-health models with early detection of cell imbalance and faults, and automated PV–BESS performance and health reporting from SQL and Azure data.',
