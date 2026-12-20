@@ -514,7 +514,8 @@ raf=requestAnimationFrame(frame);el.addEventListener('click',fin);document.addEv
 li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04)}
 .rows li.lr{grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px}
 .rows li.lr>.lg,.rows li.lr>.lgs{grid-column:1;grid-row:1/3;align-self:center;--s:40px}.rows li.lr>.lgs .lg{--s:34px}
-.rows li.lr b,.rows li.lr small{grid-column:2}.rows li.lr i{grid-column:3}
+.rows li.lr b,.rows li.lr small{grid-column:2}
+.rows .lgs{gap:0}.rows .lgs .lg+.lg{margin-left:-11px}.rows .lgs .lg.w{width:var(--s);padding:0;border-radius:50%}.rows .lgs .lg.w img{width:86%;height:auto;max-width:none}.rows li.lr i{grid-column:3}
 .pl a.lp{grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px}
 .pl a.lp>.lg{grid-column:1;grid-row:1/3;align-self:center;--s:40px}.pl a.lp b,.pl a.lp small{grid-column:2}.pl a.lp em{grid-column:3}
 .sk div b{display:flex;align-items:center;gap:12px}.sk div .lg{--s:30px}
