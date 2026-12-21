@@ -2307,6 +2307,660 @@ Promise.all([j('artists?range=lifetime&limit=1'),j('tracks?range=lifetime&limit=
  set('mu-live','All-time, live from my stats.fm profile')}).catch(function(){});
 })();
 </script>
+<style>
+#library{padding-top:clamp(80px,10vw,130px)}#library .lh{margin-bottom:6px}
+.lb-lede{max-width:64ch;color:var(--mute);font:400 clamp(16px,1.4vw,19px)/1.6 var(--serif);margin:0 0 30px}
+.lb-room{position:relative;border-radius:22px;overflow:hidden;background:#1a1612;box-shadow:0 40px 90px -40px rgba(20,12,6,.75)}
+.lb-room svg{display:block;width:100%;height:auto}
+.lb-bk{cursor:pointer;outline:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.lb-bk:hover{transform:translateY(-9px)}}.lb-bk:focus-visible{transform:translateY(-9px)}
+.lb-bk .lb-gl{opacity:0;transition:opacity .3s}@media(hover:hover){.lb-bk:hover .lb-gl{opacity:1}}.lb-bk:focus-visible .lb-gl{opacity:1}
+.lb-bk.lb-hit .lb-gl,.lb-bk.lb-gen .lb-gl{opacity:1!important;stroke:#ff8a2a;stroke-width:6}
+.lb-bk.lb-hit{transform:translateY(-7px);transition:transform .2s}
+.lb-bk.lb-gen .lb-gl{animation:lbgp 1.2s ease-in-out infinite alternate}@keyframes lbgp{from{stroke-opacity:.45}to{stroke-opacity:1}}
+.lb-bk.lb-pull{transform:translateY(-60px);transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.lb-tip{position:absolute;pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(20,13,9,.88);color:#f6e2c6;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .2s}
+.lb-tip.on{opacity:1}
+.lb-hint{position:absolute;left:16px;bottom:18px;margin:0;font-size:13px;color:#f2e4cf;padding:6px 12px;border-radius:999px;background:rgba(20,13,9,.62)}
+.lb-hint>i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e3a76f;margin-right:9px;vertical-align:1px;animation:lbgl 1.4s ease-in-out infinite alternate;box-shadow:0 0 10px #e3a76f}
+.lb-hint .hm{display:none}
+@media(hover:none),(max-width:600px){.lb-hint .hd{display:none}.lb-hint .hm{display:inline}}@media(max-width:600px){.lb-hint .hm{display:inline}.lb-hint{font-size:10px;left:6px;bottom:4px;padding:3px 9px}}
+@keyframes lbgl{from{opacity:.7}to{opacity:1}}
+.lb-dust circle{animation:lbdu 18s linear infinite}@keyframes lbdu{0%{transform:translate(0,0);opacity:0}20%{opacity:.7}100%{transform:translate(-60px,-90px);opacity:0}}
+.lb-sun{animation:lbsun 9s ease-in-out infinite alternate}@keyframes lbsun{from{opacity:.75}to{opacity:1}}
+.lb-sway{animation:lbsw 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes lbsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* sheet */
+.lb-sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vh 3vw;background:rgba(10,7,5,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.lb-sheet.lb-on{opacity:1;pointer-events:auto}
+.lb-doc{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;overscroll-behavior:contain;border-radius:20px;background:#15100c;color:#efe3d2;box-shadow:0 40px 100px -30px #000;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);transform:translateY(16px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lb-sheet.lb-on .lb-doc{transform:none}
+.lb-doc.lb-sw{animation:lbswp .35s ease}@keyframes lbswp{from{opacity:.2;transform:translateX(var(--dx,0))}to{opacity:1;transform:none}}
+.lb-doc::before{content:"";position:sticky;top:8px;display:block;width:44px;height:4px;border-radius:4px;background:rgba(227,167,111,.45);margin:0 auto -4px;grid-column:1/-1;z-index:3}
+@media(hover:hover) and (pointer:fine){.lb-doc::before{display:none}}
+.lb-art{position:sticky;top:0;align-self:start;height:94vh;max-height:100%;min-height:340px;background:radial-gradient(120% 90% at 50% 40%,#3a2516,#120c08 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px 18px;overflow:hidden}
+@media(max-width:760px){.lb-doc{grid-template-columns:minmax(0,1fr)}.lb-art{position:relative;height:auto;min-height:0;padding:28px 16px 18px}}
+/* the opening book */
+.lb-book{position:relative;width:min(300px,78%);aspect-ratio:1.36;perspective:1400px}
+.lb-pg{position:absolute;top:3%;bottom:3%;left:50%;width:48%;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#d8ccb2,#f7efdc 12%,#fbf5e8);box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.35),2px 2px 0 #e6dcc6,4px 4px 0 #d9cdb4,6px 8px 18px rgba(0,0,0,.45);padding:9% 7% 0 9%;color:#3a2a1c;font:400 11px/1.5 Georgia,serif;overflow:hidden}
+.lb-pg b{display:block;font:400 15px/1.2 Georgia,serif;margin-bottom:6px;color:#1f150c}
+.lb-pg i{display:block;margin-top:12px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8a6a4a;font-style:normal}
+.lb-lp{position:absolute;top:3%;bottom:3%;right:50%;width:48%;border-radius:4px 0 0 4px;background:linear-gradient(270deg,#d8ccb2,#f2e8d2 14%,#f7efdf);box-shadow:inset -6px 0 10px -6px rgba(0,0,0,.35),-2px 2px 0 #e6dcc6,-4px 4px 0 #d9cdb4,-6px 8px 18px rgba(0,0,0,.45);display:grid;place-items:center;color:#8a6a4a;font:italic 400 11px Georgia,serif;opacity:0;transition:opacity .2s .5s}
+.lb-cv{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.lb-cv>div{position:absolute;inset:0;border-radius:2px 6px 6px 2px;backface-visibility:hidden}
+.lb-cv .f{display:flex;flex-direction:column;justify-content:space-between;padding:12% 10%;box-shadow:inset 7px 0 8px -4px rgba(0,0,0,.45),inset -1px 0 0 rgba(255,255,255,.15),6px 10px 22px rgba(0,0,0,.55)}
+.lb-cv .f h5{margin:0;font:400 clamp(15px,2.2vw,20px)/1.15 Georgia,serif}
+.lb-cv .f small{font:500 9.5px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.lb-cv .f .em{align-self:center;width:46%;aspect-ratio:1;border-radius:50%;border:1.5px solid currentColor;opacity:.45}
+.lb-cv .b{transform:rotateY(180deg);background:linear-gradient(90deg,#efe5d0,#fbf5e8);box-shadow:inset -8px 0 10px -6px rgba(0,0,0,.3)}
+.lb-cv .b span{position:absolute;inset:16%;border:1px solid rgba(138,106,74,.35);display:grid;place-items:center;text-align:center;color:#8a6a4a;font:italic 400 11px/1.6 Georgia,serif}
+.lb-book.open .lb-cv{transform:rotateY(-178deg)}.lb-book.open .lb-lp{opacity:1}
+.lb-book .bk-shadow{position:absolute;left:4%;right:4%;bottom:-8%;height:12%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(4px)}
+.lb-art .shelf{margin:0;font:400 12px Inter,system-ui,sans-serif;letter-spacing:.18em;color:#e3a76f;text-transform:uppercase}
+.lb-gsh{margin:0;font:400 11.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a8957e;text-align:center}
+@media(hover:hover) and (pointer:fine){.lb-gsh .gm{display:none}}@media not all and (hover:hover) and (pointer:fine){.lb-gsh .gd{display:none}}
+.lb-txt{padding:clamp(24px,4vw,44px)}
+.lb-txt .role{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3a76f;margin:0}
+.lb-txt h3{font:400 clamp(30px,3.8vw,46px)/1.08 var(--serif);margin:.2em 0 .15em;color:#fff5e8}
+.lb-txt .by{font-size:14px;color:#c9b8a1;margin:0 0 18px}
+.lb-txt h4{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c89a6e;margin:22px 0 6px}
+.lb-txt p{margin:0 0 12px;color:#e2d6c4;font-size:15.5px;line-height:1.7}
+.lb-txt blockquote{margin:6px 0 0;padding-left:16px;border-left:2px solid #b8693a;font:italic 400 clamp(19px,2vw,23px)/1.45 var(--serif);color:#f9ead6}
+.lb-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(227,167,111,.4);background:rgba(10,7,5,.6);color:#f6e2c6;font-size:20px;cursor:pointer;z-index:4}
+.lb-arr{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(227,167,111,.6);background:rgba(20,13,9,.82);color:#f6e2c6;font:300 30px/1 Georgia,serif;cursor:pointer;z-index:4;display:grid;place-items:center;padding:0 0 4px;transition:background .25s,transform .25s}
+.lb-arr:hover{background:#3a2414;transform:scale(1.08)}.lb-arL{left:max(10px,calc(50% - 560px))}.lb-arR{right:max(10px,calc(50% - 560px))}
+@media(max-width:1100px){.lb-arr{top:auto;bottom:16px;margin:0}.lb-arL{left:16px}.lb-arR{right:16px}}
+.lb-count{margin:16px 0 0;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){#library *,.lb-sheet *{animation:none!important;transition:none!important}}
+
+.lb-stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(20,12,6,.75)}
+.lb-room{border-radius:0!important;box-shadow:none!important;overflow:hidden}
+.lb-room::-webkit-scrollbar{display:none}
+
+.lb-flick{animation:lbfl 4s ease-in-out infinite alternate}@keyframes lbfl{0%{opacity:.85}50%{opacity:1}100%{opacity:.9}}
+.lb-steam{animation:lbst 3.5s ease-in-out infinite}@keyframes lbst{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+
+.lb-spark{animation:lbsp 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes lbsp{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.lb-tw{animation:lbtw 2s ease-in-out infinite alternate}@keyframes lbtw{from{opacity:.15}to{opacity:.9}}
+.lb-table{position:relative;margin-top:22px;border-radius:18px;padding:26px clamp(18px,3vw,34px) 30px;background:linear-gradient(180deg,#8a4e26,#5e321a 70%,#4a2812);display:flex;gap:clamp(18px,3vw,34px);align-items:center;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,12,6,.8),inset 0 2px 0 rgba(255,210,160,.35)}
+.lb-table::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(178deg,rgba(0,0,0,.08) 0 2px,transparent 2px 9px),radial-gradient(70% 90% at 22% 40%,rgba(255,196,122,.28),transparent 70%);pointer-events:none}
+.lb-tslot{position:relative;width:150px;height:212px;flex:none;z-index:1}
+.lb-tslot::after{content:"";position:absolute;left:6%;right:-4%;bottom:-14px;height:18px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(3px)}
+.lb-tbk{position:absolute;inset:0;border-radius:3px 8px 8px 3px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:18px 14px 16px 22px;box-shadow:inset 9px 0 10px -6px rgba(0,0,0,.5),inset -1px 0 0 rgba(255,255,255,.15),10px 14px 24px -8px rgba(0,0,0,.6);transition:transform .9s cubic-bezier(.6,.05,.2,1),opacity .9s;outline:none;border:0;text-align:left;font:inherit}
+.lb-tbk::before{content:"";position:absolute;right:-7px;top:5px;bottom:5px;width:7px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(180deg,#f6efdf 0 1px,#e2d8c2 1px 2px)}
+.lb-tbk small{font:500 9.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.lb-tbk b{font:400 19px/1.15 Georgia,serif}.lb-tbk i{align-self:center;width:44%;aspect-ratio:1;border-radius:50%;border:1.5px solid currentColor;opacity:.4}
+.lb-tbk:hover,.lb-tbk:focus-visible{box-shadow:inset 9px 0 10px -6px rgba(0,0,0,.5),0 0 0 2px #e3a76f,10px 14px 24px -8px rgba(0,0,0,.6)}
+.lb-tbk.in-r{transform:translateX(150%) rotate(9deg);opacity:0}.lb-tbk.out-l{transform:translateX(-170%) rotate(-10deg);opacity:0}
+.lb-tinfo{position:relative;z-index:1;color:#f6e7d2;min-width:0;flex:1;transition:opacity .45s}
+.lb-tinfo.fade{opacity:0}
+.lb-tinfo .tk{margin:0;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f2c48e}
+.lb-tinfo h4{margin:.25em 0 .1em;font:400 clamp(22px,2.6vw,32px)/1.15 Georgia,serif;color:#fff6ea}
+.lb-tinfo .ta{margin:0 0 10px;font-size:14px;color:#e8cfb0}
+.lb-tinfo .tp{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:#efdcc6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lb-tinfo button{font:500 13px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#2a160a;background:#f2c48e;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+.lb-tinfo button:hover{background:#ffd9aa}
+.lb-tdots{position:absolute;right:16px;bottom:12px;z-index:1;font:500 11px Inter,system-ui,sans-serif;color:#e8cfb0;letter-spacing:.1em}
+@media(max-width:600px){.lb-table{padding:22px 16px 26px;gap:16px;align-items:flex-start}.lb-tslot{width:112px;height:160px}.lb-tbk{padding:12px 9px 11px 15px}.lb-tbk b{font-size:14px}.lb-tbk small{font-size:7.5px}.lb-tinfo h4{font-size:19px}.lb-tinfo .ta{font-size:12.5px;margin-bottom:6px}.lb-tinfo .tp{font-size:13px;-webkit-line-clamp:3;margin-bottom:10px}.lb-tinfo button{font-size:12px;padding:7px 14px}}
+
+.lb-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:4px 0 6px;border-radius:12px;overflow:hidden;background:rgba(227,167,111,.25)}
+.lb-facts div{background:#1d1510;padding:10px 12px}.lb-facts dt{font:500 9.5px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c89a6e}.lb-facts dd{margin:3px 0 0;font-size:13.5px;color:#f3e6d4}
+.lb-chips{display:flex;flex-wrap:wrap;gap:8px}.lb-chips button{font:400 13px Inter,system-ui,sans-serif;color:#f6e2c6;background:rgba(227,167,111,.1);border:1px solid rgba(227,167,111,.45);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
+.lb-chips button:hover{background:rgba(227,167,111,.25)}
+/* analysis */
+.lb-an{margin-top:clamp(40px,6vw,70px)}
+.lb-an h3{font:400 clamp(28px,3.6vw,42px)/1.1 var(--serif);margin:.2em 0 .4em}.lb-an h3 em{color:var(--cu2)}
+.lb-an .sum{max-width:70ch;color:var(--mute);font:400 clamp(16px,1.35vw,18px)/1.65 var(--serif);margin:0 0 26px}
+.lb-an .sum b{color:var(--ink);font-weight:400;border-bottom:1px solid rgba(184,105,58,.5)}
+.lb-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.lb-tile{border:1px solid var(--line,rgba(29,27,25,.1));border-radius:16px;padding:16px 18px;background:var(--bg2,rgba(255,255,255,.5))}
+.lb-tile b{display:block;font:400 clamp(28px,3.4vw,40px)/1 var(--serif);color:var(--ink)}.lb-tile span{font-size:13px;color:var(--mute)}
+.lb-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.lb-card{border:1px solid var(--line,rgba(29,27,25,.1));border-radius:18px;padding:20px 22px;background:var(--bg2,rgba(255,255,255,.5))}
+.lb-card h5{margin:0 0 4px;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cu2)}
+.lb-card .cs{margin:0 0 14px;font-size:13px;color:var(--mute)}
+.lb-bar{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2.6em;align-items:center;gap:10px;width:100%;padding:5px 6px;margin:0 -6px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.lb-bar:hover,.lb-bar.on{background:rgba(184,105,58,.09)}
+.lb-bar .nm{font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-bar .tr{display:block;height:12px;border-radius:0 4px 4px 0;background:rgba(128,128,128,.14)}.lb-bar .fl{display:block;height:100%;border-radius:0 4px 4px 0;background:#b8693a;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lb-bar.on .fl{background:#d9823f}
+.lb-bar .vl{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.lb-sel{margin:12px 0 0;font-size:13.5px;color:var(--mute);min-height:1.5em}.lb-sel b{color:var(--ink);font-weight:500}
+.lb-dec{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:8px}
+.lb-dec div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mute)}
+.lb-dec i{display:block;width:100%;max-width:30px;border-radius:4px 4px 0 0;background:#b8693a}
+.lb-dec em{font-style:normal;font-size:11.5px;color:var(--ink)}
+@media(max-width:760px){.lb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-grid{grid-template-columns:minmax(0,1fr)}.lb-bar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.2em}.lb-facts{grid-template-columns:minmax(0,1fr)}}
+.lb-sway2{animation:lbs2 7s ease-in-out infinite alternate;transform-box:view-box;transform-origin:1356px 100px}@keyframes lbs2{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.lb-sway3{animation:lbs3 5.5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:1356px 95px}@keyframes lbs3{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.lb-snd{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,167,111,.55);background:rgba(10,7,5,.6);color:#f0d2ad;cursor:pointer;display:grid;place-items:center;z-index:3}
+.lb-snd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.lb-snd .lb-w{opacity:.4}.lb-snd.lb-son .lb-w{opacity:1}
+.lb-snd.lb-son{animation:lbpulse 2s infinite}@keyframes lbpulse{0%{box-shadow:0 0 0 0 rgba(227,167,111,.6)}70%{box-shadow:0 0 0 12px rgba(227,167,111,0)}100%{box-shadow:0 0 0 0 rgba(227,167,111,0)}}
+@media(max-width:600px){.lb-snd{width:34px;height:34px;right:8px;bottom:6px}.lb-snd svg{width:16px;height:16px}}
+</style>
+<div id="library">
+<div class="lh rv"><p class="k">Life · Library</p><h2>The Shelf <em>Beside My Desk</em></h2></div>
+<p class="lb-lede">Biographies, faith and philosophy, money and the mind, a few old classics, and the books about the very batteries I work on. Pull any book off the shelf to open it.</p>
+<div class="lb-stage">
+<div class="lb-room" id="lb-room">
+<svg id="lb-sv" viewBox="0 0 1290 1100" role="group" aria-label="A grey wardrobe with its dark sliding door pushed aside, revealing a white five-shelf bookcase labelled My Library, filled with books. An open laptop glows on the counter to the left.">
+<defs>
+<filter id="lb-fab" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="lb-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .06 0"/></filter>
+<filter id="lb-wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .18" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .04  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="lb-rust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .12" numOctaves="4" seed="5"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .34  0 0 0 0 .36  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="lb-b2"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="lb-b4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="lb-b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<linearGradient id="lb-spn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".14" stop-color="#000" stop-opacity=".05"/><stop offset=".34" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<linearGradient id="lb-flat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="lb-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4d0c8"/><stop offset=".5" stop-color="#ece9e3"/><stop offset="1" stop-color="#f4f1ec"/></linearGradient>
+<linearGradient id="lb-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset=".55" stop-color="#ebe8e2"/><stop offset="1" stop-color="#cdc9c1"/></linearGradient>
+<linearGradient id="lb-sunG" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".6"/><stop offset=".2" stop-color="#ffd9a0" stop-opacity=".12"/><stop offset=".4" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="lb-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4038"/><stop offset=".3" stop-color="#9a8c80"/><stop offset=".45" stop-color="#d8cbbd"/><stop offset=".7" stop-color="#6a5c50"/><stop offset="1" stop-color="#3a322c"/></linearGradient>
+<linearGradient id="lb-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3530"/><stop offset=".5" stop-color="#151311"/><stop offset="1" stop-color="#2a2622"/></linearGradient>
+<linearGradient id="lb-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5320"/><stop offset=".35" stop-color="#e8c27a"/><stop offset=".55" stop-color="#b88a3e"/><stop offset="1" stop-color="#6a4518"/></linearGradient>
+<linearGradient id="lb-teak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8683a"/><stop offset=".5" stop-color="#7a4422"/><stop offset="1" stop-color="#4a2812"/></linearGradient>
+<linearGradient id="lb-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></linearGradient>
+<radialGradient id="lb-warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 700) scale(620 520)"><stop offset="0" stop-color="#ffc47a" stop-opacity=".62"/><stop offset=".35" stop-color="#ffab55" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></radialGradient>
+<radialGradient id="lb-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6dc"/><stop offset=".4" stop-color="#ffd48a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+<radialGradient id="lb-scr" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#2a3a4a"/><stop offset="1" stop-color="#0d1218"/></radialGradient>
+<radialGradient id="lb-vig" cx=".55" cy=".5" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+</defs>
+<rect width="1600" height="1100" fill="#e2d8ca"/>
+<g transform="translate(-310 0)"><g id="lb-back"></g>
+<g id="lb-shelves"></g>
+<g id="lb-books"></g>
+<g id="lb-front" pointer-events="none"></g></g>
+<g id="lb-left" pointer-events="none"></g>
+<rect class="lb-sun" x="0" y="0" width="1600" height="1100" fill="url(#lb-sunG)" pointer-events="none"/>
+<g class="lb-dust" id="lb-dust" pointer-events="none"></g>
+<rect width="1600" height="1100" fill="url(#lb-vig)" pointer-events="none"/>
+<rect width="1600" height="1100" filter="url(#lb-grain)" pointer-events="none"/>
+</svg>
+<div class="lb-tip" id="lb-tip"></div>
+</div>
+<button class="lb-snd" id="lb-snd" type="button" aria-pressed="false" aria-label="Play soft room ambience"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path class="lb-w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+<p class="lb-hint"><i></i><span class="hd">Click any book to open it</span><span class="hm">Tap any book to open it</span></p>
+</div>
+<div class="lb-table" id="lb-table" aria-label="Reading table: books come and go one at a time">
+ <div class="lb-tslot" id="lb-tslot"></div>
+ <div class="lb-tinfo" id="lb-tinfo"></div>
+ <span class="lb-tdots" id="lb-tdots"></span>
+</div>
+
+<div class="lb-an" id="lb-an">
+ <p class="k">Shelf Analysis</p>
+ <h3>What My Shelf <em>Says About Me</em></h3>
+ <p class="sum" id="lb-sum"></p>
+ <div class="lb-tiles" id="lb-tiles"></div>
+ <div class="lb-grid">
+  <div class="lb-card"><h5>Books by Genre</h5><p class="cs">Tap a genre to light up its books on the shelf.</p><div id="lb-gbars"></div><p class="lb-sel" id="lb-gsel"></p></div>
+  <div class="lb-card"><h5>Authors I Return To</h5><p class="cs">Authors with more than one book on my shelf.</p><div id="lb-abars"></div>
+   <h5 style="margin-top:22px">When They Were Written</h5><p class="cs">First publication, by decade.</p><div class="lb-dec" id="lb-dec"></div></div>
+ </div>
+</div>
+<p class="lb-count" id="lb-count"></p>
+</div>
+<div class="lb-sheet" id="lb-sheet" aria-hidden="true"><button class="lb-arr lb-arL" id="lb-prev" type="button" aria-label="Previous book">‹</button><button class="lb-arr lb-arR" id="lb-next" type="button" aria-label="Next book">›</button><div class="lb-doc" role="dialog" aria-modal="true" aria-labelledby="lb-pname">
+ <button class="lb-x" id="lb-close" type="button" aria-label="Close">×</button>
+ <div class="lb-art" id="lb-art"></div>
+ <div class="lb-txt" id="lb-txt"></div>
+</div></div>
+<script>
+(function(){
+if(!document.getElementById('lb-sv'))return;
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(t,a,p){var e=el('text',a,p);e.textContent=t;return e}
+var seed=11;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+
+var SH=['Shelf I · Lives and Big Ideas','Shelf II · Mind, Faith and Focus','Shelf III · Classics, Wit and Wisdom','Shelf IV · Batteries, Money and the World','Shelf V · Habits and Home'];
+var B={};
+function D(id,s,t,a,y,about,line){B[id]={t:t,a:a,y:y||0,s:s,about:[].concat(about),line:line}}
+/* Shelf I */
+D('handbook',0,'Handbook of Mathematics','Arihant',0,'A pocket reference of key notes, terms, definitions and formulae across school and entrance-exam mathematics.','Every formula has a first time you truly understood it.');
+D('aamir',0,'I’ll Do It My Way','Christina Daniels',0,'The incredible journey of Aamir Khan, from a childhood in a film family to the actor and producer behind Lagaan, Taare Zameen Par and 3 Idiots.','Do fewer things, and do them your own way.');
+D('rah',0,'Notes of a Dream','Krishna Trilok',2018,['The authorised biography of A.R. Rahman, built on long conversations with him: his father’s early death, years as a session keyboard player, his turn to Sufism, and the road from Roja to the Oscars.','The man at the centre of my music, on my shelf too.'],'Music as devotion; every success handed back to God.');
+D('jobs',0,'Steve Jobs','Walter Isaacson',2011,['The authorised biography, written from more than forty interviews with Jobs and over a hundred with his family, colleagues and rivals.','It follows the founding of Apple, his exile and return, and the run of products that followed, without smoothing over his difficult side.'],'Care about the parts nobody sees.');
+D('inev',0,'The Inevitable','Kevin Kelly',2016,'Kevin Kelly, a founding editor of Wired, sets out twelve technological forces, among them sharing, filtering, remixing and tracking, that he argues will shape the coming decades.','Steer with the direction of technology rather than against it.');
+D('malala',0,'I Am Malala','Malala Yousafzai with Christina Lamb',2013,'Malala’s memoir of growing up in Pakistan’s Swat Valley, speaking up for girls’ education, and surviving being shot by the Taliban in 2012.','One voice used with courage carries further than fear.');
+D('sufism',0,'Sufism','Carl W. Ernst',0,'A clear introduction to the mystical tradition of Islam: its saints and poets, its music and practices of remembrance, and how it has been understood and misunderstood.','The inner path of love and remembrance.');
+D('devkar',0,'India: Still a Shackled Giant','Dev Kar',0,'An economist with long experience at the IMF examines how corruption, illicit financial flows and weak governance hold back India’s economy.','Growth needs clean institutions as much as capital.');
+D('money',0,'The Psychology of Money','Morgan Housel',2020,'Short stories about how people actually behave with money: luck and risk, the quiet power of compounding, and why “enough” is the hardest number to define.','Behaviour matters more than intelligence with money.');
+D('einst',0,'Einstein for Everyone','Robert L. Piccioni',0,'A plain-language tour of Einstein’s ideas, from special and general relativity to the quantum questions he argued over, written for readers without a physics degree.','The deepest ideas can be explained simply.');
+D('kafka',0,'The Metamorphosis','Franz Kafka',1915,'Gregor Samsa wakes to find himself transformed into an enormous insect, and his family’s sense of duty slowly turns to resentment.','We are too often valued for what we provide.');
+D('courage',0,'The Courage to Be Disliked','Ichiro Kishimi & Fumitake Koga',2013,'A dialogue between a philosopher and a restless young man that introduces Alfred Adler’s psychology: we are not prisoners of our past, and freedom begins when we stop living for other people’s approval.','Separate your tasks from other people’s tasks.');
+D('storyind',0,'The Story of India','Michael Wood',2007,'The historian’s companion to his BBC series, travelling through ten thousand years of India’s history, from its first farmers to independence.','A civilisation told as a journey.');
+D('l21',0,'21 Lessons for the 21st Century','Yuval Noah Harari',2018,'Harari turns from the past to the present: work and AI, nationalism, religion, misinformation, and how to keep a clear mind amid it all.','In a flood of information, clarity is power.');
+D('sapiens',0,'Sapiens: A Brief History of Humankind','Yuval Noah Harari',2011,'How an unremarkable ape came to rule the planet: the cognitive, agricultural and scientific revolutions, and the shared stories, such as money, nations and religions, that let millions of strangers cooperate.','We rule the world because we can believe in shared stories.');
+D('free',0,'The Free Voice','Ravish Kumar',2018,'Essays by the Indian television journalist on democracy, culture and the nation, written in defence of the freedom to ask questions.','A democracy is only as healthy as the questions it allows.');
+D('habit',0,'The Power of Habit','Charles Duhigg',2012,'Why habits exist and how they change, through the loop of cue, routine and reward, with stories from people, companies and movements.','Keep the cue and the reward; change the routine.');
+D('kite',0,'The Kite Runner','Khaled Hosseini',2003,'Amir, a boy from Kabul, betrays his loyal friend Hassan, and returns decades later to a war-torn Afghanistan to make amends.','It is never too late to make things right.');
+D('cry',0,'Who Will Cry When You Die?','Robin Sharma',1999,'A hundred and one short lessons for a simpler, kinder and more purposeful life.','Live so that you are missed.');
+D('vdict',0,'Visual Dictionary','DK',0,'Thousands of labelled illustrations of everything from the human body and machines to the night sky.','A picture names a thousand things.');
+D('wayiam',0,'The Way I Am','Eminem',2008,'Eminem’s own book of handwritten lyric sheets, photographs and reflections on his life and music.','The words come before the beat.');
+/* Shelf II */
+D('power48',1,'The 48 Laws of Power','Robert Greene',1998,'Forty-eight rules distilled from three thousand years of history about how power is gained, held and lost, each paired with stories of people who obeyed or broke it.','Know the game, even if you choose not to play it.');
+D('coint',1,'Co-Intelligence','Ethan Mollick',2024,'A Wharton professor’s practical guide to living and working with AI: treat it as a collaborator, keep a human in the loop, and keep experimenting.','Invite AI to the table, and stay the human in the room.');
+D('isro',1,'ISRO: A Personal History','R. Aravamudan with Gita Aravamudan',2017,['An insider’s account from one of the first engineers of India’s space programme, from small rockets assembled at Thumba in the 1960s to the agency’s later missions.','Vikram Sarabhai, Satish Dhawan and Abdul Kalam appear as colleagues rather than legends.'],'Great programmes begin with small teams and improvised workshops.');
+D('birds',1,'How Birds Fly','Satish Dhawan',0,'A small book by the aerospace engineer who led ISRO, on the aerodynamics of bird flight, drawn from his own patient observation of birds.','Engineering begins with watching nature closely.');
+D('jkb',1,'Just Keep Buying','Nick Maggiulli',2022,'Data-driven answers to everyday money questions: how much to save, when to invest, and why buying steadily beats trying to time the market.','Time in the market beats timing the market.');
+D('silence',1,'Silence','Thich Nhat Hanh',2015,'The Zen teacher on finding quiet in a noisy world, through mindful breathing and walking and through listening deeply to others and to oneself.','Turn off the inner radio, and you begin to hear.');
+D('cheese',1,'Who Moved My Cheese?','Spencer Johnson',1998,'A short parable of two mice and two little people in a maze, about noticing change early and moving with it.','Move with the cheese.');
+D('oneminute',1,'The New One Minute Manager','Ken Blanchard & Spencer Johnson',2015,'An updated version of the classic management parable: one-minute goals, one-minute praisings and one-minute re-directs.','The best minutes are the ones invested in people.');
+D('quiet',1,'Quiet','Susan Cain',2012,'On the power of introverts in a world that rewards talking: why quiet people think, lead and create differently.','Solitude can be a catalyst for good work.');
+D('hownot',1,'How Not to Die','Michael Greger',2015,'A physician reviews the research on diet and the leading causes of early death in the United States, chapter by chapter.','What we eat every day adds up.');
+D('secbrain',1,'Building a Second Brain','Tiago Forte',2022,'A method for capturing, organising and reusing what you learn in digital notes, so ideas live outside your head and are ready when you need them.','Your mind is for having ideas, not for holding them.');
+D('sidd',1,'Siddhartha','Hermann Hesse',1922,'A young Brahmin leaves home in search of enlightenment, and finds it not in teachings but by living, loving and listening to a river.','Wisdom cannot be taught; it has to be lived.');
+D('quran',1,'The Qur’an','English translation',0,'The holy book of Islam, in an English translation for readers who want its meaning alongside the Arabic.','Read, in the name of your Lord.');
+D('deepwork',1,'Deep Work','Cal Newport',2016,'The case for long stretches of distraction-free concentration, and practical rules for building them into a working life.','Depth is the rare and valuable skill.');
+D('shallows',1,'The Shallows','Nicholas Carr',2010,'How the internet is changing the way we read, think and remember, and what we may be losing in the process.','Our tools shape the minds that use them.');
+D('secret',1,'The Secret','Rhonda Byrne',2006,'A bestseller built around the “law of attraction”, the idea that focused thought and gratitude draw matching outcomes into one’s life.','What you dwell on shapes what you notice and pursue.');
+D('dua',1,'The Power of Du’a','Aliyah Umm Raiyaan',0,'A guide to du’a, personal supplication in Islam: its etiquette, the moments it is most hoped to be answered, and what it means to keep asking.','Ask, and keep asking.');
+D('prophet',1,'The Prophet','Kahlil Gibran',1923,'A prophet about to leave a city answers the people’s questions in twenty-six prose poems: on love, work, children, joy and sorrow, and death.','Work is love made visible.');
+D('ikigai',1,'Ikigai','Héctor García & Francesc Miralles',2016,'Drawing on interviews in Ogimi, an Okinawan village known for long lives, the authors explore the Japanese idea of a reason for being: purposeful work, community, movement and flow.','A reason to get up in the morning keeps you young.');
+D('comm',1,'The Communication Book','Mikael Krogerus & Roman Tschäppeler',0,'Forty-four short, diagram-led ideas for better conversations, from listening and feedback to negotiation.','Most conversations improve when you listen first.');
+D('ackroyd',1,'The Murder of Roger Ackroyd','Agatha Christie',1926,'Hercule Poirot investigates a death in an English village, in the novel whose final twist changed the rules of detective fiction.','The narrator is not always on your side.');
+D('phone',1,'How to Break Up with Your Phone','Catherine Price',2018,'A thirty-day plan to rethink your relationship with your phone, keeping what is useful and dropping what is compulsive.','Pay attention to what you pay attention to.');
+D('cats',1,'If Cats Disappeared from the World','Genki Kawamura',0,'A young postman with weeks to live is offered a deal by the Devil: one extra day for every thing he makes vanish from the world.','We learn what matters by imagining it gone.');
+D('attnone',1,'And Then There Were None','Agatha Christie',1939,'Ten strangers are lured to an island, accused of past crimes, and begin to die one by one. Christie’s best-selling mystery.','No one is beyond judgement.');
+D('focus',1,'How to Focus','Thich Nhat Hanh',2022,'A small volume in Thich Nhat Hanh’s “How To” series on concentration, built from short practices of mindful breathing and attention.','Attention is a muscle; train it gently, every day.');
+D('lings',1,'Muhammad','Martin Lings',1983,'A biography of the Prophet Muhammad drawn from the earliest Arabic sources, told in a calm, narrative style and widely read in English.','A life told from the earliest sources.');
+D('tzp',1,'Taare Zameen Par','Aamir Khan · 2007 film',2007,['The film about an eight-year-old boy with dyslexia who is written off as lazy, until a new art teacher sees what everyone else missed.','This copy has my name written across the cover.'],'Every child is special.');
+/* Shelf III */
+D('wordpower',2,'Word Power Made Easy','Norman Lewis',1949,'A classic self-study course that builds vocabulary through word roots, etymology and constant review.','Build words, and you build thought.');
+D('zen',2,'Zen: The Art of Simple Living','Shunmyo Masuno',2019,'A Zen priest and garden designer offers a hundred small daily practices for a calmer, simpler life.','Do one thing at a time, and do it fully.');
+D('feynman',2,'Surely You’re Joking, Mr. Feynman!','Richard P. Feynman',1985,'Stories from the Nobel physicist’s life: safecracking at Los Alamos, drumming in Brazil, and an endless habit of asking why.','Curiosity is the best teacher.');
+D('weird',2,'World Famous Weird News Stories','Colin, Damon & Rowan Wilson',0,'A collection of strange but reported stories from newspapers around the world.','Truth is often stranger than fiction.');
+D('startup',2,'Start-up Nation','Dan Senor & Saul Singer',2009,'An account of how Israel built one of the densest start-up economies in the world, crediting culture, immigration and military technology programmes.','Culture can be an engine of innovation.');
+D('nocountry',2,'No Country for Old Men','Cormac McCarthy',2005,'A hunter finds drug money in the Texas desert and is pursued by a remorseless killer, while an ageing sheriff tries to make sense of it all.','Some things cannot be outrun.');
+D('rumi',2,'The Essential Rumi','Coleman Barks (trans.)',1995,'Free-verse renderings of the thirteenth-century Persian poet’s work on love, longing and the divine.','Love is both the road and the destination.');
+D('calling',2,'Courage Is Calling','Ryan Holiday',2021,'The first book in Holiday’s series on the Stoic virtues: stories of physical and moral courage, and of the fear that stands in the way.','Fortune favours the brave.');
+D('wasted',2,'Wasted in Engineering','Prabhu Swaminathan',0,'A campus story set in an Indian engineering college, about friendships, exams and the question of what all that study was for.','A degree is the start of the story, not the story.');
+D('obsession',2,'The Great Indian Obsession','Adhitya Iyer',2018,'A journey through India’s fixation on engineering: the coaching towns, the entrance exams and the students caught in between.','A path should be chosen, not prescribed.');
+D('heartb',2,'The Heart of the Buddha’s Teaching','Thich Nhat Hanh',1998,'A gentle guide to the core of Buddhism: the Four Noble Truths, the Noble Eightfold Path and how to practise them in daily life.','Understanding suffering is the start of peace.');
+D('gatsby',2,'The Great Gatsby','F. Scott Fitzgerald',1925,'Nick Carraway’s account of one summer on Long Island and his neighbour Jay Gatsby, whose lavish parties are built around a dream of winning back Daisy Buchanan.','You cannot buy back the past, however much you rebuild around it.');
+D('subtle',2,'The Subtle Art of Not Giving a F*ck','Mark Manson',2016,'A blunt argument for choosing carefully what to care about, accepting limits and taking responsibility, instead of chasing constant positivity.','Choose your struggles wisely.');
+D('speech',2,'Speeches That Changed the World','Jaico anthology',0,'A collection of landmark speeches, from ancient orators to modern leaders, each placed in the moment it was delivered.','The right words at the right moment can move nations.');
+D('attitude',2,'Attitude Is Everything','Jeff Keller',1999,'A short, practical book on how your outlook shapes your results, and how to change it on purpose.','Your attitude is a choice.');
+D('inventions',2,'Inventions That Changed the World','Illustrated reference',0,'The stories behind the machines and ideas that reshaped how we live, from the wheel to the microchip.','Every tool begins as an idea.');
+/* Shelf IV */
+D('ebattery',3,'The Electric Battery','Jones, Jervey, Roche & Barnowski',0,['How batteries came to sit at the centre of the low-carbon transition: the chemistry, the supply chains and the policy choices still ahead.','Right at the heart of my own work.'],'Charging forward to a low-carbon future.');
+D('feminist',3,'Seeing Like a Feminist','Nivedita Menon',2012,'The political theorist looks at the family, the body, violence and desire through a feminist lens, mostly in the Indian context.','Feminism as a way of seeing.');
+D('techan',3,'The Simplest Book for Technical Analysis','Trading primer',0,'An introduction to reading price charts: trends, support and resistance, and the common indicators.','Charts record what people did; reading them is the skill.');
+D('mf',3,'Let’s Talk Mutual Funds','Monika Halan',0,'A plain guide to mutual funds for Indian investors: how they work, what they cost and how to choose.','Keep it simple; keep the costs low.');
+D('money2',3,'Let’s Talk Money','Monika Halan',2018,'A personal-finance plan for working Indians: emergency funds, insurance, investing and a simple system of money boxes.','Make your money work as hard as you do.');
+D('discipline',3,'Discipline Is Destiny','Ryan Holiday',2022,'The second book in the Stoic virtue series, on temperance and self-control, told through lives that practised it.','Master yourself before anything else.');
+D('astro',3,'Astrophysics for People in a Hurry','Neil deGrasse Tyson',2017,'A brisk tour of the universe: the Big Bang, dark matter and dark energy, and our place among the stars.','The cosmos is within us; we are made of star-stuff.');
+D('mars',3,'Men Are from Mars, Women Are from Venus','John Gray',1992,'A popular relationship guide arguing that men and women often communicate and handle stress in different ways.','Understand before you respond.');
+D('menmath',3,'Men of Mathematics','E.T. Bell',1937,'Lively biographies of great mathematicians from Zeno to Poincaré. Some stories are romanticised, but it drew generations of readers into mathematics.','Behind every theorem is a person and a story.');
+D('powerh',3,'The Powerhouse','Steve LeVine',2015,['A reporter’s inside account of the race to build a better lithium-ion battery, following scientists at Argonne National Laboratory and the start-ups competing to power electric cars.','It is close to home: the same chemistry I model, cool and test every day.'],'The battery is where chemistry meets geopolitics.');
+D('humsafar',3,'Humsafar: The World of Urdu Poetry','Hitesh Gupta Aadil',0,'An introduction to Urdu poetry, its forms such as the ghazal and the nazm, and the poets who shaped them.','A good sher says in two lines what prose needs pages for.');
+D('eng30',3,'30 Days to Better English','Norman Lewis',0,'A month of short daily lessons on vocabulary, grammar and usage.','A little, every day.');
+D('bottled',3,'Bottled Lightning','Seth Fletcher',2011,['The story of the lithium-ion battery: the chemistry and the scientists who made it work, the lithium of South America, and the electric-car bets of the late 2000s.','Another book from the heart of my own field.'],'Every electric future runs on a small, stubborn cell.');
+D('fear',3,'Fear','Thich Nhat Hanh',2012,'Thich Nhat Hanh on facing fear rather than running from it, using mindfulness to look closely at where it comes from.','Fear shrinks when you look at it with full attention.');
+D('worth',3,'Worth Dying For','Tim Marshall',2016,'The power and politics of flags: the stories behind national flags, and why people rally and fight around them.','A flag is a story told in cloth.');
+D('prisoners',3,'Prisoners of Geography','Tim Marshall',2015,'Ten maps that explain how mountains, rivers and seas shape the choices of nations.','Geography sets the stage for history.');
+D('flags',3,'Complete Flags of the World','DK',0,'Every national flag, with its meaning, its history and key facts about the country it stands for.','Every flag tells a story.');
+/* Shelf V */
+D('mindset',4,'Mindset','Carol S. Dweck',2006,'Stanford psychologist Carol Dweck’s research on fixed and growth mindsets: whether we believe ability is set at birth, or can be developed through effort and learning.','“Not yet” is different from “never”.');
+D('think',4,'Think and Grow Rich','Napoleon Hill',1937,'Built on Hill’s study of successful people of his era, the book sets out principles such as definiteness of purpose, faith, persistence and the “mastermind” group.','A clear purpose, written down, is where achievement starts.');
+D('law50',4,'The 50th Law','Robert Greene & 50 Cent',2009,'Greene pairs the rapper’s rise from the streets of Queens with figures from history to make a case for fearlessness: seeing reality clearly and acting without hesitation.','Fear nothing; see things as they are.');
+D('brief',4,'A Brief History of Time','Stephen Hawking',1988,'Hawking’s account of the universe for general readers, from the Big Bang and black holes to the nature of time and the search for a unified theory.','The universe can be understood, and it is worth trying.');
+D('lanier',4,'Ten Arguments for Deleting Your Social Media Accounts Right Now','Jaron Lanier',2018,'A virtual-reality pioneer argues that ad-driven social media manipulates behaviour, and that quitting is a way to stay free. (There are two copies on the shelf.)','Be a person, not a product.');
+D('nomud',4,'No Mud, No Lotus','Thich Nhat Hanh',2014,'On transforming suffering: how difficulty, held with mindfulness, becomes the soil from which happiness grows.','No mud, no lotus.');
+D('magic',4,'The Magic','Rhonda Byrne',2012,'A twenty-eight-day practice of gratitude, written as a follow-up to The Secret.','Gratitude changes what you notice.');
+D('laws100',4,'The 100 Absolutely Unbreakable Laws of Business Success','Brian Tracy',2000,'A hundred principles of business and personal success, from planning and selling to self-discipline.','Success is predictable when you follow the laws.');
+D('frog',4,'Eat That Frog!','Brian Tracy',2001,'Twenty-one ways to stop procrastinating, starting with doing your hardest and most important task first.','Do the hardest thing first.');
+D('spanish',4,'Spanish','Language Workbook',0,'My Spanish workbook. I am learning the language, one chapter at a time.','Poco a poco.');
+D('gre',4,'GRE 500 Vocabulary Flashcards','Kaplan',0,'A box of five hundred flashcards for the GRE verbal section, each word with its definition and an example sentence.','A word a day adds up.');
+
+/* ---------- genres ---------- */
+var GEN=[
+ ['Self-Help & Productivity','habit cry cheese deepwork secret magic ikigai phone subtle attitude frog laws100 secbrain comm oneminute think law50 power48 calling discipline'],
+ ['History, Society & the World','storyind l21 sapiens free feminist prisoners worth flags obsession speech inventions weird'],
+ ['Science & Technology','einst brief astro inev coint birds menmath shallows lanier hownot'],
+ ['Mindfulness & Faith','silence heartb fear focus nomud zen sufism quran dua lings'],
+ ['Fiction, Classics & Film','kafka kite gatsby nocountry ackroyd attnone cats sidd wasted tzp'],
+ ['Biography & Memoir','rah aamir jobs malala wayiam isro feynman'],
+ ['Money & Economics','money jkb mf money2 techan devkar startup'],
+ ['Language & Learning','handbook vdict wordpower eng30 spanish gre'],
+ ['Psychology & Relationships','courage quiet mindset mars'],
+ ['Batteries & Energy','ebattery powerh bottled'],
+ ['Poetry','rumi prophet humsafar']];
+GEN.forEach(function(g){g[1]=g[1].split(' ');g[1].forEach(function(id){if(B[id])B[id].g=g[0]})});
+var NOTPERSON=/^(Arihant|DK|Kaplan|Language Workbook|English translation|Trading primer|Illustrated reference|Jaico anthology|Aamir Khan · 2007 film)$/;
+function people(a){return a.replace(/ \(trans\.\)/,'').split(/ & | with |, /).map(function(x){return x.trim()}).filter(function(x){return x&&!NOTPERSON.test(x)&&x!=='50 Cent'})}
+
+/* ---------- room ---------- */
+var back=$('lb-back'),shv=$('lb-shelves'),bks=$('lb-books'),fr=$('lb-front');
+var CX0=560,CX1=1452,X0=600,X1=1420,BY=[245,430,615,800,985];
+// left wall (reading corner) and floor
+el('rect',{x:0,y:0,width:CX0,height:1100,fill:'#d9cbb6'},back);
+el('rect',{x:0,y:0,width:CX0,height:1100,fill:'#d9cbb6',filter:'url(#lb-fab)',opacity:.5},back);
+el('rect',{x:0,y:1010,width:1600,height:90,fill:'#b8862e'},back);
+for(var i=0;i<70;i++)el('path',{d:'M'+(r()*1600).toFixed(0)+' '+(1014+r()*84).toFixed(0)+' q8 -6 16 0 t16 0',fill:'none',stroke:'#7a4e12','stroke-width':1.2,opacity:.32},back);
+el('rect',{x:0,y:1004,width:CX0,height:8,fill:'#efe6d8'},back);
+// cabinet carcass
+el('rect',{x:CX0,y:0,width:CX1-CX0,height:1010,fill:'#8e8a84'},back);el('rect',{x:CX0,y:0,width:CX1-CX0,height:1010,fill:'#8e8a84',filter:'url(#lb-fab)'},back);
+el('rect',{x:CX0,y:0,width:CX1-CX0,height:30,fill:'#2a2826'},back);el('rect',{x:CX0,y:30,width:CX1-CX0,height:8,fill:'#9aa0a6'},back);
+el('rect',{x:X0,y:48,width:X1-X0,height:950,fill:'url(#lb-wall)'},back);
+el('rect',{x:X0,y:48,width:26,height:950,fill:'#000',opacity:.12,filter:'url(#lb-b4)'},back);
+// "MY LIBRARY" on the left side of the shelf
+(function(){var g=el('g',{},back);el('rect',{x:CX0+6,y:150,width:28,height:420,rx:4,fill:'url(#lb-brass)'},g);el('rect',{x:CX0+9,y:153,width:22,height:414,rx:3,fill:'none',stroke:'#fbe3a8','stroke-opacity':.5},g);
+ var t=tx('MY  LIBRARY',{x:CX0+20,y:360,transform:'rotate(-90 '+(CX0+20)+' 360)','text-anchor':'middle','dominant-baseline':'central','font-family':'Georgia,serif','font-size':17,'letter-spacing':6,fill:'#3a2410'},g);
+ el('circle',{cx:CX0+20,cy:166,r:3,fill:'#5a3a18'},g);el('circle',{cx:CX0+20,cy:554,r:3,fill:'#5a3a18'},g)})();
+// brass plaque on the header
+(function(){var g=el('g',{},back);el('rect',{x:870,y:4,width:280,height:24,rx:3,fill:'url(#lb-brass)'},g);tx('MAZHAR HUSSAIN · MY LIBRARY',{x:1010,y:20,'text-anchor':'middle','font-family':'Georgia,serif','font-size':11.5,'letter-spacing':3,fill:'#3a2410'},g)})();
+// switch board in shelf III right compartment
+var sp=el('g',{transform:'translate(1080 470)'},back);el('rect',{x:-6,y:-6,width:162,height:108,rx:6,fill:'none',stroke:'#7a5a3a','stroke-width':6,opacity:.75},sp);el('rect',{x:0,y:0,width:150,height:96,rx:4,fill:'#f1ece0',stroke:'#c7bfae'},sp);
+el('circle',{cx:26,cy:26,r:11,fill:'#e7e0d0',stroke:'#b9b0a0'},sp);for(var i=0;i<4;i++)el('rect',{x:48+i*24,y:14,width:16,height:26,rx:2,fill:'#fbf8f1',stroke:'#bdb4a3'},sp);
+for(var i=0;i<4;i++){el('rect',{x:14+i*34,y:54,width:24,height:26,rx:3,fill:'#f7f2e6',stroke:'#bdb4a3'},sp);el('circle',{cx:22+i*34,cy:64,r:2,fill:'#5a5048'},sp);el('circle',{cx:30+i*34,cy:64,r:2,fill:'#5a5048'},sp)}
+// shelves + engraved labels at the left of each board
+function board(y,x0,x1){el('rect',{x:x0,y:y,width:x1-x0,height:18,fill:'url(#lb-board)'},shv);el('rect',{x:x0,y:y+18,width:x1-x0,height:10,fill:'#000',opacity:.18,filter:'url(#lb-b4)'},shv);el('rect',{x:x0,y:y,width:x1-x0,height:1.5,fill:'#fff',opacity:.9},shv)}
+BY.forEach(function(y,i){board(y,X0,X1);tx(SH[i].toUpperCase(),{x:X0+12,y:y+12.5,'font-family':'Georgia,serif','font-size':8.5,'letter-spacing':2.2,fill:'#9a8c78'},shv)});
+el('rect',{x:X0+430,y:433,width:12,height:182,fill:'url(#lb-board)'},shv);el('rect',{x:X0+442,y:433,width:8,height:182,fill:'#000',opacity:.12,filter:'url(#lb-b2)'},shv);
+el('rect',{x:X0-8,y:48,width:10,height:955,fill:'#d6d2ca'},shv);el('rect',{x:X1-2,y:48,width:10,height:955,fill:'#c9c5bd'},shv);
+// door on the right
+var dr=el('g',{},fr);el('rect',{x:CX1,y:0,width:1600-CX1,height:1100,fill:'#cfd2d4'},dr);el('rect',{x:CX1,y:0,width:1600-CX1,height:1100,fill:'#cfd2d4',filter:'url(#lb-rust)'},dr);
+el('rect',{x:CX1,y:0,width:6,height:1100,fill:'#6a6e72'},dr);el('rect',{x:1480,y:300,width:96,height:180,fill:'none',stroke:'#9aa0a4','stroke-width':3,opacity:.6},dr);el('rect',{x:1480,y:560,width:96,height:220,fill:'none',stroke:'#9aa0a4','stroke-width':3,opacity:.6},dr);
+el('rect',{x:CX1+6,y:0,width:150,height:1100,fill:'#ffe8c0',opacity:.32},dr);
+
+/* ---------- books ---------- */
+var order=[];
+function mark(g,id,bg,fg,x,y,w,h){g.setAttribute('class','lb-bk');g.setAttribute('data-id',id);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',B[id].t+', '+B[id].a+'. Open the book.');order.push(id);B[id].c={bg:bg,fg:fg};
+ el('rect',{class:'lb-gl',x:x-3,y:y-3,width:w+6,height:h+6,rx:3,fill:'none',stroke:'#e3a76f','stroke-width':2,filter:'url(#lb-b2)'},g)}
+function book(x,base,o){var g=el('g',{},bks),h=o.h,w=o.w,y=base-h;
+ if(o.id)mark(g,o.id,o.bg,o.fg,x,y,w,h+3);
+ el('rect',{x:x,y:y,width:w,height:h,rx:1.5,fill:o.bg},g);
+ if(o.band)el('rect',{x:x,y:y+o.band[0],width:w,height:o.band[1],fill:o.band[2]},g);
+ el('rect',{x:x,y:y,width:w,height:h,rx:1.5,fill:'url(#lb-spn)'},g);el('rect',{x:x,y:y,width:w,height:2,fill:'#fff',opacity:.25},g);
+ if(o.sp){var fs=o.fs||Math.min(w*.5,12),txt=o.sp;
+  var t=el('text',{x:x+w/2,y:y+h*.5,transform:'rotate(90 '+(x+w/2)+' '+(y+h*.5)+')','text-anchor':'middle','dominant-baseline':'central','font-family':o.serif?'Georgia,serif':'Inter,Arial,sans-serif','font-weight':o.serif?400:700,'font-size':fs,'letter-spacing':o.serif?.4:.8,fill:o.fg},g);
+  t.textContent=txt.length*fs*.64>h-12?txt.slice(0,Math.max(3,Math.floor((h-12)/(fs*.64))))+'…':txt;}
+ else for(var i=0;i<2;i++)el('rect',{x:x+2,y:y+10+i*(h-26),width:w-4,height:2,fill:o.fg,opacity:.35},g);
+ return g}
+function flat(x,base,o){var g=el('g',{},bks),y=base-o.h;
+ if(o.id)mark(g,o.id,o.bg,o.fg,x,y,o.w,o.h);
+ el('rect',{x:x,y:y,width:o.w,height:o.h,rx:1.5,fill:o.bg},g);el('rect',{x:x,y:y,width:o.w,height:o.h,fill:'url(#lb-flat)'},g);el('rect',{x:x+o.w-6,y:y+1,width:5,height:o.h-2,fill:'#f2ecdf'},g);
+ if(o.sp)tx(o.sp,{x:x+o.w/2-3,y:y+o.h/2,'text-anchor':'middle','dominant-baseline':'central','font-family':o.serif?'Georgia,serif':'Inter,Arial,sans-serif','font-weight':700,'font-size':o.fs||Math.min(o.h*.5,12),'letter-spacing':.8,fill:o.fg},g);return g}
+function row(base,x,items){items.forEach(function(it){if(it.gap){x+=it.gap;return}if(it.obj){it.obj(x,base);x+=it.w;return}
+ if(!it.bg){var c=['#3a2a22','#6a2a20','#2e3a30','#d8cfbf','#7a5a2a','#2a2e3a','#a33a24','#c9b48a','#1e1c1a','#5a4a3a'][r()*10|0];it.bg=c;it.fg=/^#[c-f]/.test(c)?'#3a2a1c':'#eadfcf'}
+ book(x,base,it);x+=it.w+1})}
+function K(id,w,h,bg,fg,sp,fs,o){o=o||{};o.id=id;o.w=w;o.h=h;o.bg=bg;o.fg=fg;o.sp=sp;o.fs=fs;return o}
+function F(w,h,sp,bg,fg,fs){return{w:w,h:h,sp:sp,bg:bg,fg:fg,fs:fs}}
+
+// Shelf I
+row(BY[0],X0+8,[K('handbook',20,150,'#2bb3c9','#0d2a33','HANDBOOK · MATHEMATICS',7),K('aamir',24,170,'#8a6a3a','#f6ead0','I’LL DO IT MY WAY',8.5,{serif:1}),K('rah',30,178,'#151413','#f2ebe0','A.R. RAHMAN',12,{band:[10,3,'#c8963c']}),
+ K('jobs',30,180,'#f2efe8','#2a2622','STEVE JOBS',11),K('inev',26,176,'#f6f3ec','#1a1a1a','KEVIN KELLY · INEVITABLE',7.5,{band:[140,5,'#e2552a']}),K('malala',24,168,'#d8285a','#fff2e0','I AM MALALA',10),
+ K('sufism',22,170,'#8a2a24','#f2d6a8','SUFISM',10,{serif:1}),K('devkar',24,170,'#bcd8ee','#1a1a1a','INDIA · STILL A SHACKLED GIANT',6.5),K('money',24,164,'#f4f2ec','#2a5a3a','THE PSYCHOLOGY OF MONEY',7,{serif:1}),
+ K('einst',24,168,'#1d1c1a','#efe4c8','EINSTEIN FOR EVERYONE',7.5,{serif:1}),K('kafka',18,158,'#e9e0c8','#2a2a2a','METAMORPHOSIS',7),K('courage',24,164,'#f4f1ea','#c0392b','THE COURAGE TO BE DISLIKED',6.5),
+ K('storyind',24,162,'#f1dcc0','#b02a2a','THE STORY OF INDIA',8,{serif:1}),K('sapiens',28,174,'#f4f1ea','#c0392b','SAPIENS · HARARI',9,{serif:1,band:[18,3,'#c0392b']}),K('l21',28,172,'#efede8','#b8763a','21 LESSONS',10,{serif:1}),K('free',24,166,'#151515','#f2c63a','THE FREE VOICE',8.5),
+ K('habit',26,170,'#f6f4ef','#c0392b','THE POWER OF HABIT',8),K('kite',20,152,'#b9d6e6','#2a2a5a','THE KITE RUNNER',7.5,{serif:1}),{w:14,h:140},
+ {obj:function(x,b){taj(x+8,b)},w:96},{w:18,h:150},{w:22,h:160}]);
+(function(){var x=X1-206,b=BY[0];flat(x,b,{w:196,h:20,bg:'#e8c62a',fg:'#2a2a6a',sp:'HAMLYN · 2013',fs:8});flat(x+6,b-20,{id:'wayiam',w:188,h:22,bg:'#f2efe8',fg:'#1a1a1a',sp:'THE WAY I AM · EMINEM',fs:9});
+ flat(x+2,b-42,{w:192,h:24,bg:'#151515',fg:'#e8622a',sp:'FREDRIK BACKMAN',fs:9});flat(x+8,b-66,{id:'vdict',w:182,h:28,bg:'#2e9a3a',fg:'#fff',sp:'VISUAL DICTIONARY · DK',fs:10});
+ flat(x+16,b-94,{id:'cry',w:166,h:16,bg:'#efe8d8',fg:'#3a2a1c',sp:'WHO WILL CRY WHEN YOU DIE? · ROBIN SHARMA',fs:7})})();
+
+// Shelf II
+var lingsAt=0,tzpAt=0;
+row(BY[1],X0+8,[K('power48',36,160,'#e8622a','#f6d9a8','P O W E R',13,{serif:1}),K('coint',26,156,'#3a5a2a','#f2f0e0','CO-INTELLIGENCE',8),K('isro',24,150,'#121416','#e9e4da','ISRO · A PERSONAL HISTORY',7),
+ K('birds',18,146,'#8a5a3a','#f2e2c8','HOW BIRDS FLY',7),{obj:function(x){lingsAt=x;tzpAt=x},w:0},K('jkb',24,132,'#eeeae2','#1a1a1a','JUST KEEP BUYING',7.5),K('silence',22,132,'#f4f1ea','#7a8a9a','SILENCE',9,{serif:1}),
+ K('cheese',16,130,'#f6f4ef','#c0392b','WHO MOVED MY CHEESE?',5.5),K('oneminute',18,130,'#d9b84a','#1a1a1a','ONE MINUTE MANAGER',6),K('quiet',26,130,'#e8e2d4','#5a5a5a','QUIET',10,{serif:1}),
+ K('hownot',30,130,'#f6f4ef','#2e7a3a','HOW NOT TO DIE',8.5),K('secbrain',22,130,'#f6f4ef','#2a9a8a','TIAGO FORTE',8),K('sidd',16,130,'#f0eacc','#5a4a2a','SIDDHARTHA',6.5,{serif:1}),
+ F(20,130,'MALCOLM GLADWELL','#f2f0ea','#e8622a',6),K('quran',26,130,'#f4f2ec','#7a2a2a','THE QUR’AN',8,{serif:1,band:[0,16,'#2a3a8a']}),
+ K('deepwork',24,140,'#f2d23a','#1a1a1a','DEEP WORK',9),K('shallows',26,146,'#1d1d1f','#f2c63a','THE SHALLOWS',8.5),K('secret',26,150,'#5a2a1e','#f0dcc0','THE SECRET',9,{serif:1}),
+ K('dua',28,152,'#f4f1e8','#1f3a6a','THE POWER OF DU’A',8,{serif:1}),F(14,140,'','#a8282a','#f2d6b8'),K('prophet',18,140,'#3a3d36','#e9e4d6','THE PROPHET',7.5),
+ K('ikigai',26,140,'#bcdcee','#1a1a1a','I K I G A I',10),K('comm',20,138,'#f6f4ef','#c0392b','THE COMMUNICATION BOOK',6),K('ackroyd',24,134,'#2f4250','#e9e4da','ROGER ACKROYD · CHRISTIE',6.5,{serif:1}),
+ K('phone',20,130,'#f2d23a','#1f4a8a','BREAK UP WITH YOUR PHONE',5.5),K('cats',22,144,'#f4f1ea','#b8862a','IF CATS DISAPPEARED',6.5,{serif:1}),K('attnone',20,132,'#efe6d0','#c0392b','AND THEN THERE WERE NONE',5.5,{serif:1}),
+ K('focus',16,120,'#d23a4a','#fff','HOW TO FOCUS',6)]);
+flat(lingsAt+4,BY[1]-132,{id:'lings',w:262,h:26,bg:'#2e6a2e',fg:'#f2ead0',sp:'MUHAMMAD · MARTIN LINGS',fs:12,serif:1});
+
+(function(){var x=1262,base=BY[1],g=el('g',{},bks);mark(g,'tzp','#f2d27a','#1a1a1a',x,base-112,140,112);
+ el('path',{d:'M'+x+' '+base+' L'+(x+6)+' '+(base-108)+' L'+(x+140)+' '+(base-112)+' L'+(x+138)+' '+base+'Z',fill:'#f4dc8a'},g);
+ el('path',{d:'M'+(x+10)+' '+(base-60)+' q40 -30 120 -20 v58 h-120Z',fill:'#e8b84a',opacity:.5},g);
+ tx('tAAre',{x:x+22,y:base-84,'font-family':'Comic Sans MS,Chalkboard,cursive','font-size':18,fill:'#1a1a1a'},g);tx('zameeN',{x:x+44,y:base-66,'font-family':'Comic Sans MS,Chalkboard,cursive','font-size':16,fill:'#1a1a1a'},g);tx('Par',{x:x+30,y:base-48,'font-family':'Comic Sans MS,Chalkboard,cursive','font-size':16,fill:'#1a1a1a'},g);
+ tx('every child is special',{x:x+70,y:base-16,'text-anchor':'middle','font-family':'Comic Sans MS,Chalkboard,cursive','font-size':8,fill:'#3a5ab8'},g);
+ tx('Mazhar Hussain',{x:x+14,y:base-14,transform:'rotate(-90 '+(x+14)+' '+(base-14)+')','font-family':'Georgia,serif','font-style':'italic','font-size':8,fill:'#3a3a5a'},g);
+ el('circle',{cx:x+110,cy:base-80,r:4,fill:'#e2553a'},g);el('path',{d:'M'+(x+96)+' '+(base-92)+' l4 -6 l4 6 l6 1 l-5 4 l1 6 l-6 -3 l-6 3 l1 -6 l-5 -4Z',fill:'#f2c63a'},g);
+ el('path',{d:'M'+x+' '+base+' L'+(x+6)+' '+(base-108)+' L'+(x+140)+' '+(base-112)+' L'+(x+138)+' '+base+'Z',fill:'url(#lb-flat)'},g)})();
+
+// Shelf III
+row(BY[2],X0+8,[K('wordpower',26,150,'#d8282a','#fff0d0','WORD POWER MADE EASY',7),K('zen',24,152,'#f4f1ea','#3a3a3a','ZEN · SIMPLE LIVING',7,{serif:1}),K('feynman',26,150,'#2a3aa8','#f2c63a','SURELY YOU’RE JOKING, MR. FEYNMAN!',5.5),
+ K('weird',20,146,'#f2d23a','#1a1a1a','WEIRD NEWS STORIES',6.5),K('startup',24,140,'#2a5ab8','#f6f4ef','START-UP NATION',8),K('nocountry',24,150,'#d9b25a','#2a2a2a','NO COUNTRY FOR OLD MEN',6.5,{serif:1}),
+ K('rumi',28,152,'#f2ece0','#c0392b','THE ESSENTIAL RUMI',7.5,{serif:1,band:[30,26,'#e2553a']}),K('calling',26,148,'#efe6cf','#b8402a','COURAGE IS CALLING',8),K('wasted',18,146,'#f2efe6','#1f4a6a','WASTED IN ENGINEERING',6),
+ K('obsession',18,148,'#2a9ad8','#f2f0ea','GREAT INDIAN OBSESSION',5.5),K('heartb',26,150,'#e9dcb6','#b83a2a','HEART OF THE BUDDHA’S TEACHING',6,{serif:1}),K('gatsby',22,158,'#b8a03a','#1a1a1a','THE GREAT GATSBY',8,{serif:1}),
+ K('subtle',22,154,'#d8322a','#fff2e0','THE SUBTLE ART…',7),K('speech',30,164,'#6a4a2e','#f2e2c8','SPEECHES THAT CHANGED THE WORLD',7),K('attitude',20,156,'#d8282a','#f2d23a','ATTITUDE IS EVERYTHING',6.5)]);
+// red folder lying on top + pen box
+flat(X0+150,BY[2]-152,{w:150,h:6,bg:'#c8323a',fg:'#fff'});flat(X0+20,BY[2]-152,{w:120,h:14,bg:'#2a2a2a',fg:'#d8d2c8',sp:'PARKER',fs:7});
+book(X0+392,BY[2],{id:'inventions',w:34,h:164,bg:'#1d2a3a',fg:'#f2f0ea',sp:'INVENTIONS THAT CHANGED…',fs:8});
+// photo frame (abstract) + cable in the right compartment
+(function(){var g=el('g',{},bks);var f=el('g',{transform:'rotate(-5 1330 530)'},g);el('rect',{x:1286,y:452,width:96,height:156,fill:'#3a2a1c'},f);el('rect',{x:1294,y:460,width:80,height:140,fill:'#d9c0a6'},f);
+ el('circle',{cx:1334,cy:518,r:22,fill:'#b8907a',opacity:.6},f);el('path',{d:'M1302 600 Q1334 540 1366 600Z',fill:'#9a6a5a',opacity:.6},f);el('rect',{x:1294,y:460,width:80,height:140,fill:'url(#lb-flat)'},f);
+ el('path',{d:'M1160 566 q10 30 -10 40 q-30 10 -20 -20',fill:'none',stroke:'#f2f0ea','stroke-width':3},g);el('rect',{x:1210,y:592,width:46,height:20,rx:8,fill:'#f2f0ea',stroke:'#cfcac0'},g)})();
+
+// Shelf IV
+row(BY[3],X0+8,[K('ebattery',32,162,'#1f4f8a','#f2f0ea','THE ELECTRIC BATTERY',9,{band:[12,4,'#f2f0ea']}),F(20,160,'MAYANK MISHRA','#24375a','#dfe6f2',7),K('feminist',22,150,'#d8282a','#fff','SEEING LIKE A FEMINIST',6.5),
+ K('techan',22,152,'#1f4a2a','#f2d23a','TECHNICAL ANALYSIS',6.5),K('mf',26,154,'#d8282a','#fff','LET’S TALK MUTUAL FUNDS',6.5),K('money2',26,158,'#2a4a2a','#f2d0a8','LET’S TALK MONEY',8),
+ F(26,160,'THE HEART OF THE BUDDHA’S TEACHING','#cfd0d0','#4a4a4a',5.5),K('discipline',28,140,'#3a3a3a','#4a8ae8','DISCIPLINE IS DESTINY',7.5),K('astro',26,140,'#2a2a2a','#e9c56a','ASTROPHYSICS IN A HURRY',6.5,{serif:1}),
+ K('mars',24,150,'#8ad83a','#1a1a5a','MEN ARE FROM MARS',7),K('menmath',40,146,'#6a5ab8','#f2ecff','MEN OF MATHEMATICS',10,{serif:1}),F(16,150,'LOVE, EDITS & EXTRA CHEESE','#a89ad8','#2a2a4a',5),
+ K('powerh',24,150,'#b8b8bc','#1a1a1a','THE POWERHOUSE',8),K('humsafar',34,146,'#f6f2e8','#b8902a','HUMSAFAR',11),K('eng30',20,140,'#1f3a5a','#f2f0ea','30 DAYS TO BETTER ENGLISH',5.5),
+ K('bottled',26,150,'#121212','#f2d23a','BOTTLED LIGHTNING',8),K('fear',24,156,'#1d1f22','#e9e4da','F E A R',9),K('worth',18,146,'#7ab8e8','#c0392b','WORTH DYING FOR',6),
+ K('prisoners',30,144,'#3ab0c8','#1a3a4a','PRISONERS OF GEOGRAPHY',7),K('flags',30,156,'#f6f4ef','#d8282a','FLAGS OF THE WORLD',8),
+ {gap:12},{obj:function(x,b){geo(x,b);tape(x+70,b);charger(x+170,b)},w:220}]);
+
+// Shelf V
+row(BY[4],X0+8,[K('mindset',28,150,'#3ab8c8','#f6f4ef','MINDSET',10),K('think',30,146,'#c8e04a','#2a2a2a','THINK & GROW RICH',8,{serif:1}),K('law50',26,152,'#121212','#e9c56a','THE 50TH LAW',8,{serif:1}),
+ K('brief',24,146,'#f2f0ea','#1a1a1a','A BRIEF HISTORY OF TIME',6.5),K('lanier',22,142,'#2a9ab0','#10202a','TEN ARGUMENTS · LANIER',6),F(20,142,'JARON LANIER','#2a8aa0','#10202a',6),
+ K('nomud',22,146,'#f4f2ec','#2a8ab0','NO MUD, NO LOTUS',7),F(22,150,'28 STATES','#e8c83a','#2a2a2a',7),K('magic',24,154,'#4a2a1e','#f0dcc0','THE MAGIC',8,{serif:1}),
+ F(20,156,'HYDERABAD','#f2f0ea','#3a3a3a',7),K('laws100',26,156,'#f6f4ef','#c0392b','LAWS OF BUSINESS SUCCESS',6.5),K('frog',24,150,'#3aa84a','#f6f4ef','EAT THAT FROG!',8),
+ K('spanish',22,122,'#f2d23a','#2a2a2a','SPANISH',9),{w:18,h:140},{w:22,h:150},{w:16,h:134},{gap:6},{obj:function(x,b){bud(x,b)},w:150},{obj:function(x,b){gre(x,b)},w:124},{obj:function(x,b){tin(x,b)},w:56},{obj:function(x,b){bowl(x,b)},w:120}]);
+
+// objects
+function taj(x,b){var g=el('g',{},bks);el('rect',{x:x,y:b-62,width:70,height:62,rx:3,fill:'#1f2a44'},g);el('rect',{x:x,y:b-36,width:70,height:14,fill:'#2a6a4a'},g);el('rect',{x:x+35,y:b-36,width:35,height:14,fill:'#c8323a'},g);
+ tx('PETER ENGLAND',{x:x+35,y:b-26,'text-anchor':'middle','font-size':5.5,'font-family':'Inter,Arial','font-weight':700,fill:'#fff'},g);
+ el('path',{d:'M'+(x+35)+' '+(b-62)+' v-10 M'+(x+22)+' '+(b-62)+' h26',stroke:'#cfd8e0','stroke-width':3},g);
+ el('ellipse',{cx:x+35,cy:b-108,rx:38,ry:36,fill:'#fff',opacity:.14,stroke:'#fff','stroke-opacity':.55},g);
+ var t=el('g',{},g);el('rect',{x:x+16,y:b-104,width:38,height:20,fill:'#f6f2ea'},t);el('path',{d:'M'+(x+24)+' '+(b-104)+' q11 -22 22 0Z',fill:'#f6f2ea'},t);el('rect',{x:x+33,y:b-130,width:4,height:6,fill:'#f6f2ea'},t);
+ [x+12,x+56].forEach(function(mx){el('rect',{x:mx,y:b-114,width:3,height:30,fill:'#f6f2ea'},t)});el('path',{d:'M'+(x+28)+' '+(b-84)+' v-10 a7 7 0 0 1 14 0 v10',fill:'#d8cfc0'},t);
+ el('path',{d:'M'+(x+50)+' '+(b-128)+' q8 -6 10 4 q-2 8 -10 10',fill:'#d8323a',opacity:.7},g);el('path',{d:'M'+(x+8)+' '+(b-126)+' q10 -14 24 -10',stroke:'#fff',opacity:.5,'stroke-width':2,fill:'none'},g)}
+function bud(x,b){var g=el('g',{transform:'translate('+x+' '+b+')'},bks);
+ el('ellipse',{cx:70,cy:-4,rx:66,ry:9,fill:'#000',opacity:.3,filter:'url(#lb-b4)'},g);
+ el('path',{d:'M12 -2 Q70 -26 128 -2 L124 -22 Q70 -40 16 -22Z',fill:'#7a4a1a'},g);for(var i=0;i<26;i++)el('circle',{cx:20+i*4,cy:-12+Math.sin(i)*3,r:1.6,fill:'#e0a83a'},g);
+ el('path',{d:'M22 -22 Q70 -60 118 -22 Q96 -36 70 -36 Q44 -36 22 -22Z',fill:'url(#lb-bronze)'},g);
+ el('path',{d:'M46 -36 Q42 -76 56 -92 Q70 -104 84 -92 Q98 -76 94 -36Z',fill:'url(#lb-bronze)'},g);
+ el('path',{d:'M52 -86 Q70 -62 90 -86 L94 -40 Q70 -28 46 -40Z',fill:'#7a4a1a',opacity:.85},g);for(var i=0;i<24;i++)el('circle',{cx:54+(i%6)*6.5,cy:-80+(i/6|0)*9,r:1.3,fill:'#e6b54a'},g);
+ el('ellipse',{cx:70,cy:-42,rx:15,ry:6,fill:'#151311'},g);el('ellipse',{cx:70,cy:-110,rx:14,ry:16,fill:'url(#lb-bronze)'},g);
+ for(var i=0;i<12;i++)el('circle',{cx:59+(i%4)*7,cy:-124+(i/4|0)*5,r:1.5,fill:'#2a2622'},g);el('path',{d:'M66 -132 L70 -150 L74 -132Z',fill:'#1a1714'},g);el('circle',{cx:70,cy:-150,r:2,fill:'#e6b54a'},g);
+ el('path',{d:'M82 -120 Q90 -106 82 -94',stroke:'#fff',opacity:.25,'stroke-width':2,fill:'none'},g)}
+function gre(x,b){var g=el('g',{},bks);mark(g,'gre','#4a4a8a','#ffffff',x,b-54,112,54);el('rect',{x:x,y:b-54,width:112,height:54,fill:'#4a4a8a'},g);el('rect',{x:x,y:b-54,width:112,height:54,fill:'url(#lb-flat)'},g);
+ tx('GRE',{x:x+10,y:b-24,'font-family':'Inter,Arial,sans-serif','font-weight':700,'font-size':16,fill:'#fff'},g);tx('500 VOCABULARY FLASHCARDS',{x:x+10,y:b-10,'font-family':'Inter,Arial,sans-serif','font-size':6.5,fill:'#e6e6f6'},g)}
+function tin(x,b){var g=el('g',{},bks);el('rect',{x:x,y:b-74,width:42,height:74,rx:4,fill:'url(#lb-steel)'},g);for(var i=0;i<3;i++)el('rect',{x:x,y:b-62+i*24,width:42,height:2,fill:'#3a322c',opacity:.5},g);
+ [['#2a5a8a',-8],['#c0392b',4],['#222',12],['#2e8b57',-2]].forEach(function(p,i){el('rect',{x:x+10+i*6,y:b-104-i*3,width:3.5,height:40,fill:p[0],transform:'rotate('+p[1]+' '+(x+12+i*6)+' '+(b-74)+')'},g)})}
+function bowl(x,b){var g=el('g',{},bks);el('path',{d:'M'+x+' '+(b-46)+' q55 70 110 0Z',fill:'#cfd8dc',opacity:.35,stroke:'#fff','stroke-opacity':.6},g);
+ for(var i=0;i<9;i++)el('circle',{cx:x+22+i*8,cy:b-30+(i%3)*4,r:4,fill:['#e8b23a','#2a8a6a','#c0392b'][i%3],opacity:.7},g);el('path',{d:'M'+(x+20)+' '+(b-50)+' q30 -26 70 -6 q-10 14 -40 14Z',fill:'#151515'},g)}
+function geo(x,b){var g=el('g',{transform:'rotate(-8 '+(x+22)+' '+b+')'},bks);el('rect',{x:x,y:b-74,width:46,height:74,fill:'#dfe4e8'},g);el('rect',{x:x,y:b-74,width:46,height:74,fill:'url(#lb-flat)'},g);
+ tx('GEOKRAFT',{x:x+23,y:b-14,'text-anchor':'middle','font-family':'Inter,Arial','font-weight':700,'font-size':7,fill:'#2a5ab8'},g);el('circle',{cx:x+23,cy:b-46,r:14,fill:'#a8b8c8',opacity:.7},g)}
+function tape(x,b){var g=el('g',{},bks);for(var i=0;i<3;i++){var y=b-14-i*22;el('ellipse',{cx:x+44,cy:y,rx:44,ry:10,fill:'#e8e2d0',opacity:.85,stroke:'#cfc6b0'},g);el('rect',{x:x,y:y-12,width:88,height:12,fill:'#ece6d4',opacity:.8},g);el('ellipse',{cx:x+44,cy:y-12,rx:44,ry:10,fill:'#f4efe2',stroke:'#cfc6b0'},g);el('ellipse',{cx:x+44,cy:y-12,rx:28,ry:6,fill:'#fff',stroke:'#c8323a','stroke-width':1.5,'stroke-dasharray':'3 3'},g)}}
+function charger(x,b){var g=el('g',{},bks);el('rect',{x:x,y:b-40,width:44,height:40,rx:6,fill:'#f6f6f4',stroke:'#cfcfc8'},g);el('rect',{x:x-12,y:b-30,width:12,height:3,fill:'#b8b8b0'},g);el('rect',{x:x-12,y:b-16,width:12,height:3,fill:'#b8b8b0'},g);
+ el('path',{d:'M'+(x+44)+' '+(b-18)+' q40 8 30 18 q-60 10 -100 -2',fill:'none',stroke:'#f2f0ea','stroke-width':3},g)}
+
+// spider plant on the top right, its runners trailing down the right side
+(function(){var g=el('g',{},fr),cx=1356,by=BY[0]-110;
+ el('ellipse',{cx:cx,cy:by,rx:36,ry:4,fill:'#000',opacity:.25,filter:'url(#lb-b2)'},g);
+ el('path',{d:'M'+(cx-30)+' '+(by-34)+' L'+(cx+30)+' '+(by-34)+' L'+(cx+22)+' '+by+' L'+(cx-22)+' '+by+'Z',fill:'#6f8466'},g);
+ el('rect',{x:cx-33,y:by-40,width:66,height:8,rx:3,fill:'#5e7256'},g);el('path',{d:'M'+(cx-24)+' '+(by-22)+' h48',stroke:'#e8dcc0','stroke-width':1.5,opacity:.5},g);el('path',{d:'M'+(cx-30)+' '+(by-34)+' L'+(cx-22)+' '+by,stroke:'#000',opacity:.12,'stroke-width':6},g);
+ var run=el('g',{class:'lb-sway2'},g);
+ function leaf(x,y,dx,h,dr,w,par){var d='M'+x+' '+y+' Q'+(x+dx*.45)+' '+(y-h)+' '+(x+dx)+' '+(y+dr);el('path',{d:d,fill:'none',stroke:'#3f7a34','stroke-width':w,'stroke-linecap':'round'},par);el('path',{d:d,fill:'none',stroke:'#eef0c8','stroke-width':w*.32,'stroke-linecap':'round',opacity:.9},par)}
+ function baby(x,y,par){[[-14,6,8],[14,6,8],[-6,10,12],[8,9,12],[0,12,4]].forEach(function(l){leaf(x,y,l[0],l[1],l[2],3,par)})}
+ var R=[[cx+18,by-30,'C 1420 '+(by+40)+' 1396 '+(by+170)+' 1412 '+(by+300)+' S 1404 '+(by+470)+' 1414 '+(by+560)],[cx+6,by-30,'C 1398 '+(by+30)+' 1380 '+(by+120)+' 1398 '+(by+220)],[cx-10,by-28,'C 1300 '+(by+10)+' 1290 '+(by+60)+' 1300 '+(by+100)]];
+ R.forEach(function(q){var pth=el('path',{d:'M'+q[0]+' '+q[1]+' '+q[2],fill:'none',stroke:'#c8c8a0','stroke-width':1.6},run);
+  var L=0;try{L=pth.getTotalLength()}catch(e){}for(var t=.3;t<=1.001;t+=.23){if(!L)break;var pt=pth.getPointAtLength(L*Math.min(t,1));baby(pt.x,pt.y,run)}});
+ var lv=el('g',{class:'lb-sway3'},g);
+ [[-70,40,60],[-56,60,30],[-40,70,10],[-24,74,-6],[-8,80,-30],[8,82,-28],[22,76,-4],[38,70,14],[54,60,34],[66,44,70],[-62,30,90],[48,34,110],[-30,50,40],[30,52,50]].forEach(function(l){leaf(cx,by-40,l[0],l[1],l[2],6,lv)});
+})();
+
+// FMFP '22 lanyard hanging from shelf III
+(function(){var g=el('g',{},fr);el('path',{d:'M1250 628 q-26 70 10 112 q36 -42 14 -112',fill:'none',stroke:'#2a3ab8','stroke-width':9},g);tx('FMFP ’22',{x:1248,y:690,transform:'rotate(80 1248 690)','font-family':'Inter,Arial','font-weight':700,'font-size':7,fill:'#fff'},g);
+ el('rect',{x:1254,y:736,width:12,height:14,rx:2,fill:'#9aa0a6'},g)})();
+
+
+/* ---------- sliding door + laptop on the left ---------- */
+(function(){var g=$('lb-left');
+ el('rect',{x:0,y:0,width:262,height:30,fill:'#2a2826'},g);el('rect',{x:0,y:30,width:262,height:8,fill:'#9aa0a6'},g);
+ el('rect',{x:0,y:38,width:252,height:662,fill:'#2b2b2c'},g);el('rect',{x:0,y:38,width:252,height:662,fill:'#2b2b2c',filter:'url(#lb-fab)'},g);
+ el('path',{d:'M0 300 Q70 230 110 400 Q140 540 50 620 L0 630Z',fill:'#000',opacity:.25,filter:'url(#lb-b14)'},g);
+ el('rect',{x:226,y:300,width:8,height:150,rx:4,fill:'#1a1a1a'},g);el('rect',{x:227,y:300,width:2,height:150,fill:'#5a5a5a'},g);
+ el('rect',{x:0,y:700,width:262,height:14,fill:'#d8d4cc'},g);el('rect',{x:0,y:700,width:262,height:2,fill:'#fff',opacity:.8},g);
+ el('rect',{x:0,y:714,width:252,height:296,fill:'#bdb8b0'},g);el('rect',{x:0,y:714,width:252,height:296,fill:'#bdb8b0',filter:'url(#lb-fab)'},g);
+ el('rect',{x:0,y:714,width:252,height:12,fill:'#000',opacity:.18,filter:'url(#lb-b4)'},g);
+ el('rect',{x:250,y:38,width:12,height:972,fill:'#111',opacity:.5,filter:'url(#lb-b4)'},g);
+ // laptop
+ el('ellipse',{cx:126,cy:702,rx:104,ry:6,fill:'#000',opacity:.35,filter:'url(#lb-b2)'},g);
+ el('ellipse',{cx:126,cy:640,rx:150,ry:110,fill:'url(#lb-bulb)',opacity:.35},g);
+ el('path',{d:'M38 690 L214 690 L232 700 L20 700Z',fill:'#b8b8bc'},g);el('rect',{x:96,y:692,width:60,height:4,rx:2,fill:'#8a8a90'},g);
+ el('path',{d:'M44 690 L54 566 L200 566 L208 690Z',fill:'#cfcfd4'},g);el('path',{d:'M52 684 L60 574 L194 574 L201 684Z',fill:'url(#lb-scr)'},g);
+
+ var cp=el('clipPath',{id:'lb-scrclip'},g);el('path',{d:'M52 684 L60 574 L194 574 L201 684Z'},cp);
+ var sc=el('g',{'clip-path':'url(#lb-scrclip)'},g);
+ el('rect',{x:40,y:560,width:180,height:140,fill:'#06040a'},sc);
+ el('ellipse',{cx:128,cy:628,rx:80,ry:46,fill:'#2a1a3a',opacity:.6,filter:'url(#lb-b14)'},sc);
+ for(var i=0;i<26;i++)el('circle',{cx:(56+r()*142).toFixed(1),cy:(576+r()*104).toFixed(1),r:(r()*.7+.2).toFixed(2),fill:'#fff',opacity:(r()*.6+.2).toFixed(2),class:i%3?'':'lb-tw'},sc);
+ var hh=el('g',{transform:'translate(127 624) scale(.15) translate(-400 -112)'},sc);var hr=el('g',{transform:'rotate(-17 400 112)'},hh);
+ el('image',{href:'img/intro/god.webp',x:398.8,y:2.8,width:522,height:165},hr);el('image',{href:'img/intro/adam.webp',x:-117.2,y:38.8,width:520.8,height:183},hr);
+ el('circle',{cx:400,cy:112,r:46,fill:'url(#lb-bulb)',class:'lb-spark'},hh);el('circle',{cx:400,cy:112,r:8,fill:'#fff6dc',class:'lb-spark'},hh);
+ tx('MAZHAR HUSSAIN',{x:127,y:672,'text-anchor':'middle','font-family':'Georgia,serif','font-size':6.5,'letter-spacing':2.2,fill:'#f2dcb8'},sc);
+ el('path',{d:'M60 574 L194 574 L201 684 L52 684Z',fill:'#fff',opacity:.05},g);
+ // chair, back towards us
+ var ch=el('g',{},g);el('ellipse',{cx:150,cy:1004,rx:84,ry:7,fill:'#000',opacity:.35,filter:'url(#lb-b4)'},ch);
+ [[96,880,84,1004],[206,880,218,1004],[118,888,124,990],[184,888,178,990]].forEach(function(l){el('path',{d:'M'+l[0]+' '+l[1]+' L'+l[2]+' '+l[3],stroke:'#4a2812','stroke-width':8,'stroke-linecap':'round'},ch)});
+ el('path',{d:'M84 862 h132 a8 8 0 0 1 8 8 v12 h-148 v-12 a8 8 0 0 1 8 -8Z',fill:'url(#lb-teak)'},ch);
+ el('path',{d:'M96 866 V748 M204 866 V748',stroke:'#5a3018','stroke-width':10,'stroke-linecap':'round'},ch);
+ el('path',{d:'M90 742 Q150 722 210 742 L210 782 Q150 764 90 782Z',fill:'url(#lb-teak)'},ch);el('path',{d:'M90 742 Q150 722 210 742',stroke:'#e8b080','stroke-width':2,fill:'none',opacity:.8},ch);
+ for(var i=0;i<3;i++)el('rect',{x:118+i*26,y:778,width:9,height:86,rx:3,fill:'#6a3a1a'},ch);
+ el('path',{d:'M90 742 Q150 722 210 742 L210 782 Q150 764 90 782Z',fill:'#7a4422',filter:'url(#lb-wood)'},ch);
+ // potted plant on the floor beside the chair
+ var pl=el('g',{},g);el('path',{d:'M8 1006 L14 934 h52 L72 1006Z',fill:'#c86a3a'},pl);el('rect',{x:10,y:926,width:60,height:12,rx:3,fill:'#a8552a'},pl);el('path',{d:'M14 934 h52',stroke:'#000',opacity:.2},pl);
+ [[40,928,14,780,-14],[40,928,30,740,-4],[40,928,52,756,8],[40,928,66,800,18],[40,928,24,820,-22],[40,928,58,836,24]].forEach(function(l,i){
+  el('path',{d:'M'+l[0]+' '+l[1]+' Q'+(l[0]+(l[2]-l[0])*.3)+' '+((l[1]+l[3])/2)+' '+l[2]+' '+l[3]+' Q'+(l[2]+(i%2?6:-6))+' '+((l[1]+l[3])/2+20)+' '+(l[0]+(i%2?6:-4))+' '+l[1]+'Z',fill:i%2?'#2f6a34':'#3f8a3e',stroke:'#1f4a22','stroke-width':.8},pl);
+  el('path',{d:'M'+l[0]+' '+l[1]+' Q'+(l[0]+(l[2]-l[0])*.3)+' '+((l[1]+l[3])/2)+' '+l[2]+' '+l[3],fill:'none',stroke:'#d8e8a0','stroke-width':1,opacity:.45},pl)});
+})();
+// dust in the light
+for(var i=0;i<60;i++){var c=el('circle',{cx:(1200+r()*400).toFixed(0),cy:(500+r()*500).toFixed(0),r:(r()*1.4+.4).toFixed(1),fill:'#fff3d6'},$('lb-dust'));c.style.animationDelay=(-r()*18).toFixed(1)+'s';c.style.animationDuration=(14+r()*8).toFixed(1)+'s'}
+/* ---------- tooltip + open ---------- */
+var tip=$('lb-tip'),room=$('lb-room');
+[].forEach.call(document.querySelectorAll('#lb-sv .lb-bk'),function(g){var id=g.dataset.id;
+ g.addEventListener('mouseenter',function(){var b=g.getBoundingClientRect(),rr=room.getBoundingClientRect();tip.textContent=B[id].t;tip.style.left=(b.left-rr.left+b.width/2)+'px';tip.style.top=(b.top-rr.top)+'px';tip.classList.add('on')});
+ g.addEventListener('mouseleave',function(){tip.classList.remove('on')});
+ g.addEventListener('click',function(){pull(id)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pull(id)}})});
+$('lb-count').textContent=order.length+' books on the shelf can be opened. The rest are well loved, or still waiting their turn.';
+function pull(id){var g=document.querySelector('#lb-sv .lb-bk[data-id="'+id+'"]');tip.classList.remove('on');if(g){g.classList.add('lb-hit');setTimeout(function(){g.classList.add('lb-pull')},260);setTimeout(function(){g.classList.remove('lb-pull','lb-hit')},1000)}setTimeout(function(){open(id)},g?560:0)}
+
+var sheet=$('lb-sheet'),art=$('lb-art'),txt=$('lb-txt'),cur=null;document.body.appendChild(sheet);
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function open(id){var b=B[id],c=b.c||{bg:'#3a2a1c',fg:'#f2e4cf'};cur=id;
+ art.innerHTML='<div class="lb-book"><div class="bk-shadow"></div><div class="lb-lp"><span>'+esc(SH[b.s].split(' · ')[1])+'</span></div><div class="lb-pg"><b>'+esc(b.t)+'</b>'+esc(b.a)+(b.y?', '+b.y:'')+'<i>From the shelf of Mazhar Hussain</i></div><div class="lb-cv"><div class="f" style="background:'+c.bg+';color:'+c.fg+'"><small>'+esc(b.a)+'</small><span class="em"></span><h5>'+esc(b.t)+'</h5></div><div class="b"><span>Ex Libris<br>Mazhar Hussain</span></div></div></div><p class="shelf">'+esc(SH[b.s])+'</p><p class="lb-gsh"><span class="gm">Swipe sideways for the next · Pull down to close</span><span class="gd">← → for the next · Esc to close</span></p>';
+ var ppl=people(b.a),same=[],kin=[];order.forEach(function(o){if(o===id)return;var pa=people(B[o].a);if(ppl.some(function(x){return pa.indexOf(x)>=0}))same.push(o);else if(B[o].g===b.g)kin.push(o)});
+ kin=kin.sort(function(x,y){return ((x.charCodeAt(0)*7+id.length)%13)-((y.charCodeAt(0)*7+id.length)%13)}).slice(0,4);
+ function chips(l){return '<div class="lb-chips">'+l.map(function(o){return '<button type="button" data-go="'+o+'">'+esc(B[o].t)+'</button>'}).join('')+'</div>'}
+ txt.innerHTML='<p class="role">'+esc(SH[b.s].split(' · ')[0])+(b.y?' · '+b.y:'')+'</p><h3 id="lb-pname">'+esc(b.t)+'</h3><p class="by">'+esc(b.a)+'</p>'
+  +'<dl class="lb-facts"><div><dt>Genre</dt><dd>'+esc(b.g||'Other')+'</dd></div><div><dt>Shelf</dt><dd>'+esc(SH[b.s].split(' · ')[1])+'</dd></div><div><dt>First Published</dt><dd>'+(b.y||'—')+'</dd></div></dl>'
+  +'<h4>What It Is About</h4>'+b.about.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<h4>In One Line</h4><blockquote>'+esc(b.line)+'</blockquote>'
+  +(same.length?'<h4>More by '+esc(ppl.length>1?'These Authors':ppl[0])+' on My Shelf</h4>'+chips(same):'')
+  +(kin.length?'<h4>Also in '+esc(b.g)+'</h4>'+chips(kin):'');
+ [].forEach.call(txt.querySelectorAll('[data-go]'),function(bt){bt.onclick=function(){art.parentNode.style.setProperty('--dx','40px');open(bt.dataset.go)}});
+ sheet.classList.add('lb-on');sheet.setAttribute('aria-hidden','false');art.parentNode.scrollTop=0;
+ var dc=art.parentNode;dc.classList.remove('lb-sw');void dc.offsetWidth;dc.classList.add('lb-sw');
+ var bk=art.querySelector('.lb-book');setTimeout(function(){bk.classList.add('open')},380)}
+function shut(){sheet.classList.remove('lb-on');sheet.setAttribute('aria-hidden','true')}
+function step(n){var i=order.indexOf(cur);art.parentNode.style.setProperty('--dx',(n>0?40:-40)+'px');open(order[(i+n+order.length)%order.length])}
+$('lb-close').addEventListener('click',shut);sheet.addEventListener('click',function(e){if(e.target===sheet)shut()});
+$('lb-prev').addEventListener('click',function(e){e.stopPropagation();step(-1)});$('lb-next').addEventListener('click',function(e){e.stopPropagation();step(1)});
+document.addEventListener('keydown',function(e){if(!sheet.classList.contains('lb-on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+(function(){var d=art.parentNode,x0=null,y0=0,pull=false;
+d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;pull=d.scrollTop<=2;d.style.transition='none'},{passive:true});
+d.addEventListener('touchmove',function(e){if(x0==null)return;var dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(pull&&dy>0&&dy>Math.abs(dx)){d.style.transform='translateY('+(dy*.6).toFixed(0)+'px)';sheet.style.background='rgba(10,7,5,'+Math.max(.15,.6-dy/700).toFixed(2)+')'}},{passive:true});
+d.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;d.style.transition='';d.style.transform='';sheet.style.background='';
+ if(pull&&dy>110&&dy>Math.abs(dx)){shut();return}
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true})})();
+
+/* ---------- reading table: books come and go ---------- */
+(function(){var slot=$('lb-tslot'),info=$('lb-tinfo'),dots=$('lb-tdots'),tab=$('lb-table');if(!slot)return;
+ var seq=order.slice(),i=seq.indexOf('rah');if(i<0)i=0;var cur=null,timer=null,vis=false,hold=false;
+ function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function make(id){var b=B[id],c=b.c||{bg:'#3a2a1c',fg:'#f2e4cf'},d=document.createElement('button');d.type='button';d.className='lb-tbk in-r';
+  d.style.background=c.bg;d.style.color=c.fg;d.setAttribute('aria-label','Open '+b.t);
+  var fs=b.t.length>34?13:b.t.length>20?16:19;d.innerHTML='<small>'+esc2(b.a)+'</small><i></i><b style="font-size:'+(innerWidth<600?Math.round(fs*.74):fs)+'px">'+esc2(b.t)+'</b>';
+  d.addEventListener('click',function(){pull(id)});return d}
+ function show(){var id=seq[i%seq.length],b=B[id];
+  if(cur){var o=cur;o.classList.add('out-l');setTimeout(function(){o.remove()},950)}
+  cur=make(id);slot.appendChild(cur);void cur.offsetWidth;cur.classList.remove('in-r');
+  info.classList.add('fade');setTimeout(function(){
+   info.innerHTML='<p class="tk">On the Reading Table</p><h4>'+esc2(b.t)+'</h4><p class="ta">'+esc2(b.a)+(b.y?' · '+b.y:'')+'</p><p class="tp">'+esc2(b.about[0])+'</p><button type="button">Read it</button>';
+   info.querySelector('button').onclick=function(){pull(id)};info.classList.remove('fade')},cur.previousSibling?380:0);
+  dots.textContent=((i%seq.length)+1)+' / '+seq.length}
+ function tick(){if(!vis||hold||sheet.classList.contains('lb-on'))return;i++;show()}
+ show();
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(tab);else vis=true;
+ tab.addEventListener('mouseenter',function(){hold=true});tab.addEventListener('mouseleave',function(){hold=false});
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(tick,3800);
+ else{timer=setInterval(tick,8000)}
+})();
+
+/* ---------- shelf analysis ---------- */
+(function(){var tot=order.length,gc=GEN.map(function(g){return[g[0],g[1].filter(function(id){return order.indexOf(id)>=0})]}).sort(function(a,b){return b[1].length-a[1].length});
+ var A={};order.forEach(function(id){people(B[id].a).forEach(function(p){(A[p]=A[p]||[]).push(id)})});
+ var na=Object.keys(A).length,top=Object.keys(A).filter(function(k){return A[k].length>1}).sort(function(a,b){return A[b].length-A[a].length||a.localeCompare(b)});
+ var ys=order.map(function(id){return B[id].y}).filter(Boolean).sort(),dec={};ys.forEach(function(y){var d=Math.floor(y/10)*10;dec[d]=(dec[d]||0)+1});
+ $('lb-tiles').innerHTML=[[tot,'books on the shelf'],[na,'different authors'],[gc.length,'genres'],[ys[0]+'–'+ys[ys.length-1],'span of first publication']].map(function(t){return '<div class="lb-tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+ var mx=gc[0][1].length,gb=$('lb-gbars');
+ gb.innerHTML=gc.map(function(g,i){return '<button type="button" class="lb-bar" data-i="'+i+'" aria-label="'+g[0]+': '+g[1].length+' books"><span class="nm">'+g[0]+'</span><span class="tr"><span class="fl" style="width:0" data-w="'+(g[1].length/mx*100).toFixed(1)+'"></span></span><span class="vl">'+g[1].length+'</span></button>'}).join('');
+ var amx=A[top[0]].length;$('lb-abars').innerHTML=top.map(function(k){return '<div class="lb-bar" style="cursor:default" title="'+A[k].map(function(id){return B[id].t}).join(' · ').replace(/"/g,'')+'"><span class="nm">'+k+'</span><span class="tr"><span class="fl" style="width:0" data-w="'+(A[k].length/amx*100).toFixed(1)+'"></span></span><span class="vl">'+A[k].length+'</span></div>'}).join('');
+ var ds=Object.keys(dec).sort(),dmx=Math.max.apply(null,ds.map(function(d){return dec[d]}));
+ $('lb-dec').innerHTML=ds.map(function(d){return '<div title="'+dec[d]+' books from the '+d+'s"><em>'+dec[d]+'</em><i style="height:'+Math.max(4,dec[d]/dmx*96)+'px"></i>'+("'"+String(d).slice(2))+'</div>'}).join('');
+ var since2010=ys.filter(function(y){return y>=2010}).length,pct=function(n){return Math.round(n/tot*100)+'%'};
+ var gi=function(n){for(var i=0;i<gc.length;i++)if(gc[i][0]===n)return gc[i][1].length;return 0};
+ $('lb-sum').innerHTML='Mostly a <b>self-improvement and big-ideas</b> shelf: '+gi('Self-Help & Productivity')+' books on habits, focus and discipline, and '+gi('History, Society & the World')+' on history, society and how the world works. '
+  +'<b>'+top[0]+'</b> is the author I return to most, with '+A[top[0]].length+' books on mindfulness and attention, and '+(top.length-1)+' other authors appear more than once, among them Robert Greene, Ryan Holiday and Yuval Noah Harari. '
+  +'Faith and mindfulness ('+gi('Mindfulness & Faith')+') sit beside science and technology ('+gi('Science & Technology')+'), and three books are about the batteries I work on. '
+  +'It is a modern shelf: '+pct(since2010)+' of the dated books were first published in 2010 or later, with a few old anchors going back to '+ys[0]+'.';
+ var sel=-1;function lightOff(){[].forEach.call(document.querySelectorAll('#lb-sv .lb-gen'),function(e){e.classList.remove('lb-gen')})}
+ [].forEach.call(gb.querySelectorAll('.lb-bar'),function(bt){bt.addEventListener('click',function(){var i=+bt.dataset.i;lightOff();[].forEach.call(gb.querySelectorAll('.lb-bar'),function(x){x.classList.remove('on')});
+  if(sel===i){sel=-1;$('lb-gsel').textContent='';return}sel=i;bt.classList.add('on');gc[i][1].forEach(function(id){var g=document.querySelector('#lb-sv .lb-bk[data-id="'+id+'"]');if(g)g.classList.add('lb-gen')});
+  $('lb-gsel').innerHTML='<b>'+gc[i][1].length+' books</b> now glow on the shelf: '+gc[i][1].map(function(id){return B[id].t}).join(', ')+'.';
+  var r=room.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*.6)room.scrollIntoView({behavior:'smooth',block:'center'})})});
+ var done=false,go=function(){if(done)return;done=true;[].forEach.call(document.querySelectorAll('#lb-an .fl'),function(f){f.style.width=f.dataset.w+'%'})};
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)go()}).observe($('lb-an'));else go();
+})();
+
+/* ---------- soft ambience (generated, no recordings) ---------- */
+(function(){var bt=$('lb-snd'),AC=window.AudioContext||window.webkitAudioContext;if(!bt||!AC){if(bt)bt.style.display='none';return}
+ var ac=null,master=null,on=false,vis=true,chordT=null,pageT=null,ci=0;
+ var CH=[[174.61,220,261.63,329.63],[220,261.63,329.63,392],[146.83,220,261.63,349.23],[130.81,196,246.94,329.63]];
+ function noise(kind){var n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),last=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;if(kind==='brown'){last=(last+.02*w)/1.02;d[i]=last*3.2}else d[i]=w}var s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
+ function build(){ac=new AC();master=ac.createGain();master.gain.value=0;
+  var dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.42;fb.gain.value=.38;wet.gain.value=.35;dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
+  master.connect(ac.destination);ac.__fx=dl;
+  var br=noise('brown'),lp=ac.createBiquadFilter(),bg=ac.createGain();lp.type='lowpass';lp.frequency.value=380;bg.gain.value=.10;br.connect(lp);lp.connect(bg);bg.connect(master);br.start();
+  var rn=noise('white'),bp=ac.createBiquadFilter(),rg=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.6;rg.gain.value=.012;lfo.frequency.value=.07;lg.gain.value=.006;lfo.connect(lg);lg.connect(rg.gain);rn.connect(bp);bp.connect(rg);rg.connect(master);rn.start();lfo.start()}
+ function chord(){if(!on)return;var t=ac.currentTime,c=CH[ci++%CH.length];
+  c.forEach(function(f,k){[1,2].forEach(function(m){var o=ac.createOscillator(),g=ac.createGain(),f2=ac.createBiquadFilter();o.type=m===1?'sine':'triangle';o.frequency.value=f*(m===2?.5:1);o.detune.value=(k-1.5)*4;f2.type='lowpass';f2.frequency.value=900;
+   var pk=m===1?.022:.012;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+3.5);g.gain.setValueAtTime(pk,t+6.5);g.gain.linearRampToValueAtTime(0,t+10.5);
+   o.connect(f2);f2.connect(g);g.connect(master);g.connect(ac.__fx);o.start(t);o.stop(t+11)})});
+  var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=c[3]*2;g.gain.setValueAtTime(0,t+1.5);g.gain.linearRampToValueAtTime(.014,t+1.55);g.gain.exponentialRampToValueAtTime(.0001,t+5.5);o.connect(g);g.connect(master);g.connect(ac.__fx);o.start(t+1.5);o.stop(t+6);
+  chordT=setTimeout(chord,8000)}
+ function page(){if(!on)return;var t=ac.currentTime,s=noise('white'),hp=ac.createBiquadFilter(),g=ac.createGain();hp.type='bandpass';hp.frequency.value=2400;hp.Q.value=.8;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.linearRampToValueAtTime(.02,t+.25);g.gain.linearRampToValueAtTime(.045,t+.32);g.gain.exponentialRampToValueAtTime(.0001,t+.7);
+  s.connect(hp);hp.connect(g);g.connect(master);s.start(t);s.stop(t+.8);pageT=setTimeout(page,14000+Math.random()*12000)}
+ function fade(v){var t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(v,t+1.6)}
+ function start(){if(!ac)build();ac.resume();on=true;fade(.8);clearTimeout(chordT);clearTimeout(pageT);chord();pageT=setTimeout(page,6000)}
+ function stop(){on=false;clearTimeout(chordT);clearTimeout(pageT);if(ac){fade(0);setTimeout(function(){if(!on)ac.suspend()},1800)}}
+ bt.addEventListener('click',function(){var want=!bt.classList.contains('lb-son');bt.classList.toggle('lb-son',want);bt.setAttribute('aria-pressed',want);bt.setAttribute('aria-label',want?'Stop the room ambience':'Play soft room ambience');if(want)start();else stop()});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!bt.classList.contains('lb-son'))return;if(vis&&!on)start();else if(!vis&&on)stop()}).observe($('library'));
+ document.addEventListener('visibilitychange',function(){if(!bt.classList.contains('lb-son'))return;if(document.hidden)stop();else if(vis)start()});
+})();
+})();
+</script>
 </div></section>
 <script>
 (function(){
