@@ -1221,12 +1221,67 @@ textarea{min-height:130px;resize:vertical}
 #life.reveal{animation:lfin .9s ease both}@keyframes lfin{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#life.reveal,#beyond.nudge #bgo{animation:none}}
 </style>
+<style>
+#bgo{transition:opacity .4s,transform .5s cubic-bezier(.5,0,.2,1),max-height .6s,margin .6s,padding .6s,background .3s,color .3s,box-shadow .3s;max-height:90px}
+#beyond.ask #bgo{opacity:0;transform:scale(.7);max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;pointer-events:none}
+.bsure{display:grid;grid-template-rows:0fr;opacity:0;width:min(92vw,460px);margin:0 auto;transition:grid-template-rows .8s cubic-bezier(.5,0,.2,1) .15s,opacity .6s .25s,margin .6s}
+.bsure>div{overflow:hidden}
+#beyond.ask .bsure{grid-template-rows:1fr;opacity:1;margin-top:30px}
+.bcard{padding:24px 22px 20px;border-radius:20px;background:linear-gradient(180deg,var(--bg),var(--bg2));box-shadow:0 24px 50px -30px rgba(90,45,15,.55),0 0 0 1px color-mix(in srgb,var(--cu2) 30%,transparent);display:flex;flex-direction:column;align-items:center;text-align:center}
+.bcard .bq1{font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ac);margin:0}
+.bcard .bh{font:400 28px/1.15 var(--serif);margin:8px 0 14px;color:var(--ink)}.bcard .bh em{color:var(--cu2)}
+.bcard .bline{display:block;width:0;height:1px;background:linear-gradient(90deg,transparent,var(--cu2),transparent);transition:width 1s .7s}
+#beyond.ask .bcard .bline{width:70%}
+.bcard blockquote{font:italic 400 18px/1.45 var(--serif);color:var(--ink);margin:16px 4px 6px;opacity:0;transform:translateY(8px);transition:opacity .8s 1s,transform .8s 1s,filter .3s}
+.bcard cite{font:600 10px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .8s 1.3s}
+.bcard .badv{font:15px/1.55 var(--serif);color:var(--mute);margin:14px 6px 4px;opacity:0;transition:opacity .8s 1.6s}
+#beyond.ask .bcard blockquote{opacity:1;transform:none}#beyond.ask .bcard cite,#beyond.ask .bcard .badv{opacity:1}
+.bcard .bano,.bcard .bnope{font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);background:none;border:none;cursor:pointer;padding:8px}
+.bcard .bnope{margin-top:6px;opacity:0;transition:opacity .6s 2.3s}#beyond.ask .bcard .bnope{opacity:1}
+.bslide{position:relative;margin-top:14px;width:min(80vw,330px);height:62px;border-radius:999px;background:linear-gradient(180deg,var(--pn1),var(--pn2));box-shadow:inset 0 2px 6px rgba(90,50,20,.18),0 0 0 1px color-mix(in srgb,var(--cu2) 50%,transparent);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(10px);transition:opacity .7s 2s,transform .7s 2s,box-shadow .4s}
+#beyond.ask .bslide{opacity:1;transform:none}
+.bslide .fill{position:absolute;left:5px;top:5px;bottom:5px;width:52px;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--cu2) 25%,transparent),color-mix(in srgb,var(--cu2) 55%,transparent));pointer-events:none}
+.bslide .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:46px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:transparent;background:linear-gradient(100deg,var(--cool) 0%,var(--cool) 40%,#fff3e0 50%,var(--cool) 60%,var(--cool) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:bsh 2.8s linear infinite;pointer-events:none}
+@keyframes bsh{0%{background-position:100% 0}100%{background-position:-60% 0}}
+.bslide .txt i{font-style:normal;margin-left:8px;letter-spacing:0;display:inline-block;animation:bnudg 1.4s ease-in-out infinite}
+@keyframes bnudg{50%{transform:translateX(4px)}}
+.bslide .knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;cursor:grab;display:flex;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 35% 28%,#e8a06a,#b4693a 55%,#8a4a22);box-shadow:0 6px 14px -4px rgba(140,70,30,.6),inset 0 1px 1px rgba(255,255,255,.45);z-index:2;outline:none}
+.bslide .knob:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--cu2)}
+.bslide.drag .knob{cursor:grabbing}
+.bslide.back .knob,.bslide.back .fill{transition:left .45s cubic-bezier(.3,1.5,.5,1),width .45s cubic-bezier(.3,1.5,.5,1)}
+.bslide .door{position:relative;width:18px;height:24px;perspective:60px}
+.bslide .door b{position:absolute;inset:0;border:1.8px solid currentColor;border-radius:8px 8px 1px 1px;background:radial-gradient(80% 70% at 50% 62%,#fff2d0,#ffc070 60%,transparent);opacity:.35;transition:opacity .4s,box-shadow .4s}
+.bslide .door i{position:absolute;inset:0;border-radius:8px 8px 1px 1px;background:#fff;transform-origin:0 50%;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.bslide .door i::after{content:"";position:absolute;right:3px;top:52%;width:3px;height:3px;border-radius:50%;background:#b4693a}
+.bslide.near .door i{transform:rotateY(-40deg)}
+.bslide.done .door i{transform:rotateY(-110deg)}
+.bslide.done .door b{opacity:1;box-shadow:0 0 14px 4px rgba(255,200,120,.8)}
+.bslide.done{box-shadow:inset 0 2px 6px rgba(90,50,20,.18),0 0 0 1px var(--cu2),0 0 30px rgba(255,170,90,.45)}
+.bslide.done .txt{opacity:0}
+.bslide .ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-right:46px;font:italic 400 19px/1 var(--serif);color:var(--cu1);opacity:0;transition:opacity .5s .2s;pointer-events:none}
+.bslide.done .ok{opacity:1}
+.bslide .ring{position:absolute;inset:-1px;border-radius:999px;border:1.5px solid #e0a060;pointer-events:none;animation:bring 1.2s cubic-bezier(.2,.7,.3,1) both}
+.bslide .spk{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);pointer-events:none;color:var(--cu2);animation:bspk .9s cubic-bezier(.2,.7,.3,1) forwards}
+.bslide .spk::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes bspk{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.bslide .txt{animation:none;color:var(--cool)}.bslide .txt i{animation:none}.bsure,.bcard *,.bslide{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
 <section id="beyond"><div class="wrap">
 <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
 <p class="k">Beyond the Work</p>
 <h2>The Professional Story <em>Ends Here</em></h2>
 <p class="bt">What lies past this point is personal: faith, philosophy and the quiet hours where the work finds its meaning. It stays closed unless you choose to step in.</p>
 <button id="bgo" type="button" aria-expanded="false" aria-controls="life"><i class="bd" aria-hidden="true"><i class="lt"></i><i class="pn"><i class="kn"></i></i></i><span class="bgl">Step Inside</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="bsure" id="bsure" aria-hidden="true"><div><div class="bcard">
+<p class="bq1">Before You Go In</p>
+<p class="bh">Are you <em>sure?</em></p>
+<i class="bline" aria-hidden="true"></i>
+<blockquote id="bqt"></blockquote><cite id="bqa"></cite>
+<p class="badv">So far you have met the work. From here you meet the person behind it. Come in as you would to a friend’s home: judge gently, and take only what helps you.</p>
+<button class="bano" id="bano" type="button">Another thought ↻</button>
+<div class="bslide" id="bsl"><div class="fill"></div><div class="txt">Slide to Step Inside<i>›››</i></div><div class="ok">Welcome in</div><div class="knob" role="slider" tabindex="0" aria-label="Slide to step inside" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="door"><b></b><i></i></span></div></div>
+<button class="bnope" id="bnope" type="button">Not now, take me back</button>
+</div></div></div>
 <small>A personal note, not part of the professional profile</small>
 </div></section>
 <style>
@@ -4890,13 +4945,38 @@ var fAC=null;function fanfare(){
   [587.33,739.99,880,1174.66,1318.51].forEach(function(f,i){bell(f,t0+i*.09,.5-i*.04,1.6)});bell(1760,t0+.62,.22,2);
   [293.66,369.99,440].forEach(function(f){var o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.09,t0+.35);g.gain.exponentialRampToValueAtTime(.0001,t0+2.6);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+2.7)})
  }catch(e){}}
-function open(go){if(!l.classList.contains('lk')){if(go)l.scrollIntoView({behavior:'smooth'});return}
- if(busy)return;busy=true;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');burst();fanfare();lb.textContent='Welcome';b.setAttribute('aria-expanded','true');
+function open(go,quiet){if(!l.classList.contains('lk')){if(go)l.scrollIntoView({behavior:'smooth'});return}
+ if(busy)return;busy=true;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');if(!quiet){burst();fanfare();}lb.textContent='Welcome';b.setAttribute('aria-expanded','true');
  setTimeout(function(){l.classList.remove('lk');l.classList.add('reveal');g.classList.add('open');
   requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'));
    setTimeout(function(){l.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});b.classList.remove('go');busy=false},120)})},rm?0:650)}
 function close(){if(busy)return;l.classList.add('lk');l.classList.remove('reveal');g.classList.remove('open');b.setAttribute('aria-expanded','false');lb.textContent='Step Inside';window.dispatchEvent(new Event('scroll'))}
-b.addEventListener('click',function(){if(l.classList.contains('lk'))open(1);else{close();g.scrollIntoView({behavior:'smooth',block:'center'})}});
+b.addEventListener('click',function(){if(l.classList.contains('lk'))ask();else{close();resetSlide();g.scrollIntoView({behavior:'smooth',block:'center'})}});
+/* step two: are you sure? a Stoic thought, then slide to open */
+var su=document.getElementById('bsure'),sl=document.getElementById('bsl'),kn=sl.querySelector('.knob'),fl=sl.querySelector('.fill'),tx=sl.querySelector('.txt'),sx=0,x=0,mx=0,drg=false,dn=false,lt=0,dAt=0;
+var QS=[['Ponder for a long time whether you shall admit a given person to your friendship; but when you have decided, welcome him with all your heart and soul.','Seneca · Letters to Lucilius'],
+ ['No longer talk at all about the kind of man that a good man ought to be, but be such.','Marcus Aurelius · Meditations'],
+ ['Nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul.','Marcus Aurelius · Meditations'],
+ ['Retire into thyself.','Marcus Aurelius · Meditations']],qi=Math.floor(Math.random()*QS.length);
+function showQ(){document.getElementById('bqt').textContent='\u201C'+QS[qi][0]+'\u201D';document.getElementById('bqa').textContent='\u2014 '+QS[qi][1]}showQ();
+document.getElementById('bano').onclick=function(){qi=(qi+1)%QS.length;var q=document.getElementById('bqt');q.style.opacity=0;setTimeout(function(){showQ();q.style.opacity=''},300)};
+function ask(){g.classList.add('ask');su.setAttribute('aria-hidden','false');setTimeout(function(){me();setS(0)},900);setTimeout(function(){su.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})},rm?0:1300)}
+document.getElementById('bnope').onclick=function(){g.classList.remove('ask');su.setAttribute('aria-hidden','true');resetSlide()};
+function me(){mx=sl.clientWidth-10-kn.offsetWidth}
+function setS(v){x=Math.max(0,Math.min(mx,v));kn.style.left=(5+x)+'px';fl.style.width=(52+x)+'px';var p=mx?x/mx:0;tx.style.opacity=1-p*1.4;sl.classList.toggle('near',p>.55);kn.setAttribute('aria-valuenow',Math.round(p*100))}
+var sAC=null;function sac(){try{var C=window.AudioContext||window.webkitAudioContext;sAC=sAC||fAC||new C();if(sAC.state==='suspended')sAC.resume()}catch(e){}return sAC}
+function tick(){var a=sac();if(!a)return;var o=a.createOscillator(),gg=a.createGain();o.frequency.value=1800;gg.gain.setValueAtTime(.03,a.currentTime);gg.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.03);o.connect(gg);gg.connect(a.destination);o.start();o.stop(a.currentTime+.04)}
+function sDown(e){if(dn)return;me();drg=true;dAt=performance.now();sl.classList.add('drag');sl.classList.remove('back');sx=e.clientX-x;sac();e.preventDefault()}
+function sMove(e){if(!drg)return;setS(e.clientX-sx);var st=Math.floor(x/(mx/8));if(st!==lt){lt=st;tick()}}
+function sUp(){if(!drg)return;drg=false;sl.classList.remove('drag');if(x>mx*.86)sDone();else if(x<4&&performance.now()-dAt<250)glide();else{sl.classList.add('back');setS(0)}}
+function glide(){if(dn)return;me();var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/650);setS(mx*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else sDone()})(t0)}
+function sDone(){dn=true;setS(mx);sl.classList.add('done');fanfare();if(!rm){for(var k=0;k<3;k++){var r=document.createElement('span');r.className='ring';r.style.animationDelay=(k*.16)+'s';sl.appendChild(r);(function(r){setTimeout(function(){r.remove()},1500)})(r)}
+ var kx=kn.offsetLeft+26;for(var k=0;k<14;k++){var s=document.createElement('i'),a=Math.random()*6.283,d=30+Math.random()*50;s.className='spk';s.style.left=kx+'px';s.style.top='31px';s.style.setProperty('--s',(6+Math.random()*7)+'px');s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');sl.appendChild(s);(function(s){setTimeout(function(){s.remove()},1000)})(s)}}
+ setTimeout(function(){g.classList.remove('ask');su.setAttribute('aria-hidden','true');open(1,1)},rm?100:1300)}
+function resetSlide(){dn=false;sl.classList.remove('done','near');sl.classList.add('back');setS(0)}
+kn.addEventListener('pointerdown',sDown);addEventListener('pointermove',sMove);addEventListener('pointerup',sUp);addEventListener('pointercancel',sUp);
+kn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();glide()}});
+addEventListener('resize',function(){if(!g.classList.contains('ask'))return;me();setS(dn?mx:0)});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#life"]');if(a&&l.classList.contains('lk')){e.preventDefault();g.scrollIntoView({behavior:'smooth',block:'center'});g.classList.remove('nudge');void g.offsetWidth;g.classList.add('nudge')}},true);
 if(location.hash==='#life'){history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){g.scrollIntoView({block:'center'})},300)}
 })();</script>
