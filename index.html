@@ -1095,6 +1095,30 @@ li:hover>.lg,li:hover>.lgs .lg,a:hover>.lg{transform:translateY(-2px) scale(1.04
 <div class="st">
 <div class="pin"><div class="yr" id="yr"></div><ol class="toc" id="toc"><i id="tocp"></i></ol></div>
 <div id="chs"></div>
+</div>
+<style>
+#apps{margin-top:clamp(56px,8vw,100px);padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+#apps .aph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,5vw,72px);align-items:end}
+#apps h3{font:400 clamp(30px,4.6vw,44px)/1.1 var(--serif);margin:6px 0 0}#apps h3 em{color:var(--cu2)}
+#apps .apn{color:var(--mute);font-size:15.5px;line-height:1.6;margin:0}
+#apps .ai{display:flex;gap:14px;align-items:flex-start;margin:26px 0 0;padding:16px 18px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--mute)}
+#apps .ai b{color:var(--ink);font-weight:600}
+#apps .ai svg{flex:none;width:22px;height:22px;color:var(--cu2);margin-top:2px}
+#apps .apg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.appc{display:grid;grid-template-columns:60px 1fr;grid-template-rows:auto 1fr auto;column-gap:14px;row-gap:8px;padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.appc:hover,.appc:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cu2) 55%,transparent);box-shadow:0 18px 40px -24px rgba(90,45,15,.45)}
+.appc img{grid-row:1/2;width:60px;height:60px;border-radius:14px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.appc .apt{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.appc .apt b{font:400 21px/1.1 var(--serif);color:var(--ink)}
+.appc .apt em{font:600 9.5px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--ac)}
+.appc .apd{grid-column:1/3;font-size:14px;line-height:1.55;color:var(--mute)}
+.appc .apo{grid-column:1/3;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cu2)}
+@media (max-width:720px){#apps .aph{grid-template-columns:1fr}}
+</style>
+<div id="apps" class="rv">
+<div class="aph"><div><p class="k">After Hours · Built with AI</p><h3>Created <em>Apps</em></h3></div><p class="apn">Seven web apps I conceived, designed and directed in December 2026, each on a subject I care about. They run in any browser and can be added to a phone’s home screen.</p></div>
+<p class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span><b>How AI was used.</b> Each app was built with Claude (Anthropic) as an AI pair programmer: I set the scope, structure, look and standards, reviewed every version and asked for revisions; the AI wrote most of the code and first drafts. Facts were checked against references cited inside each app. EyeWise also includes Eye-GPT, which hands eye questions to ChatGPT or Claude.</span></p>
+<div class="apg"><a class="appc" href="https://mazharhs.github.io/eyewise/" target="_blank" rel="noopener"><img src="img/apps/eyewise.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>EyeWise</b><em>Eye Health</em></span><span class="apd">An eye-health guide: how the eye works, conditions and symptoms by severity, surgery explained, short animated lessons and an eye-hospital finder on a globe.</span><span class="apo">Open App ↗</span></a><a class="appc" href="https://mazharhs.github.io/itihas/" target="_blank" rel="noopener"><img src="img/apps/itihas.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>Itihas</b><em>Indian History</em></span><span class="apd">The history of India told as one story: seventeen ages with maps, dynasties, wars, people, a timeline and the sound of each age.</span><span class="apo">Open App ↗</span></a><a class="appc" href="https://mazharhs.github.io/noor/" target="_blank" rel="noopener"><img src="img/apps/noor.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>Noor</b><em>Faith & Comfort</em></span><span class="apd">Duas for moments of distress, the Quran, prophet stories with maps, prayer times and a tasbih counter, in Arabic and English.</span><span class="apo">Open App ↗</span></a><a class="appc" href="https://mazharhs.github.io/meridian/" target="_blank" rel="noopener"><img src="img/apps/meridian.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>Meridian</b><em>Countries</em></span><span class="apd">197 countries and 15 territories on a turning globe: live a simulated life in any of them, compare, travel and read their politics and money.</span><span class="apo">Open App ↗</span></a><a class="appc" href="https://mazharhs.github.io/parsec/" target="_blank" rel="noopener"><img src="img/apps/parsec.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>Parsec</b><em>Science</em></span><span class="apd">An encyclopedia of science in black and cosmos blue: 13.8 billion years, full courses, people, laws, equations and missions. Works offline.</span><span class="apo">Open App ↗</span></a><a class="appc" href="https://mazharhs.github.io/torque/" target="_blank" rel="noopener"><img src="img/apps/torque.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>Torque</b><em>Automobiles</em></span><span class="apd">The world’s cars, trucks, buses and motorbikes: 761 vehicles in a 3D studio, 275 makers and 197 countries, with history, specs and sales.</span><span class="apo">Open App ↗</span></a><a class="appc" href="https://mazharhs.github.io/writ/" target="_blank" rel="noopener"><img src="img/apps/writ.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="apt"><b>Writ</b><em>Indian Law</em></span><span class="apd">Indian law for every citizen: step-by-step guides, your rights in the moment, every article of the Constitution, ready letters and helplines.</span><span class="apo">Open App ↗</span></a></div>
 </div></div></section>
 
 <style>
@@ -1264,13 +1288,32 @@ textarea{min-height:130px;resize:vertical}
 .bslide .spk{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);pointer-events:none;color:var(--cu2);animation:bspk .9s cubic-bezier(.2,.7,.3,1) forwards}
 .bslide .spk::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 @keyframes bspk{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(90deg)}}
+.bpin{display:flex;flex-direction:column;align-items:center;margin-top:16px;opacity:0;transform:translateY(10px);transition:opacity .7s 2s,transform .7s 2s;position:relative}
+#beyond.ask .bpin{opacity:1;transform:none}
+.bpin .bpl{font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--ac);margin:0 0 12px}
+.bdig{display:flex;gap:10px}
+.bdig input{width:52px;height:62px;border-radius:14px;border:1px solid color-mix(in srgb,var(--cu2) 45%,transparent);background:linear-gradient(180deg,var(--pn1),var(--pn2));box-shadow:inset 0 2px 6px rgba(90,50,20,.16);text-align:center;font:400 30px/1 var(--serif);color:var(--ink);caret-color:var(--cu2);outline:none;transition:border-color .25s,box-shadow .25s,transform .25s,background .4s;-webkit-text-security:disc;padding:0}
+.bdig input:focus{border-color:var(--cu2);box-shadow:inset 0 2px 6px rgba(90,50,20,.16),0 0 0 3px color-mix(in srgb,var(--cu2) 22%,transparent)}
+.bdig input.f{transform:translateY(-2px)}
+.bdig.bad{animation:bshake .5s}.bdig.bad input{border-color:#c0392b}
+@keyframes bshake{15%,55%{transform:translateX(-9px)}35%,75%{transform:translateX(9px)}}
+.bdig.ok input{border-color:var(--cu2);background:radial-gradient(circle at 50% 40%,#fff3d6,#f2c27c 70%,#d79d62);color:#5a2c10;box-shadow:0 0 18px rgba(255,180,100,.55)}
+.bdig.wait input{opacity:.45}
+.bpin .bmsg{min-height:20px;margin:12px 6px 2px;font:italic 15px/1.4 var(--serif);color:var(--cu1)}
+.bpin .bhow{font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cu2);background:none;border:none;cursor:pointer;padding:8px;text-decoration:underline;text-underline-offset:3px}
+.bpin .bhowt{max-width:360px;margin:4px 6px 0;font:14.5px/1.55 var(--serif);color:var(--mute)}
+.bpin .bhowt a{color:var(--pnLink,var(--cu1))}
+.bpin .ring{position:absolute;left:50%;top:34px;width:250px;height:62px;margin-left:-125px;border-radius:18px;border:1.5px solid #e0a060;pointer-events:none;animation:bring 1.2s cubic-bezier(.2,.7,.3,1) both}
+.bpin .spk{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);pointer-events:none;color:var(--cu2);animation:bspk .9s cubic-bezier(.2,.7,.3,1) forwards}
+.bpin .spk::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@media (max-width:380px){.bdig input{width:46px;height:56px}}
 @media (prefers-reduced-motion:reduce){.bslide .txt{animation:none;color:var(--cool)}.bslide .txt i{animation:none}.bsure,.bcard *,.bslide{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 <section id="beyond"><div class="wrap">
 <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
 <p class="k">Beyond the Work</p>
 <h2>The Professional Story <em>Ends Here</em></h2>
-<p class="bt">What lies past this point is personal: faith, philosophy and the quiet hours where the work finds its meaning. It stays closed unless you choose to step in.</p>
+<p class="bt">What lies past this point is personal: faith, philosophy and the quiet hours where the work finds its meaning. It is locked with a passcode, kept for friends, family and anyone who asks nicely.</p>
 <button id="bgo" type="button" aria-expanded="false" aria-controls="life"><i class="bd" aria-hidden="true"><i class="lt"></i><i class="pn"><i class="kn"></i></i></i><span class="bgl">Step Inside</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="bsure" id="bsure" aria-hidden="true"><div><div class="bcard">
 <p class="bq1">Before You Go In</p>
@@ -1279,7 +1322,12 @@ textarea{min-height:130px;resize:vertical}
 <blockquote id="bqt"></blockquote><cite id="bqa"></cite>
 <p class="badv">So far you have met the work. From here you meet the person behind it. Come in as you would to a friend’s home: judge gently, and take only what helps you.</p>
 <button class="bano" id="bano" type="button">Another thought ↻</button>
-<div class="bslide" id="bsl"><div class="fill"></div><div class="txt">Slide to Step Inside<i>›››</i></div><div class="ok">Welcome in</div><div class="knob" role="slider" tabindex="0" aria-label="Slide to step inside" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="door"><b></b><i></i></span></div></div>
+<div class="bpin" id="bpin"><p class="bpl">Enter the Passcode</p>
+<div class="bdig" id="bdig" role="group" aria-label="Four digit passcode"><input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 1"><input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 2"><input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 3"><input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 4"></div>
+<p class="bmsg" id="bmsg" aria-live="polite"></p>
+<button class="bhow" id="bhow" type="button" aria-expanded="false">Don’t have it?</button>
+<p class="bhowt" id="bhowt" hidden>Passcodes are not sold, only traded. Message Mazhar on <a href="https://in.linkedin.com/in/mazhar-h" target="_blank" rel="noopener">LinkedIn</a> with one honest biryani recommendation (Hyderabadi gets priority) and a line on why you want in. Chai-based bribes are also considered.</p>
+</div>
 <button class="bnope" id="bnope" type="button">Not now, take me back</button>
 </div></div></div>
 <small>A personal note, not part of the professional profile</small>
@@ -4953,30 +5001,37 @@ function open(go,quiet){if(!l.classList.contains('lk')){if(go)l.scrollIntoView({
 function close(){if(busy)return;l.classList.add('lk');l.classList.remove('reveal');g.classList.remove('open');b.setAttribute('aria-expanded','false');lb.textContent='Step Inside';window.dispatchEvent(new Event('scroll'))}
 b.addEventListener('click',function(){if(l.classList.contains('lk'))ask();else{close();resetSlide();g.scrollIntoView({behavior:'smooth',block:'center'})}});
 /* step two: are you sure? a Stoic thought, then slide to open */
-var su=document.getElementById('bsure'),sl=document.getElementById('bsl'),kn=sl.querySelector('.knob'),fl=sl.querySelector('.fill'),tx=sl.querySelector('.txt'),sx=0,x=0,mx=0,drg=false,dn=false,lt=0,dAt=0;
+var su=document.getElementById('bsure');
 var QS=[['Ponder for a long time whether you shall admit a given person to your friendship; but when you have decided, welcome him with all your heart and soul.','Seneca · Letters to Lucilius'],
  ['No longer talk at all about the kind of man that a good man ought to be, but be such.','Marcus Aurelius · Meditations'],
  ['Nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul.','Marcus Aurelius · Meditations'],
  ['Retire into thyself.','Marcus Aurelius · Meditations']],qi=Math.floor(Math.random()*QS.length);
 function showQ(){document.getElementById('bqt').textContent='\u201C'+QS[qi][0]+'\u201D';document.getElementById('bqa').textContent='\u2014 '+QS[qi][1]}showQ();
 document.getElementById('bano').onclick=function(){qi=(qi+1)%QS.length;var q=document.getElementById('bqt');q.style.opacity=0;setTimeout(function(){showQ();q.style.opacity=''},300)};
-function ask(){g.classList.add('ask');su.setAttribute('aria-hidden','false');setTimeout(function(){me();setS(0)},900);setTimeout(function(){su.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})},rm?0:1300)}
+function ask(){g.classList.add('ask');su.setAttribute('aria-hidden','false');setTimeout(function(){if(!dg.classList.contains('wait'))try{ins[0].focus({preventScroll:true})}catch(e){}},2300);setTimeout(function(){su.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})},rm?0:1300)}
 document.getElementById('bnope').onclick=function(){g.classList.remove('ask');su.setAttribute('aria-hidden','true');resetSlide()};
-function me(){mx=sl.clientWidth-10-kn.offsetWidth}
-function setS(v){x=Math.max(0,Math.min(mx,v));kn.style.left=(5+x)+'px';fl.style.width=(52+x)+'px';var p=mx?x/mx:0;tx.style.opacity=1-p*1.4;sl.classList.toggle('near',p>.55);kn.setAttribute('aria-valuenow',Math.round(p*100))}
 var sAC=null;function sac(){try{var C=window.AudioContext||window.webkitAudioContext;sAC=sAC||fAC||new C();if(sAC.state==='suspended')sAC.resume()}catch(e){}return sAC}
 function tick(){var a=sac();if(!a)return;var o=a.createOscillator(),gg=a.createGain();o.frequency.value=1800;gg.gain.setValueAtTime(.03,a.currentTime);gg.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.03);o.connect(gg);gg.connect(a.destination);o.start();o.stop(a.currentTime+.04)}
-function sDown(e){if(dn)return;me();drg=true;dAt=performance.now();sl.classList.add('drag');sl.classList.remove('back');sx=e.clientX-x;sac();e.preventDefault()}
-function sMove(e){if(!drg)return;setS(e.clientX-sx);var st=Math.floor(x/(mx/8));if(st!==lt){lt=st;tick()}}
-function sUp(){if(!drg)return;drg=false;sl.classList.remove('drag');if(x>mx*.86)sDone();else if(x<4&&performance.now()-dAt<250)glide();else{sl.classList.add('back');setS(0)}}
-function glide(){if(dn)return;me();var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/650);setS(mx*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else sDone()})(t0)}
-function sDone(){dn=true;setS(mx);sl.classList.add('done');fanfare();if(!rm){for(var k=0;k<3;k++){var r=document.createElement('span');r.className='ring';r.style.animationDelay=(k*.16)+'s';sl.appendChild(r);(function(r){setTimeout(function(){r.remove()},1500)})(r)}
- var kx=kn.offsetLeft+26;for(var k=0;k<14;k++){var s=document.createElement('i'),a=Math.random()*6.283,d=30+Math.random()*50;s.className='spk';s.style.left=kx+'px';s.style.top='31px';s.style.setProperty('--s',(6+Math.random()*7)+'px');s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');sl.appendChild(s);(function(s){setTimeout(function(){s.remove()},1000)})(s)}}
+var dg=document.getElementById('bdig'),ins=[].slice.call(dg.querySelectorAll('input')),msg=document.getElementById('bmsg'),pdone=false,tries=0,waitT=0;
+var NOPE=['Nope. Even my ATM would reject that one.','Wrong. The door just laughed a little.','Not quite. Have you tried asking nicely?','That is the Wi-Fi password, not this one.','Close? No idea, I am not telling.','Still no. The library books are judging you.'];
+function hh(s){var x=5381;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return x>>>0}
+function val(){return ins.map(function(e){return e.value}).join('')}
+function check(){var v=val();if(v.length<4)return;if(hh('mazh-life:'+v)===944008327)pinOk();else pinBad()}
+function pinBad(){tries++;dg.classList.remove('bad');void dg.offsetWidth;dg.classList.add('bad');buzz();
+ if(tries>=5){msg.textContent='Five wrong tries. The door has gone for chai. Back in 30 seconds.';dg.classList.add('wait');ins.forEach(function(e){e.disabled=true});clearTimeout(waitT);waitT=setTimeout(function(){tries=0;dg.classList.remove('wait');ins.forEach(function(e){e.disabled=false;e.value=''});msg.textContent='Chai is done. One more go?';ins[0].focus()},30000)}
+ else{msg.textContent=NOPE[(tries-1)%NOPE.length];setTimeout(function(){ins.forEach(function(e){e.value=''});ins[0].focus()},450)}}
+function buzz(){try{var a=sac();if(!a)return;var o=a.createOscillator(),gg=a.createGain();o.type='square';o.frequency.value=140;gg.gain.setValueAtTime(.05,a.currentTime);gg.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.25);o.connect(gg);gg.connect(a.destination);o.start();o.stop(a.currentTime+.26)}catch(e){}}
+function pinOk(){pdone=true;dg.classList.add('ok');msg.textContent='Welcome in.';ins.forEach(function(e){e.blur()});fanfare();var pn=document.getElementById('bpin');
+ if(!rm){for(var k=0;k<3;k++){var r=document.createElement('span');r.className='ring';r.style.animationDelay=(k*.16)+'s';pn.appendChild(r);(function(r){setTimeout(function(){r.remove()},1500)})(r)}
+  for(var k=0;k<16;k++){var s=document.createElement('i'),a=Math.random()*6.283,d=40+Math.random()*70;s.className='spk';s.style.left='50%';s.style.top='65px';s.style.setProperty('--s',(6+Math.random()*7)+'px');s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');pn.appendChild(s);(function(s){setTimeout(function(){s.remove()},1000)})(s)}}
  setTimeout(function(){g.classList.remove('ask');su.setAttribute('aria-hidden','true');open(1,1)},rm?100:1300)}
-function resetSlide(){dn=false;sl.classList.remove('done','near');sl.classList.add('back');setS(0)}
-kn.addEventListener('pointerdown',sDown);addEventListener('pointermove',sMove);addEventListener('pointerup',sUp);addEventListener('pointercancel',sUp);
-kn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();glide()}});
-addEventListener('resize',function(){if(!g.classList.contains('ask'))return;me();setS(dn?mx:0)});
+ins.forEach(function(e,i){
+ e.addEventListener('input',function(){sac();e.value=e.value.replace(/\D/g,'').slice(-1);e.classList.toggle('f',!!e.value);if(e.value){tick();if(i<3)ins[i+1].focus();else check()}});
+ e.addEventListener('keydown',function(k){if(k.key==='Backspace'&&!e.value&&i>0){ins[i-1].value='';ins[i-1].classList.remove('f');ins[i-1].focus()}else if(k.key==='ArrowLeft'&&i>0)ins[i-1].focus();else if(k.key==='ArrowRight'&&i<3)ins[i+1].focus();else if(k.key==='Enter')check()});
+ e.addEventListener('paste',function(k){var t=((k.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;k.preventDefault();ins.forEach(function(x,j){x.value=t[j]||'';x.classList.toggle('f',!!x.value)});if(t.length===4)check();else ins[t.length].focus()});
+ e.addEventListener('focus',function(){e.select&&e.select()})});
+document.getElementById('bhow').onclick=function(){var t=document.getElementById('bhowt'),o=t.hidden;t.hidden=!o;this.setAttribute('aria-expanded',o?'true':'false')};
+function resetSlide(){pdone=false;dg.classList.remove('ok','bad');ins.forEach(function(e){e.value='';e.classList.remove('f')});msg.textContent=tries>=5?msg.textContent:''}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#life"]');if(a&&l.classList.contains('lk')){e.preventDefault();g.scrollIntoView({behavior:'smooth',block:'center'});g.classList.remove('nudge');void g.offsetWidth;g.classList.add('nudge')}},true);
 if(location.hash==='#life'){history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){g.scrollIntoView({block:'center'})},300)}
 })();</script>
